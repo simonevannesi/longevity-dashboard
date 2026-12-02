@@ -6,7 +6,11 @@
   <title>Meteo Versilia · 30gg</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#f4f6f9" />
+  <meta name="apple-mobile-web-app-title" content="Versilia 30g" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -40,7 +44,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 02/12 14:04.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 02/12 14:51.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -57,7 +61,15 @@
         <h1>Versilia · 30 Giorni</h1>
         <div class="subline" id="meta-line">Caricamento…</div>
       </div>
-      <div class="header-badge" id="members-badge">—</div>
+      <div class="header-actions">
+        <div class="header-badge" id="members-badge">—</div>
+        <button id="refresh-btn" class="refresh-btn" type="button" title="Aggiorna live dai modelli" aria-label="Aggiorna live">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- 30-DAY TIMELINE -->
@@ -105,13 +117,13 @@
     <!-- COLLAPSIBLE TECHNICAL DETAILS -->
     <details class="tech-accordion" id="tech-details">
       <summary class="tech-summary">
-        <span>Dettagli tecnici · Modelli &amp; NAO</span>
+        <span>Dettagli tecnici · Modelli &amp; Porta Atlantica</span>
         <span class="badge" id="agreement-badge">—</span>
       </summary>
       <div class="tech-grid">
         <div class="tech-card">
           <div class="tech-card-head">
-            <h3>Modelli (gg 1–15)</h3>
+            <h3>Confronto 4 Modelli (gg 1–15)</h3>
           </div>
           <div class="table-wrap">
             <table class="models-table" id="models-table">
@@ -130,11 +142,11 @@
 
         <div class="tech-card">
           <div class="tech-card-head">
-            <h3>Indice NAO</h3>
+            <h3>Porta Atlantica (NAO)</h3>
             <span class="nao-inline" id="nao-inline">—</span>
           </div>
           <div class="chart-container" id="nao-chart"></div>
-          <div class="nao-hint">NAO+ = Alta pressione · NAO− = Atlantico/Piogge</div>
+          <div class="nao-hint">🟨 Sopra 0 = Porta chiusa (Alta pressione) · 🟦 Sotto 0 = Porta aperta (Piogge)</div>
         </div>
       </div>
     </details>
@@ -145,6 +157,7 @@
   </div>
 
   <div class="tooltip" id="tooltip" hidden></div>
+  <script src="live.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
