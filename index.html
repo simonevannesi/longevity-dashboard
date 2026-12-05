@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1796453979">
+    <link rel="stylesheet" href="static/css/styles.css?v=1796457165">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 05/12 07:59.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 05/12 08:52.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -96,7 +96,7 @@
             <div class="bento-top-bar">
                 <div class="bento-context-pill">
                     <span class="pulse-dot"></span>
-                    <span>📍 Lido di Camaiore • 📅 <strong>4/12/2026 (Ieri)</strong> • 🍁 Fase 1</span>
+                    <span>📍 Lido di Camaiore • 📅 <strong>5/12/2026</strong> • 🍁 Fase 1</span>
                 </div>
                 <div class="bento-top-actions">
                     <button class="bento-sync-btn" id="btn-bento-sync" onclick="triggerManualSync()" title="Aggiorna Dati Strava e Garmin">
@@ -119,14 +119,14 @@
                 <div class="bento-battery-row" id="bento-battery-box">
                     <div class="bento-battery-header" style="justify-content: space-between; align-items: center;">
                         <span class="bento-battery-lbl" id="bento-battery-badge" style="color: #94a3b8; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px;">🥈 SILVER DAY</span>
-                        <strong class="bento-battery-pct" id="bento-battery-pct" style="color: #94a3b8; font-size: 0.95rem;">74%</strong>
+                        <strong class="bento-battery-pct" id="bento-battery-pct" style="color: #94a3b8; font-size: 0.95rem;">78%</strong>
                     </div>
                     <div class="bento-battery-track">
-                        <div class="bento-battery-fill" id="bento-battery-bar" style="width: 74%; background: #94a3b8;"></div>
+                        <div class="bento-battery-fill" id="bento-battery-bar" style="width: 78%; background: #94a3b8;"></div>
                     </div>
                 </div>
 
-                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV 54 ms • FC 46 bpm • TSB +7.6</div>
+                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV -- ms • FC -- bpm • TSB -0.0</div>
 
                 <!-- Drift Alert N=1 (visibile SOLO se rileva un cambiamento fisiologico significativo) -->
                 <div id="bento-phys-alert" style="display: none; font-size: 0.73rem; padding: 0.42rem 0.65rem; border-radius: 10px; border-left: 3px solid #10b981; background: rgba(16, 185, 129, 0.10); color: #e2e8f0; line-height: 1.3;">
@@ -181,7 +181,7 @@
             <div class="bento-card bento-hero-training" id="bento-sec-load">
                 <div class="bento-card-header">
                     <span class="bento-card-eyebrow">⚡ FORMA &amp; CARICO</span>
-                    <span class="bento-badge-sky" id="bento-acwr-badge">🛡️ ACWR 0.84 (Ottimale)</span>
+                    <span class="bento-badge-sky" id="bento-acwr-badge">🛡️ ACWR 1.00 (Ottimale)</span>
                 </div>
 
                 <!-- 4 Grid Metrics (EWMA color-coded) -->
@@ -198,12 +198,12 @@
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">TSB</span>
-                        <span class="bento-load-val" id="bento-tsb-val" style="color:#10b981;">+7.6</span>
+                        <span class="bento-load-val" id="bento-tsb-val" style="color:#10b981;">+-0.0</span>
                         <span class="bento-load-sub" id="bento-tsb-status">Freschezza</span>
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">Ramp 7g</span>
-                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#10b981;">-1.5</span>
+                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#10b981;">-0.4</span>
                         <span class="bento-load-sub">CTL/sett</span>
                     </div>
                 </div>
@@ -237,18 +237,18 @@
                 <div class="bento-bio-trio">
                     <div class="bento-bio-col">
                         <span class="bento-bio-lbl">🫀 HRV rMSSD</span>
-                        <div class="bento-bio-val text-brand-emerald" id="bento-hrv-val">54 <small>ms</small></div>
-                        <span class="bento-bio-sub" id="bento-hrv-sub">Norma: 49–56 ms (Omeostasi OK)</span>
+                        <div class="bento-bio-val text-brand-emerald" id="bento-hrv-val">56 <small>ms</small></div>
+                        <span class="bento-bio-sub" id="bento-hrv-sub">Norma: 47–54 ms (+1.3σ)</span>
                     </div>
                     <div class="bento-bio-col">
                         <span class="bento-bio-lbl">💓 RHR</span>
-                        <div class="bento-bio-val text-brand-sky" id="bento-rhr-val">46 <small>bpm</small></div>
-                        <span class="bento-bio-sub" id="bento-rhr-sub">Baseline: 44 bpm (+2 bpm)</span>
+                        <div class="bento-bio-val text-brand-sky" id="bento-rhr-val">44 <small>bpm</small></div>
+                        <span class="bento-bio-sub" id="bento-rhr-sub">Baseline: 45 bpm (-1 bpm)</span>
                     </div>
                     <div class="bento-bio-col">
                         <span class="bento-bio-lbl">🌙 Sonno</span>
-                        <div class="bento-bio-val text-brand-purple" id="bento-sleep-val">5.6 <small>h</small></div>
-                        <span class="bento-bio-sub" id="bento-sleep-sub">Score 73 • Sonno Discreto</span>
+                        <div class="bento-bio-val text-brand-purple" id="bento-sleep-val">9.6 <small>h</small></div>
+                        <span class="bento-bio-sub" id="bento-sleep-sub">Score 80 • Ricarica Piena</span>
                     </div>
                 </div>
 
@@ -260,7 +260,7 @@
                     </div>
                     <div class="autonomic-item">
                         <span class="autonomic-lbl">7g:</span>
-                        <strong class="text-brand-sky" id="bento-trend-7g">56.4 ms</strong>
+                        <strong class="text-brand-sky" id="bento-trend-7g">56.0 ms</strong>
                         <small id="bento-base-30g" style="color: #64748b; font-size: 0.66rem;">(EWMA 53.2)</small>
                     </div>
                 </div>
@@ -382,10 +382,10 @@
                         <span class="bar" style="height: 70%"></span>
                     </div>
                 </div>
-                <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#94a3b8;">Parasimpatico Stabile (HRV 54ms, Z=+0.3σ | RHR 46bpm | TSB +8).</div>
+                <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#94a3b8;">Parasimpatico Stabile (HRV --, Z=+0.0σ | RHR -- | TSB 0).</div>
                 <div id="desktop-battery-box" style="margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px dashed rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
                     <span id="desktop-battery-badge" style="font-size: 0.72rem; font-weight: 800; color: #94a3b8;">🥈 SILVER DAY</span>
-                    <strong id="desktop-battery-pct" style="font-size: 0.75rem; color: #94a3b8;">74%</strong>
+                    <strong id="desktop-battery-pct" style="font-size: 0.75rem; color: #94a3b8;">78%</strong>
                 </div>
             </div>
 
@@ -393,11 +393,11 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>⚡ HRV</span>
-                    <span id="trend-hrv" class="trend-badge up" title="vs Media Ponderata 28g (53.2 ms) | Giallo ≤ -6% • Rosso ≤ -12%">+1.4%</span>
+                    <span id="trend-hrv" class="trend-badge up" title="vs Media Ponderata 28g (53.2 ms) | Giallo ≤ -6% • Rosso ≤ -12%">0.0%</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-hrv"><span style="color:#10b981">54 <span style="font-size:0.7em; opacity:0.8;">ms</span></span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-hrv"><path d="M 0.0,20.8 L 2.1,18.6 L 4.1,16.3 L 6.2,21.9 L 8.3,14.1 L 10.3,15.2 L 12.4,6.3 L 14.5,9.7 L 16.6,20.8 L 18.6,16.3 L 20.7,8.6 L 22.8,8.6 L 24.8,13.0 L 26.9,7.4 L 29.0,11.9 L 31.0,9.7 L 33.1,6.3 L 35.2,9.7 L 37.2,14.1 L 39.3,20.8 L 41.4,10.8 L 43.4,15.2 L 45.5,23.0 L 47.6,5.2 L 49.7,10.8 L 51.7,9.7 L 53.8,3.0 L 55.9,5.2 L 57.9,11.9 L 60.0,10.8" stroke="#10b981"/></svg>
+                    <div class="metric-value" id="kpi-hrv">N/D</div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-hrv"><path d="M 0.0,18.6 L 2.1,16.3 L 4.1,21.9 L 6.2,14.1 L 8.3,15.2 L 10.3,6.3 L 12.4,9.7 L 14.5,20.8 L 16.6,16.3 L 18.6,8.6 L 20.7,8.6 L 22.8,13.0 L 24.8,7.4 L 26.9,11.9 L 29.0,9.7 L 31.0,6.3 L 33.1,9.7 L 35.2,14.1 L 37.2,20.8 L 39.3,10.8 L 41.4,15.2 L 43.4,23.0 L 45.5,5.2 L 47.6,10.8 L 49.7,9.7 L 51.7,3.0 L 53.8,5.2 L 55.9,11.9 L 57.9,10.8" stroke="#10b981"/></svg>
                 </div>
                 <div class="metric-subtitle"><span>Supino rMSSD</span><span id="kpi-hrv-sub"></span></div>
             </div>
@@ -406,11 +406,11 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>🌙 Sonno / RHR</span>
-                    <span id="trend-sleep" class="trend-badge neutral" title="Sonno vs EWMA 28g (83.4) | RHR vs EWMA 28g (43.8 bpm)">-12.5%</span>
+                    <span id="trend-sleep" class="trend-badge up" title="Sonno vs EWMA 28g (83.4) | RHR vs EWMA 28g (43.8 bpm)">0.0%</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-sleep"><span style="color:#facc15">73</span> <span style="opacity:0.5;">/</span> <span style="color:#facc15">46 <span style="font-size:0.65em;">bpm</span></span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-sleep"><path d="M 0.0,9.2 L 2.1,23.0 L 4.1,17.4 L 6.2,7.4 L 8.3,18.0 L 10.3,8.6 L 12.4,8.0 L 14.5,11.1 L 16.6,11.8 L 18.6,13.0 L 20.7,11.8 L 22.8,8.0 L 24.8,13.0 L 26.9,8.6 L 29.0,4.9 L 31.0,9.2 L 33.1,11.8 L 35.2,6.1 L 37.2,6.8 L 39.3,15.5 L 41.4,11.1 L 43.4,11.8 L 45.5,11.8 L 47.6,4.9 L 49.7,7.4 L 51.7,7.4 L 53.8,3.0 L 55.9,9.2 L 57.9,6.1 L 60.0,16.1" stroke="#facc15"/></svg>
+                    <div class="metric-value" id="kpi-sleep"><span style="color:#10b981">---</span> <span style="opacity:0.5;">/</span> <span style="color:#10b981">--- <span style="font-size:0.65em;">bpm</span></span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-sleep"><path d="M 0.0,23.0 L 2.1,17.4 L 4.1,7.4 L 6.2,18.0 L 8.3,8.6 L 10.3,8.0 L 12.4,11.1 L 14.5,11.8 L 16.6,13.0 L 18.6,11.8 L 20.7,8.0 L 22.8,13.0 L 24.8,8.6 L 26.9,4.9 L 29.0,9.2 L 31.0,11.8 L 33.1,6.1 L 35.2,6.8 L 37.2,15.5 L 39.3,11.1 L 41.4,11.8 L 43.4,11.8 L 45.5,4.9 L 47.6,7.4 L 49.7,7.4 L 51.7,3.0 L 53.8,9.2 L 55.9,6.1 L 57.9,16.1" stroke="#10b981"/></svg>
                 </div>
                 <div class="metric-subtitle"><span>Score / FC Riposo</span><span id="kpi-sleep-sub"></span></div>
             </div>
@@ -419,24 +419,24 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>⚖️ Bilancio TSB</span>
-                    <span id="trend-tsb" class="trend-badge up" title="Delta vs EWMA 14g (+4.8) | Verde ≥ -10 • Giallo -20..-10 • Rosso < -20">+2.8</span>
+                    <span id="trend-tsb" class="trend-badge up" title="Delta vs EWMA 14g (+4.2) | Verde ≥ -10 • Giallo -20..-10 • Rosso < -20">-4.2</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-tsb"><span style="color:#10b981">+7.6</span> <span style="font-size:0.7em; opacity:0.8;">TSB</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-tsb"><path d="M 0.0,11.7 L 2.1,11.3 L 4.1,10.4 L 6.2,18.8 L 8.3,13.3 L 10.3,9.7 L 12.4,6.5 L 14.5,3.0 L 16.6,7.1 L 18.6,9.3 L 20.7,10.8 L 22.8,12.6 L 24.8,14.7 L 26.9,13.0 L 29.0,11.9 L 31.0,11.9 L 33.1,12.5 L 35.2,12.0 L 37.2,8.9 L 39.3,11.2 L 41.4,7.1 L 43.4,5.7 L 45.5,23.0 L 47.6,17.0 L 49.7,12.0 L 51.7,10.4 L 53.8,11.7 L 55.9,7.6 L 57.9,8.4 L 60.0,8.4" stroke="#10b981"/></svg>
+                    <div class="metric-value" id="kpi-tsb"><span style="color:#10b981">0</span> <span style="font-size:0.7em; opacity:0.8;">TSB</span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-tsb"><path d="M 0.0,11.3 L 2.1,10.4 L 4.1,18.8 L 6.2,13.3 L 8.3,9.7 L 10.3,6.5 L 12.4,3.0 L 14.5,7.1 L 16.6,9.3 L 18.6,10.8 L 20.7,12.6 L 22.8,14.7 L 24.8,13.0 L 26.9,11.9 L 29.0,11.9 L 31.0,12.5 L 33.1,12.0 L 35.2,8.9 L 37.2,11.2 L 39.3,7.1 L 41.4,5.7 L 43.4,23.0 L 45.5,17.0 L 47.6,12.0 L 49.7,10.4 L 51.7,11.7 L 53.8,7.6 L 55.9,8.4 L 57.9,8.4 L 60.0,14.6" stroke="#10b981"/></svg>
                 </div>
-                <div class="metric-subtitle"><span>TSB / ACWR</span><span id="kpi-tsb-sub"><span style="color:#10b981; font-weight:600;">ACWR 0.84</span></span></div>
+                <div class="metric-subtitle"><span>TSB / ACWR</span><span id="kpi-tsb-sub"><span style="color:#10b981; font-weight:600;">ACWR 1.00</span></span></div>
             </div>
 
             <!-- 5. Total CTL Card -->
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>📊 Total CTL</span>
-                    <span id="trend-total-ctl" class="trend-badge up" title="vs Media Ponderata 30g (47.7) | Giallo ≤ -5% • Rosso ≤ -10%">-2.0%</span>
+                    <span id="trend-total-ctl" class="trend-badge up" title="vs Media Ponderata 30g (47.7) | Giallo ≤ -5% • Rosso ≤ -10%">-1.9%</span>
                 </div>
                 <div class="compact-val-row">
                     <div class="metric-value" id="kpi-total-ctl"><span style="color:#10b981">46.8</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-total-ctl"><path d="M 0.0,8.6 L 2.1,9.7 L 4.1,3.0 L 6.2,7.2 L 8.3,10.7 L 10.3,13.9 L 12.4,18.1 L 14.5,16.0 L 16.6,14.9 L 18.6,14.2 L 20.7,13.2 L 22.8,11.4 L 24.8,12.8 L 26.9,14.2 L 29.0,14.6 L 31.0,14.2 L 33.1,14.9 L 35.2,18.1 L 37.2,16.7 L 39.3,20.5 L 41.4,22.6 L 43.4,9.0 L 45.5,13.2 L 47.6,17.0 L 49.7,18.8 L 51.7,18.1 L 53.8,21.9 L 55.9,22.3 L 57.9,23.0 L 60.0,18.4" stroke="#10b981"/></svg>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-total-ctl"><path d="M 0.0,9.7 L 2.1,3.0 L 4.1,7.2 L 6.2,10.7 L 8.3,13.9 L 10.3,18.1 L 12.4,16.0 L 14.5,14.9 L 16.6,14.2 L 18.6,13.2 L 20.7,11.4 L 22.8,12.8 L 24.8,14.2 L 26.9,14.6 L 29.0,14.2 L 31.0,14.9 L 33.1,18.1 L 35.2,16.7 L 37.2,20.5 L 39.3,22.6 L 41.4,9.0 L 43.4,13.2 L 45.5,17.0 L 47.6,18.8 L 49.7,18.1 L 51.7,21.9 L 53.8,22.3 L 55.9,23.0 L 57.9,18.4 L 60.0,18.4" stroke="#10b981"/></svg>
                 </div>
                 <div class="metric-subtitle"><span>Fitness Globale</span><span id="kpi-total-ctl-sub"></span></div>
             </div>
@@ -445,11 +445,11 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>🚴 Bike CTL</span>
-                    <span id="trend-bike-ctl" class="trend-badge up" title="vs Media Ponderata 30g (23.0) | Giallo ≤ -8% • Rosso ≤ -18%">-5.9%</span>
+                    <span id="trend-bike-ctl" class="trend-badge up" title="vs Media Ponderata 30g (22.9) | Giallo ≤ -8% • Rosso ≤ -18%">-5.5%</span>
                 </div>
                 <div class="compact-val-row">
                     <div class="metric-value" id="kpi-bike-ctl"><span style="color:#10b981">21.6</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-bike-ctl"><path d="M 0.0,3.0 L 2.1,6.8 L 4.1,9.9 L 6.2,13.6 L 8.3,16.8 L 10.3,18.6 L 12.4,21.7 L 14.5,23.0 L 16.6,17.4 L 18.6,12.4 L 20.7,6.1 L 22.8,9.9 L 24.8,8.6 L 26.9,6.8 L 29.0,9.9 L 31.0,6.1 L 33.1,9.2 L 35.2,13.0 L 37.2,6.8 L 39.3,10.5 L 41.4,11.8 L 43.4,3.0 L 45.5,6.8 L 47.6,9.9 L 49.7,13.0 L 51.7,8.6 L 53.8,11.8 L 55.9,8.6 L 57.9,11.8 L 60.0,15.5" stroke="#10b981"/></svg>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-bike-ctl"><path d="M 0.0,6.8 L 2.1,9.9 L 4.1,13.6 L 6.2,16.8 L 8.3,18.6 L 10.3,21.7 L 12.4,23.0 L 14.5,17.4 L 16.6,12.4 L 18.6,6.1 L 20.7,9.9 L 22.8,8.6 L 24.8,6.8 L 26.9,9.9 L 29.0,6.1 L 31.0,9.2 L 33.1,13.0 L 35.2,6.8 L 37.2,10.5 L 39.3,11.8 L 41.4,3.0 L 43.4,6.8 L 45.5,9.9 L 47.6,13.0 L 49.7,8.6 L 51.7,11.8 L 53.8,8.6 L 55.9,11.8 L 57.9,15.5 L 60.0,15.5" stroke="#10b981"/></svg>
                 </div>
                 <div class="metric-subtitle"><span>Carico Bici</span><span id="kpi-bike-ctl-sub"><span style="color:#10b981; font-weight:600;">ACWR 0.80</span></span></div>
             </div>
@@ -458,11 +458,11 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>🏃 Run CTL</span>
-                    <span id="trend-run-ctl" class="trend-badge up" title="vs Media Ponderata 30g (9.8) | Giallo ≤ -8% • Rosso ≤ -18%">+18.0%</span>
+                    <span id="trend-run-ctl" class="trend-badge up" title="vs Media Ponderata 30g (9.9) | Giallo ≤ -8% • Rosso ≤ -18%">+16.7%</span>
                 </div>
                 <div class="compact-val-row">
                     <div class="metric-value" id="kpi-run-ctl"><span style="color:#10b981">11.6</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-run-ctl"><path d="M 0.0,12.0 L 2.1,14.0 L 4.1,15.4 L 6.2,16.8 L 8.3,18.9 L 10.3,20.2 L 12.4,21.6 L 14.5,16.1 L 16.6,17.5 L 18.6,19.6 L 20.7,20.9 L 22.8,16.1 L 24.8,17.5 L 26.9,18.9 L 29.0,20.2 L 31.0,22.3 L 33.1,18.2 L 35.2,19.6 L 37.2,20.9 L 39.3,23.0 L 41.4,23.0 L 43.4,10.6 L 45.5,12.0 L 47.6,14.0 L 49.7,11.3 L 51.7,12.7 L 53.8,14.7 L 55.9,16.1 L 57.9,17.5 L 60.0,3.0" stroke="#10b981"/></svg>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-run-ctl"><path d="M 0.0,14.0 L 2.1,15.4 L 4.1,16.8 L 6.2,18.9 L 8.3,20.2 L 10.3,21.6 L 12.4,16.1 L 14.5,17.5 L 16.6,19.6 L 18.6,20.9 L 20.7,16.1 L 22.8,17.5 L 24.8,18.9 L 26.9,20.2 L 29.0,22.3 L 31.0,18.2 L 33.1,19.6 L 35.2,20.9 L 37.2,23.0 L 39.3,23.0 L 41.4,10.6 L 43.4,12.0 L 45.5,14.0 L 47.6,11.3 L 49.7,12.7 L 51.7,14.7 L 53.8,16.1 L 55.9,17.5 L 57.9,3.0 L 60.0,3.0" stroke="#10b981"/></svg>
                 </div>
                 <div class="metric-subtitle">
                     <span id="desktop-chassis-badge" title="Telaio/Motore: 54% (Equilibrato)" style="color: #10b981; font-weight: 700; font-size: 0.68rem;">⚖️ Telaio: 54%</span>
@@ -559,7 +559,7 @@
                                 </div>
                                 <div style="display: flex; justify-content: space-between; font-size: 0.75rem; background: rgba(255, 255, 255, 0.03); padding: 0.3rem 0.6rem; border-radius: 6px;">
                                     <span style="color: var(--text-muted);">TSB Attuale (Freschezza):</span>
-                                    <span style="font-weight: 700; color: #38bdf8;" id="prep-current-tsb">+7.6 TSB (Tapering Ottimale)</span>
+                                    <span style="font-weight: 700; color: #38bdf8;" id="prep-current-tsb">-0.0 TSB (In Scarico)</span>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; font-size: 0.75rem; background: rgba(255, 255, 255, 0.03); padding: 0.3rem 0.6rem; border-radius: 6px;">
                                     <span style="color: var(--text-muted);">TSB Target Gara:</span>
@@ -1183,7 +1183,7 @@
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🟢 Z2 Aerobico / FatMax (Target San Millán: 70-80%)</span>
-                            <span style="color:#10b981;" id="dist-z2-text">66.4% (Mese 62.3% → 🟡 +4.1% 7g)</span>
+                            <span style="color:#10b981;" id="dist-z2-text">66.4% (Mese 61.7% → 🟡 +4.7% 7g)</span>
                         </div>
                         <div class="dist-bar-track">
                             <div class="dist-bar-fill" id="dist-z2-bar" style="width: 66.4%; background: #10b981;"></div>
@@ -1193,7 +1193,7 @@
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🔵 Z1 Recupero Attivo (Target San Millán: 10-15%)</span>
-                            <span style="color:#38bdf8;" id="dist-z1-text">23.8% (Mese 27.2% → 🟢 -3.4% 7g)</span>
+                            <span style="color:#38bdf8;" id="dist-z1-text">23.8% (Mese 27.6% → 🟢 -3.8% 7g)</span>
                         </div>
                         <div class="dist-bar-track">
                             <div class="dist-bar-fill" id="dist-z1-bar" style="width: 23.8%; background: #38bdf8;"></div>
@@ -1203,7 +1203,7 @@
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🟡 Z3 Tempo / Zona Grigia (Target: ≤5% "No Z3")</span>
-                            <span style="color:#f59e0b;" id="dist-z3-text">7.2% (Mese 6.8% → 🟡 Deriva Z3 Moderata)</span>
+                            <span style="color:#f59e0b;" id="dist-z3-text">7.2% (Mese 6.9% → 🟡 Deriva Z3 Moderata)</span>
                         </div>
                         <div class="dist-bar-track">
                             <div class="dist-bar-fill" id="dist-z3-bar" style="width: 7.2%; background: #f59e0b;"></div>
@@ -1213,7 +1213,7 @@
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🟣 Z4-Z5 Soglia & VO2Max (Target San Millán: 10-15%)</span>
-                            <span style="color:#8b5cf6;" id="dist-z4z5-text">2.6% (Mese 3.7% → 🟢 Controllo Ottimale)</span>
+                            <span style="color:#8b5cf6;" id="dist-z4z5-text">2.6% (Mese 3.8% → 🟢 Controllo Ottimale)</span>
                         </div>
                         <div class="dist-bar-track">
                             <div class="dist-bar-fill" id="dist-z4z5-bar" style="width: 2.6%; background: #8b5cf6;"></div>
@@ -1237,13 +1237,13 @@
                 <div class="weather-windows-row">
                     <div class="weather-win-item">
                         <div class="weather-win-header">Mattina (8:00 - 12:00)</div>
-                        <div class="weather-win-temp" id="w-morning-temp">☀️ 7°C</div>
-                        <div class="weather-win-detail" id="w-morning-detail">Vento 3 km/h | Pioggia 0%</div>
+                        <div class="weather-win-temp" id="w-morning-temp">☀️ 8°C</div>
+                        <div class="weather-win-detail" id="w-morning-detail">Vento 6 km/h | Pioggia 0%</div>
                     </div>
 
                     <div class="weather-win-item">
                         <div class="weather-win-header">Pomeriggio (12:00 - 18:00)</div>
-                        <div class="weather-win-temp" id="w-afternoon-temp">⛅ 12°C</div>
+                        <div class="weather-win-temp" id="w-afternoon-temp">⛅ 11°C</div>
                         <div class="weather-win-detail" id="w-afternoon-detail">Vento 2 km/h | Pioggia 0%</div>
                     </div>
                 </div>
@@ -1694,6 +1694,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1796453979"></script>
+    <script src="static/js/app.js?v=1796457165"></script>
 </body>
 </html>
