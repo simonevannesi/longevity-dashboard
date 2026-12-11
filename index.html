@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1797002547">
+    <link rel="stylesheet" href="static/css/styles.css?v=1797012815">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 11/12 16:22.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 11/12 19:13.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -126,7 +126,7 @@
                     </div>
                 </div>
 
-                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV -- ms • FC 52 bpm • TSB +19.5</div>
+                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV -- ms • FC 51 bpm • TSB +19.5</div>
 
                 <!-- Drift Alert N=1 (visibile SOLO se rileva un cambiamento fisiologico significativo) -->
                 <div id="bento-phys-alert" style="display: none; font-size: 0.73rem; padding: 0.42rem 0.65rem; border-radius: 10px; border-left: 3px solid #10b981; background: rgba(16, 185, 129, 0.10); color: #e2e8f0; line-height: 1.3;">
@@ -242,8 +242,8 @@
                     </div>
                     <div class="bento-bio-col">
                         <span class="bento-bio-lbl">💓 RHR</span>
-                        <div class="bento-bio-val text-brand-sky" id="bento-rhr-val">52 <small>bpm</small></div>
-                        <span class="bento-bio-sub" id="bento-rhr-sub">Baseline: 45 bpm (+7 bpm)</span>
+                        <div class="bento-bio-val text-brand-sky" id="bento-rhr-val">51 <small>bpm</small></div>
+                        <span class="bento-bio-sub" id="bento-rhr-sub">Baseline: 44 bpm (+6 bpm)</span>
                     </div>
                     <div class="bento-bio-col">
                         <span class="bento-bio-lbl">🌙 Sonno</span>
@@ -338,7 +338,7 @@
                     </div>
                     <div class="bento-macro-item">
                         <span class="bento-macro-label">TDEE Attivo</span>
-                        <span class="bento-macro-val" id="bento-tdee-val" style="color: #f8fafc;">2,168 <small>kcal</small></span>
+                        <span class="bento-macro-val" id="bento-tdee-val" style="color: #f8fafc;">2,361 <small>kcal</small></span>
                     </div>
                 </div>
 
@@ -382,7 +382,7 @@
                         <span class="bar" style="height: 70%"></span>
                     </div>
                 </div>
-                <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#ef4444;">Soppressione Vagale Marcata (HRV --, Z=+0.0σ, RHR 52bpm). Riposo o scarico posturale assoluto.</div>
+                <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#ef4444;">Soppressione Vagale Marcata (HRV --, Z=+0.0σ, RHR 51bpm). Riposo o scarico posturale assoluto.</div>
                 <div id="desktop-battery-box" style="margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px dashed rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
                     <span id="desktop-battery-badge" style="font-size: 0.72rem; font-weight: 800; color: #ef4444;">🔴 REST DAY</span>
                     <strong id="desktop-battery-pct" style="font-size: 0.75rem; color: #ef4444;">35%</strong>
@@ -406,10 +406,10 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>🌙 Sonno / RHR</span>
-                    <span id="trend-sleep" class="trend-badge up" title="Sonno vs EWMA 28g (79.5) | RHR vs EWMA 28g (45.8 bpm)">0.0%</span>
+                    <span id="trend-sleep" class="trend-badge up" title="Sonno vs EWMA 28g (79.5) | RHR vs EWMA 28g (45.7 bpm)">0.0%</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-sleep"><span style="color:#10b981">---</span> <span style="opacity:0.5;">/</span> <span style="color:#ef4444">52 <span style="font-size:0.65em;">bpm</span></span></div>
+                    <div class="metric-value" id="kpi-sleep"><span style="color:#10b981">---</span> <span style="opacity:0.5;">/</span> <span style="color:#ef4444">51 <span style="font-size:0.65em;">bpm</span></span></div>
                     <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-sleep"><path d="M 0.0,8.5 L 2.1,9.0 L 4.1,9.8 L 6.2,9.0 L 8.3,6.4 L 10.3,9.8 L 12.4,6.8 L 14.5,4.3 L 16.6,7.3 L 18.6,9.0 L 20.7,5.1 L 22.8,5.6 L 24.8,11.5 L 26.9,8.5 L 29.0,9.0 L 31.0,9.0 L 33.1,4.3 L 35.2,6.0 L 37.2,6.0 L 39.3,3.0 L 41.4,7.3 L 43.4,5.1 L 45.5,11.9 L 47.6,11.5 L 49.7,13.6 L 51.7,3.9 L 53.8,11.1 L 55.9,23.0 L 57.9,9.8" stroke="#10b981"/></svg>
                 </div>
                 <div class="metric-subtitle"><span>Score / FC Riposo</span><span id="kpi-sleep-sub"></span></div>
@@ -617,7 +617,7 @@
                 <div class="nutrition-stat-box" id="box-tdee">
                     <div class="nutri-stat-header">
                         <span>⚡ SPESA TOTALE (OUT)</span>
-                        <span class="nutri-stat-val" id="nutri-tdee-val">2,168 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">kcal</span></span>
+                        <span class="nutri-stat-val" id="nutri-tdee-val">2,361 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">kcal</span></span>
                     </div>
                     <div class="nutri-breakdown-list">
                         <div class="nutri-breakdown-item">
@@ -1694,6 +1694,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1797002547"></script>
+    <script src="static/js/app.js?v=1797012815"></script>
 </body>
 </html>
