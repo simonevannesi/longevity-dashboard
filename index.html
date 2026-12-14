@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1797254254">
+    <link rel="stylesheet" href="static/css/styles.css?v=1797279667">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 14/12 14:17.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 14/12 21:21.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -73,6 +73,7 @@
             </div>
         </div>
         <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <button class="view-toggle-header-btn src-toggle-btn" onclick="toggleSources()" title="Mostra o nasconde fonti e spiegazioni">ⓘ Fonti</button>
             <button class="view-toggle-header-btn" id="btn-toggle-view-header" onclick="toggleDashboardView()" title="Passa tra vista Bento Mobile e Vista Completa">
                 <span id="btn-toggle-view-text">📱 Bento Mobile</span>
             </button>
@@ -103,6 +104,7 @@
                         <span class="bento-sync-icon" id="bento-sync-icon">🔄</span>
                         <span id="bento-sync-text">Sync</span>
                     </button>
+                    <button class="bento-mode-toggle" onclick="toggleSources()" title="Fonti e spiegazioni">ⓘ</button>
                     <button class="bento-mode-toggle" onclick="toggleDashboardView('desktop')" title="Passa a Vista Desktop Completa">💻</button>
                 </div>
             </div>
@@ -112,17 +114,17 @@
                 <div class="bento-card-header">
                     <span class="bento-card-eyebrow">🎯 COSA FARE OGGI</span>
                     <span class="bento-race-pill" id="bento-race-countdown" style="display: none;">🏁 Target</span>
-                    <span class="bento-readiness-badge" id="bento-readiness-badge" style="color:#facc15; border-color:#facc1555; background:#facc1518;">GIALLO</span>
+                    <span class="bento-readiness-badge" id="bento-readiness-badge" style="color:#f59e0b; border-color:#f59e0b55; background:#f59e0b18;">GIALLO</span>
                 </div>
 
                 <!-- Batteria Biologica N=1 (Continuous Score 0-100%) -->
                 <div class="bento-battery-row" id="bento-battery-box">
                     <div class="bento-battery-header" style="justify-content: space-between; align-items: center;">
-                        <span class="bento-battery-lbl" id="bento-battery-badge" style="color: #facc15; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px;">🟡 LIT DAY</span>
-                        <strong class="bento-battery-pct" id="bento-battery-pct" style="color: #facc15; font-size: 0.95rem;">47%</strong>
+                        <span class="bento-battery-lbl" id="bento-battery-badge" style="color: #f59e0b; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px;">🟡 LIT DAY</span>
+                        <strong class="bento-battery-pct" id="bento-battery-pct" style="color: #f59e0b; font-size: 0.95rem;">47%</strong>
                     </div>
                     <div class="bento-battery-track">
-                        <div class="bento-battery-fill" id="bento-battery-bar" style="width: 47%; background: #facc15;"></div>
+                        <div class="bento-battery-fill" id="bento-battery-bar" style="width: 47%; background: #f59e0b;"></div>
                     </div>
                 </div>
 
@@ -182,8 +184,11 @@
             <div class="bento-card" id="bento-sec-brief">
                 <div class="bento-card-header"><span class="bento-card-eyebrow">🧭 IN BREVE</span><span id="m-wellness-status" style="font-size:0.66rem; color:#94a3b8;"></span></div>
                 <div id="m-brief" style="display:flex; flex-direction:column; gap:0.25rem; font-size:0.74rem; line-height:1.35;">Caricamento...</div>
-                <div id="m-wellness-rows" style="display:flex; flex-direction:column; gap:0.3rem; margin-top:0.5rem;"></div>
-                <div id="m-quicklog" style="margin-top:0.45rem;"></div>
+                <details class="m-log-details">
+                    <summary>📝 Registra: sensazioni, gommone, forza, RPE, sintomi</summary>
+                    <div id="m-wellness-rows" style="display:flex; flex-direction:column; gap:0.3rem; margin-top:0.5rem;"></div>
+                    <div id="m-quicklog" style="margin-top:0.45rem;"></div>
+                </details>
             </div>
 
             <div class="bento-card bento-hero-training" id="bento-sec-load">
@@ -211,7 +216,7 @@
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">Ramp 7g</span>
-                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#facc15;">-3.6</span>
+                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#f59e0b;">-3.6</span>
                         <span class="bento-load-sub">CTL/sett</span>
                     </div>
                 </div>
@@ -238,7 +243,7 @@
             <div class="bento-card bento-card-health" id="bento-sec-health">
                 <div class="bento-card-header">
                     <span class="bento-card-eyebrow">🩺 BIOMETRICHE &amp; SNA</span>
-                    <span class="bento-badge-emerald" id="bento-health-status" style="color:#facc15; border-color:#facc1555;">LIT • Sotto LT1</span>
+                    <span class="bento-badge-emerald" id="bento-health-status" style="color:#f59e0b; border-color:#f59e0b55;">LIT • Sotto LT1</span>
                 </div>
 
                 <!-- Trio Biometrico del Mattino -->
@@ -330,7 +335,7 @@
                     </div>
                     <div class="weight-target">
                         <span>Target: <strong>82–83 kg</strong> (~12% BF)</span>
-                        <span class="weight-delta text-brand-emerald" id="bento-weight-delta" style="color:#facc15;">+0.4 kg vs media (85.2 kg)</span>
+                        <span class="weight-delta text-brand-emerald" id="bento-weight-delta" style="color:#f59e0b;">+0.4 kg vs media (85.2 kg)</span>
                     </div>
                 </div>
 
@@ -346,7 +351,7 @@
                     </div>
                     <div class="bento-macro-item">
                         <span class="bento-macro-label">TDEE Attivo</span>
-                        <span class="bento-macro-val" id="bento-tdee-val" style="color: #f8fafc;">2,194 <small>kcal</small></span>
+                        <span class="bento-macro-val" id="bento-tdee-val" style="color: #f8fafc;">2,174 <small>kcal</small></span>
                     </div>
                 </div>
 
@@ -374,21 +379,21 @@
         <!-- 7 KPI Cards Grid: STRICTLY 1 SINGLE ROW ON ALL SCREENS -->
         <div class="kpi-row-grid">
             <!-- 1. Readiness Card -->
-            <div class="kpi-card readiness-card theme-yellow" id="card-readiness" style="border-color:#facc15; box-shadow:0 0 20px #facc1533;">
+            <div class="kpi-card readiness-card theme-yellow" id="card-readiness" style="border-color:#f59e0b; box-shadow:0 0 20px #f59e0b33;">
                 <div class="kpi-card-header">
                     <span>✓ Readiness</span>
                     <span style="font-size:0.65rem; opacity:0.8;" id="readiness-date-badge">OGGI</span>
                 </div>
                 <div class="readiness-value-row">
-                    <div class="readiness-title" id="kpi-readiness" style="color:#facc15;">GIALLO</div>
+                    <div class="readiness-title" id="kpi-readiness" style="color:#f59e0b;">GIALLO</div>
                     <svg class="sparkline-svg" viewBox="0 0 90 30" id="readiness-hrv7-spark" style="width:90px;height:30px;" aria-label="Media HRV 7 giorni con banda normale"></svg>
                 </div>
-                <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#facc15;">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 43ms, banda 51–54 | RHR 51bpm).</div>
+                <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#f59e0b;">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 43ms, banda 51–54 | RHR 51bpm).</div>
                 <div id="data-freshness" style="font-size:0.64rem; margin-top:0.2rem;"></div>
                 <div id="readiness-hrv7-line" style="font-size:0.66rem; color:#94a3b8; margin-top:0.2rem; line-height:1.3;" title="Regola 7.A v2: media lnRMSSD 7 gg contro banda media ± 0,5 SD (Vesterinen 2016)"></div>
                 <div id="desktop-battery-box" style="margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px dashed rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
-                    <span id="desktop-battery-badge" style="font-size: 0.72rem; font-weight: 800; color: #facc15;">🟡 LIT DAY</span>
-                    <strong id="desktop-battery-pct" style="font-size: 0.75rem; color: #facc15;">47%</strong>
+                    <span id="desktop-battery-badge" style="font-size: 0.72rem; font-weight: 800; color: #f59e0b;">🟡 LIT DAY</span>
+                    <strong id="desktop-battery-pct" style="font-size: 0.75rem; color: #f59e0b;">47%</strong>
                 </div>
             </div>
 
@@ -474,9 +479,44 @@
             </div>
         </div>
 
-        <!-- Row 1: Workout Suggestions + Strategic Target Longevity & Race Calendar -->
-        <!-- 🧭 Check giornaliero N=1 (Regola delle prove §0.5) -->
-        <div class="dashboard-grid-row" style="grid-template-columns: 1fr;">
+        <!-- 🎯 RIGA 1 (14/12/2026): cosa fare oggi + check giornaliero -->
+        <div class="dashboard-grid-row hero-row" style="grid-template-columns: minmax(320px, 1fr) 1.6fr; align-items:start;">
+            <!-- 🎯 Workout Suggestions Card -->
+            <div class="dashboard-card" id="card-workout-suggestions">
+                <div class="dash-card-header">
+                    <span>🎯 Programmazione Allenamento di Oggi</span>
+                    <span style="font-size:0.72rem; color:var(--accent-gold);">🟡 LIT — BASSA INTENSITÀ, VOLUME INVARIATO</span>
+                </div>
+
+                <div class="workout-subcard" style="border-left: 3px solid #60a5fa;">
+                    <div class="workout-subcard-title">
+                        <span>🚴 Ciclismo: Z2 sotto LT1 (45-75 min, FC 125-140)</span>
+                        <span style="color:#10b981; font-size:0.75rem;">Consigliato</span>
+                    </div>
+                    <div class="workout-subcard-desc">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 43ms, banda 51–54 | RHR 51bpm). TSB 19. Vietate sessioni moderate/intense (Vesterinen 2016; Javaloyes 2019).</div>
+                    <div class="workout-subcard-meta">Con caldo: ore fresche, sali prima e dopo</div>
+                </div>
+
+                <div class="workout-subcard" style="border-left: 3px solid #34d399;">
+                    <div class="workout-subcard-title">
+                        <span>🏃 Corsa: Z2 facile sotto LT1 su terreno duro</span>
+                        <span style="color:#38bdf8; font-size:0.75rem;">Opzione Alternativa</span>
+                    </div>
+                    <div class="workout-subcard-desc">Passo di conversazione, niente sabbia soffice né ripetute. Volume secondo run_ctl (7.C).</div>
+                    <div class="workout-subcard-meta">Intensità di nuovo libera quando l'HRV 7 gg torna in banda</div>
+                </div>
+
+                <!-- Piano B (Meteo / Vento / Domenica Chiuso) -->
+                <div class="workout-subcard" style="border-left: 3px solid #f59e0b; background: rgba(245, 158, 11, 0.05);" id="card-desktop-planb">
+                    <div class="workout-subcard-title">
+                        <span id="desktop-planb-title">🌪️ 🏃 Fondo Protetto o Rulli Indoor (Piano B Meteo)</span>
+                        <span style="color:#f59e0b; font-size:0.75rem;" id="desktop-planb-target">6-8 km sterrato compatto (VT1 5:15-5:25 /km) o 45' Agilità Indoor</span>
+                    </div>
+                    <div class="workout-subcard-desc" id="desktop-planb-desc">Alternativa in caso di vento forte (> 20 nodi), maltempo o impianti comunali chiusi.</div>
+                    <div class="workout-subcard-meta">Alternativa in caso di vento > 20 nodi o impianti comunali chiusi</div>
+                </div>
+            </div>
+
             <div class="dashboard-card" id="card-daily-check">
                 <div class="dash-card-header">
                     <span>🧭 Check giornaliero</span>
@@ -495,7 +535,7 @@
                                                         <button id="log-save" style="padding:0.15rem 0.6rem; border-radius:6px; cursor:pointer; font-weight:700; font-size:0.72rem; border:1px solid #38bdf8; background:rgba(56,189,248,0.15); color:#e2e8f0;">Salva</button>
                             <span id="log-status" style="font-size:0.66rem; color:#94a3b8;"></span>
                         </div>
-                        <div style="font-size:0.64rem; color:#64748b; margin-top:0.35rem;" title="Saw, Main, Gastin 2016, BJSM 50:281">Le sensazioni seguono il carico meglio di FC e HRV (Saw 2016, revisione di 56 studi). Per ora si registrano; non cambiano lo stato.</div>
+                        <div class="src-note" title="Saw, Main, Gastin 2016, BJSM 50:281">Le sensazioni seguono il carico meglio di FC e HRV (Saw 2016, revisione di 56 studi). Per ora si registrano; non cambiano lo stato.</div>
                     </div>
                     <div class="workout-subcard" id="yesterday-box" style="border-left:3px solid #94a3b8;">
                         <div class="workout-subcard-title"><span>🔁 Verifica di ieri</span><span id="yesterday-date" style="font-size:0.68rem; color:#94a3b8;"></span></div>
@@ -505,18 +545,18 @@
                         <div class="workout-subcard-title"><span>📉 Perdita di forma</span><span id="detraining-level" style="font-size:0.68rem;"></span></div>
                         <div class="workout-subcard-desc" id="detraining-body">Caricamento...</div>
                     </div>
-                    <div class="workout-subcard" id="heat-box" style="border-left:3px solid #f97316;">
+                    <div class="workout-subcard" id="heat-box" style="border-left:3px solid #f59e0b;">
                         <div class="workout-subcard-title"><span>🌡️ Caldo & acclimatamento</span><span id="heat-verdict" style="font-size:0.68rem;"></span></div>
                         <div style="display:flex; flex-wrap:wrap; gap:0.3rem; align-items:center; font-size:0.72rem; margin:0.3rem 0;">
                             Fuori <input id="heat-ext" type="number" placeholder="°C" style="width:48px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
                             Stanza notte <input id="heat-room" type="number" placeholder="°C" style="width:48px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
                             Test tapis FC <input id="heat-hr" type="number" placeholder="bpm" style="width:52px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
                             a <input id="heat-t" type="number" placeholder="°C" style="width:44px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
-                            <button id="heat-save" style="padding:0.15rem 0.6rem; border-radius:6px; cursor:pointer; font-weight:700; font-size:0.72rem; border:1px solid #f97316; background:rgba(249,115,22,0.15); color:#e2e8f0;">Salva</button>
+                            <button id="heat-save" style="padding:0.15rem 0.6rem; border-radius:6px; cursor:pointer; font-weight:700; font-size:0.72rem; border:1px solid #f59e0b; background:rgba(245,158,11,0.15); color:#e2e8f0;">Salva</button>
                             <span id="heat-status" style="font-size:0.66rem; color:#94a3b8;"></span>
                         </div>
                         <div class="workout-subcard-desc" id="heat-body" style="font-size:0.72rem;">Caricamento...</div>
-                        <div style="font-size:0.62rem; color:#64748b;">Test: 10' sul tapis a 10 km/h e 1%, FC media dei minuti 5–10. Con l'acclimatamento la FC a carico fisso scende in 3–6 giorni (Kissling 2020; Akerman 2016).</div>
+                        <div class="src-note">Test: 10' sul tapis a 10 km/h e 1%, FC media dei minuti 5–10. Con l'acclimatamento la FC a carico fisso scende in 3–6 giorni (Kissling 2020; Akerman 2016).</div>
                     </div>
                 </div>
             </div>
@@ -541,7 +581,7 @@
                             <span id="test-status" style="font-size:0.66rem; color:#94a3b8;"></span>
                         </div>
                         <div id="form-test-list" style="font-size:0.72rem;"></div>
-                        <div style="font-size:0.62rem; color:#64748b; margin-top:0.3rem;">FC a carico fisso segue la forma (Lamberts 2011; revisione PMC9940993). Correzione a 20 °C: +1 bpm/°C (Exp Physiol 2023).</div>
+                        <div class="src-note">FC a carico fisso segue la forma (Lamberts 2011; revisione PMC9940993). Correzione a 20 °C: +1 bpm/°C (Exp Physiol 2023).</div>
                     </div>
                     <div class="workout-subcard" id="form-ef-box" style="border-left:3px solid #10b981;">
                         <div class="workout-subcard-title"><span>🚴 Efficienza e LT1 (storico)</span></div>
@@ -558,43 +598,8 @@
             </div>
         </div>
 
-        <div class="dashboard-grid-row">
-            <!-- 🎯 Workout Suggestions Card -->
-            <div class="dashboard-card" id="card-workout-suggestions">
-                <div class="dash-card-header">
-                    <span>🎯 Programmazione Allenamento di Oggi</span>
-                    <span style="font-size:0.72rem; color:var(--accent-gold);">🟡 LIT — BASSA INTENSITÀ, VOLUME INVARIATO</span>
-                </div>
-
-                <div class="workout-subcard" style="border-left: 3px solid #60a5fa;">
-                    <div class="workout-subcard-title">
-                        <span>🚴 Ciclismo: Z2 sotto LT1 (45-75 min, FC 125-140)</span>
-                        <span style="color:#10b981; font-size:0.75rem;">Consigliato</span>
-                    </div>
-                    <div class="workout-subcard-desc">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 43ms, banda 51–54 | RHR 51bpm). TSB 19. Vietate sessioni moderate/intense (Vesterinen 2016; Javaloyes 2019).</div>
-                    <div class="workout-subcard-meta">Con caldo: ore fresche, sali prima e dopo</div>
-                </div>
-
-                <div class="workout-subcard" style="border-left: 3px solid #34d399;">
-                    <div class="workout-subcard-title">
-                        <span>🏃 Corsa: Z2 facile sotto LT1 su terreno duro</span>
-                        <span style="color:#38bdf8; font-size:0.75rem;">Opzione Alternativa</span>
-                    </div>
-                    <div class="workout-subcard-desc">Passo di conversazione, niente sabbia soffice né ripetute. Volume secondo run_ctl (7.C).</div>
-                    <div class="workout-subcard-meta">Isteresi: intensità di nuovo libera quando la media HRV 7 gg torna alla media della banda</div>
-                </div>
-
-                <!-- Piano B (Meteo / Vento / Domenica Chiuso) -->
-                <div class="workout-subcard" style="border-left: 3px solid #f59e0b; background: rgba(245, 158, 11, 0.05);" id="card-desktop-planb">
-                    <div class="workout-subcard-title">
-                        <span id="desktop-planb-title">🌪️ 🏃 Fondo Protetto o Rulli Indoor (Piano B Meteo)</span>
-                        <span style="color:#f59e0b; font-size:0.75rem;" id="desktop-planb-target">6-8 km sterrato compatto (VT1 5:15-5:25 /km) o 45' Agilità Indoor</span>
-                    </div>
-                    <div class="workout-subcard-desc" id="desktop-planb-desc">Alternativa in caso di vento forte (> 20 nodi), maltempo o impianti comunali chiusi.</div>
-                    <div class="workout-subcard-meta">Alternativa in caso di vento > 20 nodi o impianti comunali chiusi</div>
-                </div>
-            </div>
-
+        <!-- 📅 Calendario eventi (riga intera) -->
+        <div class="dashboard-grid-row" style="grid-template-columns: 1fr;">
             <!-- 📅 Target Races & Prep % Card -->
             <div class="dashboard-card" id="card-race-calendar">
                 <div class="dash-card-header">
@@ -647,7 +652,7 @@
                 <div class="nutrition-stat-box" id="box-tdee">
                     <div class="nutri-stat-header">
                         <span>⚡ SPESA TOTALE (OUT)</span>
-                        <span class="nutri-stat-val" id="nutri-tdee-val">2,194 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">kcal</span></span>
+                        <span class="nutri-stat-val" id="nutri-tdee-val">2,174 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">kcal</span></span>
                     </div>
                     <div class="nutri-breakdown-list">
                         <div class="nutri-breakdown-item">
@@ -1268,13 +1273,13 @@
                     <div class="weather-win-item">
                         <div class="weather-win-header">Mattina (8:00 - 12:00)</div>
                         <div class="weather-win-temp" id="w-morning-temp">☀️ 31°C</div>
-                        <div class="weather-win-detail" id="w-morning-detail">Vento 17 km/h | Pioggia 29%</div>
+                        <div class="weather-win-detail" id="w-morning-detail">Vento 17 km/h | Pioggia 32%</div>
                     </div>
 
                     <div class="weather-win-item">
                         <div class="weather-win-header">Pomeriggio (12:00 - 18:00)</div>
                         <div class="weather-win-temp" id="w-afternoon-temp">⛅ 31°C</div>
-                        <div class="weather-win-detail" id="w-afternoon-detail">Vento 18 km/h | Pioggia 1%</div>
+                        <div class="weather-win-detail" id="w-afternoon-detail">Vento 18 km/h | Pioggia 5%</div>
                     </div>
                 </div>
 
@@ -1724,6 +1729,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1797254254"></script>
+    <script src="static/js/app.js?v=1797279667"></script>
 </body>
 </html>
