@@ -10,7 +10,7 @@
     --accent-green: #10b981;
     --accent-gold: #ffd700;
     --accent-silver: #94a3b8;
-    --accent-yellow: #facc15;
+    --accent-yellow: #f59e0b;
     --accent-red: #ef4444;
     --accent-blue: #3b82f6;
     --accent-cyan: #38bdf8;
@@ -300,7 +300,7 @@ body {
 .readiness-card.status-yellow,
 .readiness-card.theme-careful,
 .readiness-card.status-careful {
-    border-color: #facc15 !important;
+    border-color: #f59e0b !important;
     box-shadow: 0 0 20px rgba(250, 204, 21, 0.25) !important;
 }
 .readiness-card.theme-yellow .readiness-title,
@@ -311,13 +311,13 @@ body {
 .readiness-card.theme-careful .readiness-subtitle,
 .readiness-card.status-careful .readiness-title,
 .readiness-card.status-careful .readiness-subtitle {
-    color: #facc15 !important;
+    color: #f59e0b !important;
 }
 .readiness-card.theme-yellow .mini-histogram .bar,
 .readiness-card.status-yellow .mini-histogram .bar,
 .readiness-card.theme-careful .mini-histogram .bar,
 .readiness-card.status-careful .mini-histogram .bar {
-    background-color: #facc15 !important;
+    background-color: #f59e0b !important;
 }
 
 .readiness-card.theme-red,
@@ -397,7 +397,7 @@ body {
 }
 
 .trend-badge.neutral {
-    color: #facc15;
+    color: #f59e0b;
     background: rgba(250, 204, 21, 0.15);
 }
 
@@ -4689,7 +4689,7 @@ body.mode-bento .bento-hydration-row {
 }
 
 .bento-concise-item.presc-plan-b {
-    border-left: 3px solid #facc15;
+    border-left: 3px solid #f59e0b;
     background: rgba(250, 204, 21, 0.05);
 }
 
@@ -4722,7 +4722,7 @@ body.mode-bento .bento-hydration-row {
 }
 
 .pill-tier-yellow {
-    color: #facc15 !important;
+    color: #f59e0b !important;
     background: rgba(250, 204, 21, 0.15) !important;
     border: 1px solid rgba(250, 204, 21, 0.4) !important;
 }
@@ -4773,3 +4773,69 @@ body.mode-bento .bento-hydration-row {
 }
 
 
+
+
+/* =====================================================================
+   LOOK 14/12/2026 — scuro sobrio, meno testo, semaforo coerente
+   ===================================================================== */
+:root {
+    --bg-color: #0b1120;
+    --card-bg: #111a2e;
+    --card-border: rgba(255, 255, 255, 0.06);
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+    --neutral: #94a3b8;
+    --accent-yellow: #f59e0b;
+}
+body { background: var(--bg-color) !important; }
+.dashboard-card, .kpi-card, .nutrition-card, .latest-activity-card, .bento-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+.dashboard-card { justify-content: flex-start !important; }
+.dashboard-grid-row { align-items: start; }
+.dash-card-header > span:first-child { font-size: 1.02rem; letter-spacing: 0.2px; }
+.workout-subcard { background: rgba(255, 255, 255, 0.025) !important; border-radius: 10px; }
+.workout-subcard-desc { line-height: 1.45; }
+/* fonti e spiegazioni: nascoste, si aprono con ⓘ */
+.src-note { display: none; font-size: 0.66rem; color: #64748b; line-height: 1.35; margin-top: 0.25rem; }
+body.show-src .src-note { display: block; }
+.src-toggle-btn { opacity: 0.85; }
+body.show-src .src-toggle-btn { border-color: var(--ok) !important; color: var(--ok) !important; }
+/* gerarchia: riga «cosa fare oggi» in evidenza */
+.hero-row #card-workout-suggestions { border-top: 3px solid var(--ok) !important; }
+.hero-row #card-workout-suggestions .dash-card-header > span:first-child { font-size: 1.15rem; }
+/* KPI: numeri più leggibili */
+.metric-value, .readiness-title { font-size: 1.9rem !important; }
+.readiness-subtitle { font-size: 0.74rem !important; line-height: 1.35; }
+/* mobile */
+.bento-mobile-container { padding-bottom: 120px !important; }
+.m-log-details summary { cursor: pointer; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-top: 0.55rem; padding: 0.45rem 0.6rem; border: 1px solid var(--card-border); border-radius: 10px; list-style: none; }
+.m-log-details summary::-webkit-details-marker { display: none; }
+.m-log-details[open] summary { border-color: #38bdf8; }
+@media (max-width: 760px) {
+    .hero-row { grid-template-columns: 1fr !important; }
+    .metric-value, .readiness-title { font-size: 1.6rem !important; }
+}
+@media (max-width: 1100px) {
+    .hero-row { grid-template-columns: 1fr !important; }
+}
+
+/* «In breve» mobile — riquadri (14/12/2026) */
+#m-brief { gap: 0.5rem !important; }
+.mb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.mb-tile { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--c); border-radius: 12px; padding: 0.55rem 0.65rem; }
+.mb-label { display: flex; align-items: center; gap: 0.35rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #94a3b8; }
+.mb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); display: inline-block; }
+.mb-value { font-family: 'Outfit', 'Inter', sans-serif; font-size: 1.55rem; font-weight: 800; color: var(--c); line-height: 1.15; margin-top: 0.15rem; }
+.mb-value small { font-size: 0.7rem; font-weight: 600; color: #94a3b8; }
+.mb-sub { font-size: 0.7rem; color: #cbd5e1; margin-top: 0.1rem; line-height: 1.3; }
+.mb-alert { font-size: 0.74rem; font-weight: 600; color: var(--c); background: rgba(255,255,255,0.03); border: 1px solid var(--c); border-radius: 10px; padding: 0.4rem 0.6rem; }
+.mb-yday { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: #94a3b8; background: rgba(255,255,255,0.03); border-radius: 10px; padding: 0.45rem 0.65rem; }
+.mb-yday strong { color: var(--c); font-weight: 700; }
+
+/* doppione dello stato nella card «Cosa fare oggi» (14/12/2026) */
+#bento-readiness-badge { display: none !important; }
