@@ -108,20 +108,21 @@ function renderLatestActivity(dataArray) {
 
     const sport = last['Train type'] || 'Ciclismo';
     const sLow = sport.toLowerCase();
-    const isSwim = sLow.includes('swim') || sLow.includes('nuoto');
-    const isRun = sLow.includes('run') || sLow.includes('corsa') || sLow.includes('trail');
-    const isBike = sLow.includes('bike') || sLow.includes('ride') || sLow.includes('ciclismo');
+    const primaryLow = sLow.includes('+') ? sLow.split('+')[0].trim() : sLow;
+    const isSwim = primaryLow.includes('swim') || primaryLow.includes('nuoto');
+    const isRun = primaryLow.includes('run') || primaryLow.includes('corsa') || primaryLow.includes('trail');
+    const isBike = primaryLow.includes('bike') || primaryLow.includes('ride') || primaryLow.includes('ciclismo');
     let icon = '🏋️';
     let displaySport = sport;
-    if (sLow.includes('motocross') || sLow.includes('mx') || sLow.includes('pista') || sLow.includes('moto')) {
+    if (primaryLow.includes('motocross') || primaryLow.includes('mx') || primaryLow.includes('pista') || primaryLow.includes('moto')) {
         icon = '🏍️';
         displaySport = sLow.includes('cumulate') ? sport : 'Motocross';
     } else if (isBike) {
         icon = '🚴';
-        displaySport = sLow.includes('cumulate') ? sport.replace(/ride/i, 'Ciclismo').replace(/bike/i, 'Ciclismo') : 'Ciclismo';
+        displaySport = sLow.includes('cumulate') ? sport.replace(/ride/i, 'Ciclismo').replace(/bike/i, 'Ciclismo') : (sLow.includes('+') ? sport : 'Ciclismo');
     } else if (isRun) {
         icon = '🏃';
-        displaySport = sLow.includes('cumulate') ? sport.replace(/run/i, 'Corsa') : 'Corsa';
+        displaySport = sLow.includes('cumulate') ? sport.replace(/run/i, 'Corsa') : (sLow.includes('+') ? sport : 'Corsa');
     } else if (isSwim) {
         icon = '🏊';
         displaySport = 'Nuoto';
@@ -235,6 +236,7 @@ function renderLatestActivity(dataArray) {
     }
 
     const tssRaw = (wattVal !== null && wattVal > 0) ? getVal(last, 'TSS') : null;
+    const tssFallback = getVal(last, 'TSS');
     const hrtssCorr = getVal(last, 'hrTSS_run_bike_corrected', 'hrTSS');
     const hasHr = hr !== null && hr > 0;
 
@@ -250,6 +252,9 @@ function renderLatestActivity(dataArray) {
     } else if (hrtssCorr !== null && hrtssCorr > 0) {
         tssStr = `${hrtssCorr.toFixed(1)} hrTSS`;
         tssSubStr = 'Pure hrTSS (Termoregolato)';
+    } else if (tssFallback !== null && tssFallback > 0) {
+        tssStr = `${tssFallback.toFixed(1)} TSS`;
+        tssSubStr = ifVal !== null ? `IF ${ifVal.toFixed(2)}` : 'Carico Stimato';
     }
 
     // EF calculation & display
@@ -311,9 +316,9 @@ function renderLatestActivity(dataArray) {
         if (!note || note === 'nan' || note.trim() === '' || note.includes('Nessuna nota')) {
             displayNote = `🏊 Nuoto Aerobico: ${distDisplay} in ${durStr} @ ${powerValStr} con soli ${hr !== null ? Math.round(hr) : '--'} bpm medi (Soglia CSS: 1:30 /100m). Decompressione lombare e recupero vagale a zero impatto ortopedico.`;
         }
-    } else if (sLow.includes('motocross') || sLow.includes('mx') || sLow.includes('pista') || sLow.includes('moto')) {
+    } else if (primaryLow.includes('motocross') || primaryLow.includes('mx') || primaryLow.includes('pista') || primaryLow.includes('moto')) {
         if (!note || note === 'nan' || note.trim() === '' || note.includes('Nessuna nota')) {
-            displayNote = '⚡ Extra TSS Neuromuscolare (+25%): Calcolo del carico integrato con il moltiplicatore per consumo neuromuscolare, isometrico ed impegno adrenalinico da guida MX.';
+            displayNote = '🏍️ Motocross (§10 v2): carico aerobico via hrTSS standard (LTHR 169) e fatica neuromuscolare/presa tracciata via sRPE (finestra 48 h se RPE ≥ 7).';
         }
     }
     setEl('act-note', displayNote);
