@@ -45,7 +45,7 @@ function evalEwmaPctStatus(current, ewmaRef, warnPct, redPct, reverse = false) {
     if (eff <= -redPct) {
         return { color: '#ef4444', cls: 'down', pct, status: 'alert' };
     } else if (eff <= -warnPct) {
-        return { color: '#facc15', cls: 'neutral', pct, status: 'caution' };
+        return { color: '#f59e0b', cls: 'neutral', pct, status: 'caution' };
     } else {
         return { color: '#10b981', cls: 'up', pct, status: 'optimal' };
     }
@@ -68,7 +68,7 @@ function getTrendStatus(delta, threshold = 0.3, reverse = false) {
     } else if (val < -threshold) {
         return { color: '#ef4444', cls: 'down', status: 'declining' };
     } else {
-        return { color: '#facc15', cls: 'neutral', status: 'steady' };
+        return { color: '#f59e0b', cls: 'neutral', status: 'steady' };
     }
 }
 
@@ -510,7 +510,7 @@ function renderDashboard(dataArray) {
     const tsbDelta = (tsbVal !== null && tsbEwma !== null) ? (tsbVal - tsbEwma) : 0;
     const tsbStatus = (tsbVal !== null && tsbVal < -20.0)
         ? { color: '#ef4444', cls: 'down' }
-        : ((tsbVal !== null && tsbVal < -10.0) ? { color: '#facc15', cls: 'neutral' } : { color: '#10b981', cls: 'up' });
+        : ((tsbVal !== null && tsbVal < -10.0) ? { color: '#f59e0b', cls: 'neutral' } : { color: '#10b981', cls: 'up' });
     const tsbColor = tsbStatus.color;
 
     const tsbEl = document.getElementById('kpi-tsb');
@@ -1846,7 +1846,7 @@ function updateBentoView() {
     const tsbEl = document.getElementById('bento-tsb-val');
     if (tsbEl) {
         tsbEl.textContent = `${tsb >= 0 ? '+' : ''}${tsb.toFixed(1)}`;
-        tsbEl.style.color = (tsb < -20) ? '#ef4444' : (tsb < -10 ? '#facc15' : '#10b981');
+        tsbEl.style.color = (tsb < -20) ? '#ef4444' : (tsb < -10 ? '#f59e0b' : '#10b981');
     }
 
     const tsbStatusEl = document.getElementById('bento-tsb-status');
@@ -1858,7 +1858,7 @@ function updateBentoView() {
     if (rampEl && ctlAll.length >= 2) {
         const ctl7Ago = ctlAll.length >= 8 ? ctlAll[ctlAll.length - 8] : ctlAll[0];
         const ramp7 = Math.round((ctl - ctl7Ago) * 10) / 10;
-        const rampCol = (ramp7 > 5.0 || ramp7 < -5.0) ? '#ef4444' : ((ramp7 >= -2.5 && ramp7 <= 4.5) ? '#10b981' : '#facc15');
+        const rampCol = (ramp7 > 5.0 || ramp7 < -5.0) ? '#ef4444' : ((ramp7 >= -2.5 && ramp7 <= 4.5) ? '#10b981' : '#f59e0b');
         rampEl.textContent = `${ramp7 > 0 ? '+' : ''}${ramp7.toFixed(1)}`;
         rampEl.style.color = rampCol;
     }
@@ -1972,7 +1972,7 @@ function updateBentoView() {
             const z = n1 && n1.current_readiness ? n1.current_readiness.zone : null;
             if (!z) return;
             const hStatusTxt = z === 'ROSSO' ? 'Stress Severo' : (z === 'GIALLO' ? 'LIT • Sotto LT1' : 'Vagale Ottimale');
-            const hStatusCol = z === 'ROSSO' ? '#ef4444' : (z === 'GIALLO' ? '#facc15' : '#10b981');
+            const hStatusCol = z === 'ROSSO' ? '#ef4444' : (z === 'GIALLO' ? '#f59e0b' : '#10b981');
             healthStatusEl.textContent = hStatusTxt;
             healthStatusEl.style.color = hStatusCol;
             healthStatusEl.style.borderColor = hStatusCol + '55';
@@ -1997,7 +1997,7 @@ function updateBentoView() {
             const wIcon = document.getElementById('bento-workout-icon');
             const bTitle = document.getElementById('bento-bike-title');
             const bt = (w.bento_bike_title || w.bike_title || '').toLowerCase();
-            if (bTitle) bTitle.textContent = w.bento_bike_title || w.bike_title || 'Focus Programma';
+            if (bTitle) bTitle.textContent = _shortTitle(w.bento_bike_title || w.bike_title || 'Focus Programma');
             if (wIcon && bt) {
                 if (bt.includes('pista') || bt.includes('corsa') || bt.includes('tartan') || bt.includes('4x1000')) wIcon.textContent = '🏃‍♂️';
                 else if (bt.includes('nuoto') || bt.includes('vasca')) wIcon.textContent = '🏊‍♂️';
@@ -2009,11 +2009,11 @@ function updateBentoView() {
             const bTarget = document.getElementById('bento-bike-target');
             if (bTarget) bTarget.textContent = w.bento_bike_target || (w.bike_meta && w.bike_meta.includes('TSS') ? w.bike_meta.match(/\d+\s*TSS/)?.[0] || '60 TSS' : '60 TSS');
             const bMeta = document.getElementById('bento-bike-meta');
-            if (bMeta) bMeta.textContent = w.bento_bike_meta || w.bike_meta || 'Focus cadenza & recupero';
+            if (bMeta) bMeta.textContent = _shortMeta(w.bento_bike_meta || w.bike_meta || '');
 
             const rTitle = document.getElementById('bento-run-title');
             const rt = (w.bento_run_title || w.run_title || '');
-            if (rTitle) rTitle.textContent = rt || 'Cross-Training & Decompressione';
+            if (rTitle) rTitle.textContent = _shortTitle(rt || 'Cross-Training & Decompressione');
             const slot2Icon = document.getElementById('bento-slot2-icon');
             const rtLow = rt.toLowerCase();
             if (slot2Icon && rtLow) {
@@ -2037,7 +2037,7 @@ function updateBentoView() {
                 }
             }
             const rMeta = document.getElementById('bento-run-meta');
-            if (rMeta) rMeta.textContent = w.bento_run_meta || w.run_meta || 'Setup Fuerteventura';
+            if (rMeta) rMeta.textContent = _shortMeta(w.bento_run_meta || w.run_meta || '');
 
             const hyDesc = document.getElementById('bento-hyrox-desc');
             if (hyDesc) hyDesc.textContent = w.bento_hyrox_desc || (w.hyrox_title || 'Mobilità & Core');
@@ -2104,7 +2104,7 @@ function updateBentoView() {
                     const tCls = cur.zone === 'ROSSO' ? 'theme-red' : (cur.zone === 'GIALLO' ? 'theme-yellow' : (cur.zone === 'GOLD' ? 'theme-gold' : 'theme-silver'));
                     dCard.classList.add(tCls);
                     dCard.style.borderColor = cur.color;
-                    dCard.style.boxShadow = `0 0 20px ${cur.color}33`;
+                    dCard.style.boxShadow = 'none';
                     dCard.querySelectorAll('.mini-histogram .bar').forEach(b => { b.style.backgroundColor = cur.color; });
                 }
             }
@@ -2223,7 +2223,7 @@ function updateBentoView() {
         const kgMean = kgVals.reduce((a, b) => a + b, 0) / kgVals.length;
         const kgDiff = latestKg - kgMean;
         wDelta.textContent = `${kgDiff >= 0 ? '+' : ''}${kgDiff.toFixed(1)} kg vs media (${kgMean.toFixed(1)} kg)`;
-        wDelta.style.color = kgDiff <= 0.1 ? '#10b981' : '#facc15';
+        wDelta.style.color = kgDiff <= 0.1 ? '#10b981' : '#f59e0b';
     }
 
     if (nutri) {
@@ -2448,7 +2448,7 @@ function loadDailyCheck() {
                         <div><strong>Fatto:</strong> ${_esc(yc.done)}</div>
                         <div><strong>Esito:</strong> HRV 7 gg ${yc.rmssd7_yesterday} → ${yc.rmssd7_today} ms (${sign}${yc.delta_ms})${yc.rhr_delta != null ? ` • FC riposo ${yc.rhr_delta > 0 ? '+' : ''}${yc.rhr_delta}` : ''}</div>
                         <div style="color:${yc.color}; font-weight:700;">${_esc(yc.verdict)}</div>
-                        <div style="font-size:0.62rem; color:#64748b;">Criterio: ${_esc(yc.criterion)}</div>`;
+                        <div class="src-note">Criterio: ${_esc(yc.criterion)}</div>`;
                 }
             }
 
@@ -2461,7 +2461,7 @@ function loadDailyCheck() {
                 if (dLvl) { dLvl.textContent = dt.level === 'alert' ? '⚠️ ALLARME' : (dt.level === 'warn' ? 'ATTENZIONE' : 'OK'); dLvl.style.color = dt.color; }
                 dBody.innerHTML = `<div><strong>Giorni senza aerobico ≥ 30':</strong> ${dt.days_since_aerobic != null ? dt.days_since_aerobic : '--'}${dt.last_aerobic ? ` (ultimo: ${_esc(dt.last_aerobic)})` : ''}</div>
                     <div><strong>CTL 21 gg:</strong> ${dt.ctl_21d_ago != null ? dt.ctl_21d_ago.toFixed(1) : '--'} → ${dt.ctl_now != null ? dt.ctl_now.toFixed(1) : '--'}${dt.ctl_change_pct != null ? ` (${dt.ctl_change_pct > 0 ? '+' : ''}${dt.ctl_change_pct}%)` : ''}</div>
-                    <div style="font-size:0.62rem; color:#64748b;">${_esc(dt.evidence)} Allarme: ≥ 10 gg o CTL −15%.</div>`;
+                    <div class="src-note">${_esc(dt.evidence)} Allarme: ≥ 10 gg o CTL −15%.</div>`;
             }
         })
         .catch(err => console.error('Daily check:', err));
@@ -2539,7 +2539,7 @@ function loadFormProgress() {
                     <div>Carico rel. bici ${dlo.bike.rel != null ? dlo.bike.rel : '--'}${dlo.bike.warn ? ' ⚠️ picco' : ''} (avviso > 1.5)</div>
                     ${n1.nm_window && n1.nm_window.active ? `<div style="color:#f59e0b;"><strong>Recupero muscolare</strong> dopo ${_esc(n1.nm_window.what)} del ${_esc(n1.nm_window.since)} (RPE ${n1.nm_window.rpe}${n1.nm_window.src === 'ricordo' ? ', valore tipico' : ''}): ancora ${n1.nm_window.hours_left} h. ${_esc(n1.nm_window.rule)}</div>` : ''}
                     ${n1.global_load ? `<div>Carico globale sRPE 7 gg <strong>${n1.global_load.srpe_7d}</strong> UA (media sett. 28 gg ${n1.global_load.srpe_28d_week_avg}) • sessioni con RPE ${n1.global_load.coverage_28d_pct != null ? n1.global_load.coverage_28d_pct + '%' : '--'}${n1.global_load.last_mx ? ` • ultimo MX ${_esc(n1.global_load.last_mx.date)}: ${n1.global_load.last_mx.srpe} UA` : ''}</div>` : ''}
-                    <div style="font-size:0.62rem; color:#64748b;">${_esc(dlo.evidence)}</div></div>`;
+                    <div class="src-note">${_esc(dlo.evidence)}</div></div>`;
             }
 
             const af = n1.aerobic_form || {};
@@ -2562,11 +2562,11 @@ function loadFormProgress() {
             const eb = document.getElementById('form-ef-body');
             if (eb) {
                 const rides = af.ef_rides || [];
-                let h = '<div style="font-size:0.68rem; color:#94a3b8;">EF solo su uscite confrontabili (IF 0.65–0.78, ≥ 45\'): nei tuoi dati EF e IF hanno r = 0.95.</div>';
+                let h = '<div class="src-note">EF solo su uscite confrontabili (IF 0.65–0.78, ≥ 45\'): nei tuoi dati EF e IF hanno r = 0.95.</div>';
                 h += rides.length ? rides.slice(-5).reverse().map(x => `<div>${_esc(x.date)} • IF ${x.if.toFixed(2)} • EF ${x.ef.toFixed(2)}${x.ef_corr ? ` (corr. ${x.ef_corr.toFixed(2)})` : ''}${x.temp != null ? ` • ${x.temp}°C` : ''}</div>`).join('') : '<div>Nessuna uscita confrontabile.</div>';
                 if (af.lt1) {
                     h += `<div style="margin-top:0.35rem;"><strong>LT1 da DFA α1:</strong> ${af.lt1.mean} ± ${af.lt1.sd} bpm (${af.lt1.min}–${af.lt1.max}, ${af.lt1.n} test; ultimo ${af.lt1.last} il ${_esc(af.lt1.last_date)})</div>`;
-                    h += '<div style="font-size:0.62rem; color:#64748b;">Variazioni di ±3 bpm stanno nel rumore del metodo. La FC alle soglie non cambia col caldo (IJSPP 2021, PMID 33735834): cambia la potenza.</div>';
+                    h += '<div class="src-note">Variazioni di ±3 bpm stanno nel rumore del metodo. La FC alle soglie non cambia col caldo (IJSPP 2021, PMID 33735834): cambia la potenza.</div>';
                 }
                 eb.innerHTML = h;
             }
@@ -2580,11 +2580,11 @@ function loadFormProgress() {
                     h += `<div><strong>CTL:</strong> ${pr.ctl.toFixed(1)} → obiettivo ${pr.ctl_target} (≈ ${pr.weeks_to_target} sett. a +${pr.ramp_hi}/sett.)</div>`;
                     if (pr.weekly_tss_lo != null) h += `<div><strong>TSS settimanale:</strong> ${pr.weekly_tss_lo}–${pr.weekly_tss_hi} (rampa +${pr.ramp_lo}…+${pr.ramp_hi} CTL)</div>`;
                     h += `<div style="font-size:0.7rem; color:#cbd5e1;">${_esc(pr.note)}</div>`;
-                    h += `<div style="font-size:0.62rem; color:#64748b;">Calcolo dal modello CTL (τ 42 gg). Rampa = EURISTICA: nessun trial sul ritmo ottimale; la regola del 10% non ha ridotto gli infortuni (Buist 2008). ${_esc(pr.run_rule)}</div>`;
+                    h += `<div class="src-note">Calcolo dal modello CTL (τ 42 gg). Rampa = EURISTICA: nessun trial sul ritmo ottimale; la regola del 10% non ha ridotto gli infortuni (Buist 2008). ${_esc(pr.run_rule)}</div>`;
                 }
                 if (stg) {
                     h += `<div style="margin-top:0.35rem;"><strong>Forza:</strong> ${stg.sessions_7d} sedute negli ultimi 7 gg • media ${stg.avg_week_28d}/sett. su 28 gg • obiettivo ≥ ${stg.target_week}/sett.</div>`;
-                    h += `<div style="font-size:0.62rem; color:#64748b;">${_esc(stg.evidence)} Il TRX leggero conta come seduta ma non basta come carico per massa e osso.</div>`;
+                    h += `<div class="src-note">${_esc(stg.evidence)} Il TRX leggero conta come seduta ma non basta come carico per massa e osso.</div>`;
                     if (sb) { sb.textContent = `${stg.sessions_7d}/${stg.target_week} sett.`; sb.style.color = stg.color; }
                 }
                 pb.innerHTML = h;
@@ -2638,7 +2638,7 @@ function strengthProgressHtml(sp) {
     } else {
         h += '<div style="color:#94a3b8;">Nessuna serie registrata: registra 2–3 esercizi base con kg e ripetizioni (≤ 10 rip. per stimare il massimale).</div>';
     }
-    h += '<div style="font-size:0.62rem; color:#64748b;">1RM stimato con Epley, affidabile fino a 10 ripetizioni (Mayhew 2008; Reynolds 2006). Obiettivo carichi fino a 70–85% 1RM (NSCA 2019).</div>';
+    h += '<div class="src-note">1RM stimato con Epley, affidabile fino a 10 ripetizioni (Mayhew 2008; Reynolds 2006). Obiettivo carichi fino a 70–85% 1RM (NSCA 2019).</div>';
     return h;
 }
 
@@ -2657,14 +2657,33 @@ function renderBentoBrief(n1) {
     if (!el || !n1) return;
     const cur = n1.current_readiness || {}, tr = cur.hrv_trend || {};
     const rg = n1.discipline_load && n1.discipline_load.run, dt = n1.detraining, yc = n1.yesterday_check, stg = n1.strength;
+    const C = {ok: '#10b981', warn: '#f59e0b', bad: '#ef4444', neutral: '#94a3b8'};
+    const tile = (label, value, sub, color) => `<div class="mb-tile" style="--c:${color}"><div class="mb-label"><span class="mb-dot"></span>${label}</div><div class="mb-value">${value}</div><div class="mb-sub">${sub}</div></div>`;
+    // avvisi (solo se presenti)
+    const alerts = [];
     const fr = n1.data_freshness;
-    let h = (fr && !fr.ok) ? `<div style="color:#f59e0b;">⚠️ ${_esc(fr.msg)}</div>` : '';
-    h += `<div><strong style="color:${cur.color || '#94a3b8'}">${_esc(cur.zone || '--')}</strong> • HRV 7 gg ${tr.rmssd7 != null ? tr.rmssd7 : '--'} ms (banda ${tr.band_lower_ms != null ? tr.band_lower_ms : '--'}–${tr.band_upper_ms != null ? tr.band_upper_ms : '--'})${tr.lit_mode ? ` • rientro ≥ ${tr.band_mean_ms}` : ''}</div>`;
-    if (rg) h += `<div>🏃 Corsa <strong style="color:${rg.color}">${rg.label}</strong>: ${_esc(rg.prescription)}</div>`;
-    if (dt) h += `<div>📉 Forma: <strong style="color:${dt.color}">${dt.level === 'alert' ? 'ALLARME' : (dt.level === 'warn' ? 'ATTENZIONE' : 'OK')}</strong> • ${dt.days_since_aerobic != null ? dt.days_since_aerobic : '--'} gg senza aerobico ≥ 30' • CTL ${dt.ctl_change_pct != null ? dt.ctl_change_pct + '%' : '--'} in 21 gg</div>`;
-    if (yc) h += `<div>🔁 Ieri: <span style="color:${yc.color}">${_esc(yc.verdict)}</span></div>`;
-    if (stg) h += `<div>🏋️ Forza: ${stg.sessions_7d}/${stg.target_week} sedute in 7 gg</div>`;
-    if (n1.nm_window && n1.nm_window.active) h += `<div style="color:#f59e0b;">💪 Recupero muscolare dopo ${_esc(n1.nm_window.what)}: ancora ${n1.nm_window.hours_left} h — solo Z2</div>`;
+    if (fr && !fr.ok) alerts.push(`<div class="mb-alert" style="--c:${C.warn}">Dati della notte non ancora arrivati: apri Garmin Connect</div>`);
+    if (n1.symptoms_today && n1.symptoms_today.length) alerts.push(`<div class="mb-alert" style="--c:${C.bad}">Sintomi: ${_esc(n1.symptoms_today.join(', '))}</div>`);
+    if (n1.nm_window && n1.nm_window.active) alerts.push(`<div class="mb-alert" style="--c:${C.warn}">Recupero muscolare: ancora ${n1.nm_window.hours_left} h, solo Z2</div>`);
+    // riquadri
+    const hrvCol = tr.lit_mode ? C.warn : (tr.above_band ? C.ok : C.neutral);
+    const hrvSub = tr.lit_mode ? `banda ${Math.round(tr.band_lower_ms)}–${Math.round(tr.band_upper_ms)} · torna a ${Math.round(tr.band_mean_ms)}` : `banda ${Math.round(tr.band_lower_ms || 0)}–${Math.round(tr.band_upper_ms || 0)}`;
+    const runTxt = rg ? ({0: 'libera', 1: 'solo facile', 2: 'sostituisci'}[rg.level]) : '--';
+    const dtCol = dt ? ({alert: C.bad, warn: C.warn, ok: C.ok}[dt.level]) : C.neutral;
+    const dtVal = dt && dt.ctl_change_pct != null ? `${dt.ctl_change_pct > 0 ? '+' : ''}${Math.round(dt.ctl_change_pct)}%` : '--';
+    const dtSub = dt ? `fitness 21 gg · ${dt.days_since_aerobic != null ? dt.days_since_aerobic : '--'} gg senza Z2` : '';
+    const stCol = stg ? (stg.sessions_7d >= stg.target_week ? C.ok : (stg.sessions_7d === 1 ? C.warn : C.bad)) : C.neutral;
+    let h = alerts.join('');
+    h += '<div class="mb-grid">';
+    h += tile('HRV 7 gg', `${tr.rmssd7 != null ? Math.round(tr.rmssd7) : '--'}<small> ms</small>`, hrvSub, hrvCol);
+    h += tile('Corsa', rg ? rg.label : '--', runTxt, rg ? rg.color : C.neutral);
+    h += tile('Forma', dtVal, dtSub, dtCol);
+    h += tile('Forza', stg ? `${stg.sessions_7d}<small>/${stg.target_week}</small>` : '--', 'sedute in 7 gg', stCol);
+    h += '</div>';
+    if (yc) {
+        const d = yc.delta_ms; const arrow = d > 0 ? '↑' : (d < 0 ? '↓' : '→');
+        h += `<div class="mb-yday" style="--c:${yc.color}"><span>Ieri</span><strong>${arrow} HRV 7 gg ${yc.rmssd7_yesterday} → ${yc.rmssd7_today}</strong></div>`;
+    }
     el.innerHTML = h;
     const ql = document.getElementById('m-quicklog');
     if (ql && !ql.dataset.built) {
@@ -2727,7 +2746,7 @@ function renderTodayExtras(n1) {
         const nights = h.days.filter(d => d.temp_stanza != null || d.temp_esterna != null);
         let s = nights.length ? nights.slice(-5).map(d => `<div>${_esc(d.date)}: fuori ${d.temp_esterna != null ? d.temp_esterna + '°' : '--'} • stanza ${d.temp_stanza != null ? d.temp_stanza + '°' : '--'} • HRV ${d.hrv != null ? d.hrv : '--'} • FC ${d.rhr != null ? d.rhr : '--'}</div>`).join('')
                               : '<div style="color:#94a3b8;">Nessuna temperatura registrata.</div>';
-        if (h.warm_nights) s += `<div style="color:#f97316;">${h.warm_nights} notti con stanza > 24 °C negli ultimi 10 gg. ${_esc(h.note)}</div>`;
+        if (h.warm_nights) s += `<div style="color:#f59e0b;">${h.warm_nights} notti con stanza > 24 °C negli ultimi 10 gg. ${_esc(h.note)}</div>`;
         s += h.tests.length ? '<div style="margin-top:0.25rem;"><strong>Test tapis:</strong> ' + h.tests.map(x => `${_esc(x.date)} ${x.hr} bpm${x.temp != null ? ` (${x.temp}°)` : ''}`).join(' → ') + '</div>'
                             : '<div style="color:#94a3b8; margin-top:0.25rem;">Nessun test tapis: il primo fa da riferimento.</div>';
         hb.innerHTML = s;
@@ -2749,4 +2768,32 @@ function renderTodayExtras(n1) {
             if (Object.keys(body).length) _postDailyLog(body, document.getElementById('heat-status'));
         });
     }
+}
+
+
+// 14/12/2026 — fonti e spiegazioni a richiesta (ⓘ)
+function toggleSources(force) {
+    const on = (typeof force === 'boolean') ? force : !document.body.classList.contains('show-src');
+    document.body.classList.toggle('show-src', on);
+    try { localStorage.setItem('lp_show_src', on ? '1' : '0'); } catch (e) {}
+}
+document.addEventListener('DOMContentLoaded', () => {
+    try { if (localStorage.getItem('lp_show_src') === '1') document.body.classList.add('show-src'); } catch (e) {}
+});
+
+
+// 14/12/2026 — «Cosa fare oggi» su mobile: un'icona sola, titolo corto, una riga
+function _stripEmoji(s) {
+    return String(s || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+}
+function _shortTitle(s) {
+    let x = _stripEmoji(s);
+    x = x.replace(/^(Ciclismo|Bici|Corsa|Nuoto|Run|Bike)\s*(—|-|:)\s*/i, '');
+    x = x.replace(/\(([^)]*)\)/g, (m, inner) => '· ' + inner.replace(/\s*min/gi, '′').replace(/-/g, '–').replace(/,\s*/g, ' · '));
+    x = x.replace(/\s+·\s+·/g, ' ·');
+    return x.length > 46 ? x.slice(0, 45).trim() + '…' : x;
+}
+function _shortMeta(s) {
+    let x = _stripEmoji(s).split(/(?<=[.!])\s/)[0].replace(/[.]$/, '');
+    return x.length > 60 ? x.slice(0, 59).trim() + '…' : x;
 }
