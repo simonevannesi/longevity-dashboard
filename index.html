@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1797286197">
+    <link rel="stylesheet" href="static/css/styles.css?v=1797289489">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 14/12 23:09.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 15/12 00:04.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -97,7 +97,7 @@
             <div class="bento-top-bar">
                 <div class="bento-context-pill">
                     <span class="pulse-dot"></span>
-                    <span>📍 Lido di Camaiore • 📅 <strong>14/12/2026</strong> • 🍁 Fase 1</span>
+                    <span>📍 Lido di Camaiore • 📅 <strong>15/12/2026</strong> • 🍁 Fase 1</span>
                 </div>
                 <div class="bento-top-actions">
                     <button class="bento-sync-btn" id="btn-bento-sync" onclick="triggerManualSync()" title="Aggiorna Dati Strava e Garmin">
@@ -121,14 +121,14 @@
                 <div class="bento-battery-row" id="bento-battery-box">
                     <div class="bento-battery-header" style="justify-content: space-between; align-items: center;">
                         <span class="bento-battery-lbl" id="bento-battery-badge" style="color: #f59e0b; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px;">🟡 LIT DAY</span>
-                        <strong class="bento-battery-pct" id="bento-battery-pct" style="color: #f59e0b; font-size: 0.95rem;">47%</strong>
+                        <strong class="bento-battery-pct" id="bento-battery-pct" style="color: #f59e0b; font-size: 0.95rem;">64%</strong>
                     </div>
                     <div class="bento-battery-track">
-                        <div class="bento-battery-fill" id="bento-battery-bar" style="width: 47%; background: #f59e0b;"></div>
+                        <div class="bento-battery-fill" id="bento-battery-bar" style="width: 64%; background: #f59e0b;"></div>
                     </div>
                 </div>
 
-                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV 41 ms • FC 51 bpm • TSB +18.7</div>
+                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV -- ms • FC -- bpm • TSB +15.7</div>
 
                 <!-- Drift Alert N=1 (visibile SOLO se rileva un cambiamento fisiologico significativo) -->
                 <div id="bento-phys-alert" style="display: none; font-size: 0.73rem; padding: 0.42rem 0.65rem; border-radius: 10px; border-left: 3px solid #10b981; background: rgba(16, 185, 129, 0.10); color: #e2e8f0; line-height: 1.3;">
@@ -211,12 +211,12 @@
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">TSB</span>
-                        <span class="bento-load-val" id="bento-tsb-val" style="color:#10b981;">+18.7</span>
+                        <span class="bento-load-val" id="bento-tsb-val" style="color:#10b981;">+15.7</span>
                         <span class="bento-load-sub" id="bento-tsb-status">Freschezza</span>
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">Ramp 7g</span>
-                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#f59e0b;">-3.6</span>
+                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#f59e0b;">-2.9</span>
                         <span class="bento-load-sub">CTL/sett</span>
                     </div>
                 </div>
@@ -250,18 +250,18 @@
                 <div class="bento-bio-trio">
                     <div class="bento-bio-col">
                         <span class="bento-bio-lbl">🫀 HRV rMSSD</span>
-                        <div class="bento-bio-val text-brand-emerald" id="bento-hrv-val">41 <small>ms</small></div>
-                        <span class="bento-bio-sub" id="bento-hrv-sub">Norma: 47–57 ms (-1.7σ Cautela)</span>
+                        <div class="bento-bio-val text-brand-emerald" id="bento-hrv-val">-- <small>ms</small></div>
+                        <span class="bento-bio-sub" id="bento-hrv-sub">Norma: 47–57 ms (in attesa sync)</span>
                     </div>
                     <div class="bento-bio-col">
                         <span class="bento-bio-lbl">💓 RHR</span>
-                        <div class="bento-bio-val text-brand-sky" id="bento-rhr-val">51 <small>bpm</small></div>
-                        <span class="bento-bio-sub" id="bento-rhr-sub">Baseline: 45 bpm (+6 bpm)</span>
+                        <div class="bento-bio-val text-brand-sky" id="bento-rhr-val">-- <small>bpm</small></div>
+                        <span class="bento-bio-sub" id="bento-rhr-sub">Baseline: 45 bpm (in attesa sync)</span>
                     </div>
                     <div class="bento-bio-col">
                         <span class="bento-bio-lbl">🌙 Sonno</span>
-                        <div class="bento-bio-val text-brand-purple" id="bento-sleep-val">9.1 <small>h</small></div>
-                        <span class="bento-bio-sub" id="bento-sleep-sub">Score 77 • Ricarica Piena</span>
+                        <div class="bento-bio-val text-brand-purple" id="bento-sleep-val">-- <small>h</small></div>
+                        <span class="bento-bio-sub" id="bento-sleep-sub">In attesa sync Garmin</span>
                     </div>
                 </div>
 
@@ -273,7 +273,7 @@
                     </div>
                     <div class="autonomic-item">
                         <span class="autonomic-lbl">7g:</span>
-                        <strong class="text-brand-sky" id="bento-trend-7g">43.5 ms</strong>
+                        <strong class="text-brand-sky" id="bento-trend-7g">42.2 ms</strong>
                         <small id="bento-base-30g" style="color: #64748b; font-size: 0.66rem;">(EWMA 49.9)</small>
                     </div>
                 </div>
@@ -347,18 +347,18 @@
                     </div>
                     <div class="bento-macro-item">
                         <span class="bento-macro-label">Workout</span>
-                        <span class="bento-macro-val" id="bento-workout-val" style="color: #38bdf8;">+273 <small>kcal</small></span>
+                        <span class="bento-macro-val" id="bento-workout-val" style="color: #38bdf8;">-- <small>kcal</small></span>
                     </div>
                     <div class="bento-macro-item">
                         <span class="bento-macro-label">TDEE Attivo</span>
-                        <span class="bento-macro-val" id="bento-tdee-val" style="color: #f8fafc;">2,467 <small>kcal</small></span>
+                        <span class="bento-macro-val" id="bento-tdee-val" style="color: #f8fafc;">2,234 <small>kcal</small></span>
                     </div>
                 </div>
 
                 <!-- Idratazione & Capsule di Sale (Regola 7.E) -->
                 <div class="bento-hydration-row">
                     <div class="hydration-item">
-                        <span>💧 Acqua: <strong id="bento-water-val">2.3 L</strong></span>
+                        <span>💧 Acqua: <strong id="bento-water-val">2.5 L</strong></span>
                     </div>
                     <div class="hydration-item">
                         <span>🧂 Sale Victory: <strong id="bento-salt-val">0 Caps</strong></span>
@@ -388,12 +388,12 @@
                     <div class="readiness-title" id="kpi-readiness" style="color:#f59e0b;">GIALLO</div>
                     <svg class="sparkline-svg" viewBox="0 0 90 30" id="readiness-hrv7-spark" style="width:90px;height:30px;" aria-label="Media HRV 7 giorni con banda normale"></svg>
                 </div>
-                <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#f59e0b;">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 43ms, banda 51–54 | RHR 51bpm).</div>
+                <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#f59e0b;">HRV 7gg sotto banda (rientro a 53ms) (HRV 7gg 42ms, banda 52–54 | RHR --).</div>
                 <div id="data-freshness" style="font-size:0.64rem; margin-top:0.2rem;"></div>
                 <div id="readiness-hrv7-line" style="font-size:0.66rem; color:#94a3b8; margin-top:0.2rem; line-height:1.3;" title="Regola 7.A v2: media lnRMSSD 7 gg contro banda media ± 0,5 SD (Vesterinen 2016)"></div>
                 <div id="desktop-battery-box" style="margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px dashed rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
                     <span id="desktop-battery-badge" style="font-size: 0.72rem; font-weight: 800; color: #f59e0b;">🟡 LIT DAY</span>
-                    <strong id="desktop-battery-pct" style="font-size: 0.75rem; color: #f59e0b;">47%</strong>
+                    <strong id="desktop-battery-pct" style="font-size: 0.75rem; color: #f59e0b;">64%</strong>
                 </div>
             </div>
 
@@ -401,11 +401,11 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>⚡ HRV</span>
-                    <span id="trend-hrv" class="trend-badge down" title="vs Media Ponderata 28g (49.9 ms) | Giallo ≤ -6% • Rosso ≤ -12%">-17.9%</span>
+                    <span id="trend-hrv" class="trend-badge up" title="vs Media Ponderata 28g (49.9 ms) | Giallo ≤ -6% • Rosso ≤ -12%">0.0%</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-hrv"><span style="color:#ef4444">41 <span style="font-size:0.7em; opacity:0.8;">ms</span></span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-hrv"><path d="M 0.0,7.5 L 2.1,7.5 L 4.1,11.2 L 6.2,6.6 L 8.3,10.3 L 10.3,8.5 L 12.4,5.7 L 14.5,8.5 L 16.6,12.1 L 18.6,17.5 L 20.7,9.4 L 22.8,13.0 L 24.8,19.4 L 26.9,4.8 L 29.0,9.4 L 31.0,8.5 L 33.1,3.0 L 35.2,4.8 L 37.2,10.3 L 39.3,9.4 L 41.4,19.4 L 43.4,3.0 L 45.5,5.7 L 47.6,13.0 L 49.7,23.0 L 51.7,20.3 L 55.9,17.5 L 57.9,18.5 L 60.0,21.2" stroke="#ef4444"/></svg>
+                    <div class="metric-value" id="kpi-hrv">N/D</div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-hrv"><path d="M 0.0,7.5 L 2.1,11.2 L 4.1,6.6 L 6.2,10.3 L 8.3,8.5 L 10.3,5.7 L 12.4,8.5 L 14.5,12.1 L 16.6,17.5 L 18.6,9.4 L 20.7,13.0 L 22.8,19.4 L 24.8,4.8 L 26.9,9.4 L 29.0,8.5 L 31.0,3.0 L 33.1,4.8 L 35.2,10.3 L 37.2,9.4 L 39.3,19.4 L 41.4,3.0 L 43.4,5.7 L 45.5,13.0 L 47.6,23.0 L 49.7,20.3 L 53.8,17.5 L 55.9,18.5 L 57.9,21.2" stroke="#10b981"/></svg>
                 </div>
                 <div class="metric-subtitle"><span title="Valore della singola notte vs media EWMA 28 gg: descrive il dato, non decide lo stato (lo decide la Readiness)">Valore del giorno • rMSSD</span><span id="kpi-hrv-sub"></span></div>
             </div>
@@ -414,11 +414,11 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>🌙 Sonno / RHR</span>
-                    <span id="trend-sleep" class="trend-badge up" title="Sonno vs EWMA 28g (78.8) | RHR vs EWMA 28g (46.4 bpm)">-2.3%</span>
+                    <span id="trend-sleep" class="trend-badge up" title="Sonno vs EWMA 28g (78.8) | RHR vs EWMA 28g (46.4 bpm)">0.0%</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-sleep"><span style="color:#10b981">77</span> <span style="opacity:0.5;">/</span> <span style="color:#ef4444">51 <span style="font-size:0.65em;">bpm</span></span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-sleep"><path d="M 0.0,9.0 L 2.1,6.4 L 4.1,9.8 L 6.2,6.8 L 8.3,4.3 L 10.3,7.3 L 12.4,9.0 L 14.5,5.1 L 16.6,5.6 L 18.6,11.5 L 20.7,8.5 L 22.8,9.0 L 24.8,9.0 L 26.9,4.3 L 29.0,6.0 L 31.0,6.0 L 33.1,3.0 L 35.2,7.3 L 37.2,5.1 L 39.3,11.9 L 41.4,11.5 L 43.4,13.6 L 45.5,3.9 L 47.6,11.1 L 49.7,23.0 L 51.7,9.8 L 55.9,11.5 L 57.9,10.2 L 60.0,10.2" stroke="#10b981"/></svg>
+                    <div class="metric-value" id="kpi-sleep"><span style="color:#10b981">---</span> <span style="opacity:0.5;">/</span> <span style="color:#10b981">--- <span style="font-size:0.65em;">bpm</span></span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-sleep"><path d="M 0.0,6.4 L 2.1,9.8 L 4.1,6.8 L 6.2,4.3 L 8.3,7.3 L 10.3,9.0 L 12.4,5.1 L 14.5,5.6 L 16.6,11.5 L 18.6,8.5 L 20.7,9.0 L 22.8,9.0 L 24.8,4.3 L 26.9,6.0 L 29.0,6.0 L 31.0,3.0 L 33.1,7.3 L 35.2,5.1 L 37.2,11.9 L 39.3,11.5 L 41.4,13.6 L 43.4,3.9 L 45.5,11.1 L 47.6,23.0 L 49.7,9.8 L 53.8,11.5 L 55.9,10.2 L 57.9,10.2" stroke="#10b981"/></svg>
                 </div>
                 <div class="metric-subtitle"><span title="Valori della singola notte vs media EWMA 28 gg: descrivono il dato, non decidono lo stato">Valore del giorno • Score / FC</span><span id="kpi-sleep-sub"></span></div>
             </div>
@@ -427,24 +427,24 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>⚖️ Bilancio TSB</span>
-                    <span id="trend-tsb" class="trend-badge up" title="Delta vs EWMA 14g (+12.7) | Verde ≥ -10 • Giallo -20..-10 • Rosso < -20">+6.0</span>
+                    <span id="trend-tsb" class="trend-badge up" title="Delta vs EWMA 14g (+13.1) | Verde ≥ -10 • Giallo -20..-10 • Rosso < -20">+2.6</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-tsb"><span style="color:#10b981">+18.7</span> <span style="font-size:0.7em; opacity:0.8;">TSB</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-tsb"><path d="M 0.0,17.3 L 2.1,20.1 L 4.1,23.0 L 6.2,21.2 L 8.3,20.0 L 10.3,20.2 L 12.4,21.1 L 14.5,20.6 L 16.6,16.8 L 18.6,19.8 L 20.7,14.7 L 22.8,13.0 L 24.8,19.3 L 26.9,14.3 L 29.0,10.3 L 31.0,10.2 L 33.1,13.4 L 35.2,9.6 L 37.2,11.8 L 39.3,12.7 L 41.4,21.2 L 43.4,16.2 L 45.5,12.1 L 47.6,8.7 L 49.7,7.0 L 51.7,8.7 L 53.8,7.1 L 55.9,5.9 L 57.9,3.7 L 60.0,3.0" stroke="#10b981"/></svg>
+                    <div class="metric-value" id="kpi-tsb"><span style="color:#10b981">+15.7</span> <span style="font-size:0.7em; opacity:0.8;">TSB</span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-tsb"><path d="M 0.0,20.1 L 2.1,23.0 L 4.1,21.2 L 6.2,20.0 L 8.3,20.2 L 10.3,21.1 L 12.4,20.6 L 14.5,16.8 L 16.6,19.8 L 18.6,14.7 L 20.7,13.0 L 22.8,19.3 L 24.8,14.3 L 26.9,10.3 L 29.0,10.2 L 31.0,13.4 L 33.1,9.6 L 35.2,11.8 L 37.2,12.7 L 39.3,21.2 L 41.4,16.2 L 43.4,12.1 L 45.5,8.7 L 47.6,7.0 L 49.7,8.7 L 51.7,7.1 L 53.8,5.9 L 55.9,3.7 L 57.9,3.0 L 60.0,6.0" stroke="#10b981"/></svg>
                 </div>
-                <div class="metric-subtitle"><span>TSB / Carico rel.</span><span id="kpi-tsb-sub"><span style="color:#94a3b8; font-weight:600;" title="ATL/CTL: carico acuto rispetto a quello abituale">Carico rel. 0.47</span></span></div>
+                <div class="metric-subtitle"><span>TSB / Carico rel.</span><span id="kpi-tsb-sub"><span style="color:#94a3b8; font-weight:600;" title="ATL/CTL: carico acuto rispetto a quello abituale">Carico rel. 0.56</span></span></div>
             </div>
 
             <!-- 5. Total CTL Card -->
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>📊 Total CTL</span>
-                    <span id="trend-total-ctl" class="trend-badge down" title="vs Media Ponderata 30g (40.7) | Giallo ≤ -5% • Rosso ≤ -10%">-12.7%</span>
+                    <span id="trend-total-ctl" class="trend-badge down" title="vs Media Ponderata 30g (40.3) | Giallo ≤ -5% • Rosso ≤ -10%">-12.0%</span>
                 </div>
                 <div class="compact-val-row">
                     <div class="metric-value" id="kpi-total-ctl"><span style="color:#ef4444">35.5</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-total-ctl"><path d="M 0.0,4.0 L 2.1,3.0 L 4.1,3.6 L 6.2,4.2 L 8.3,4.2 L 10.3,4.0 L 12.4,4.2 L 14.5,5.9 L 16.6,4.8 L 18.6,7.1 L 20.7,8.1 L 22.8,6.1 L 24.8,8.3 L 26.9,10.3 L 29.0,11.2 L 31.0,10.6 L 33.1,12.4 L 35.2,12.4 L 37.2,12.6 L 39.3,9.5 L 41.4,11.6 L 43.4,13.6 L 45.5,15.7 L 47.6,17.1 L 49.7,17.3 L 51.7,18.7 L 53.8,19.9 L 55.9,21.8 L 57.9,23.0 L 60.0,23.0" stroke="#ef4444"/></svg>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-total-ctl"><path d="M 0.0,3.0 L 2.1,3.6 L 4.1,4.2 L 6.2,4.2 L 8.3,4.0 L 10.3,4.2 L 12.4,5.9 L 14.5,4.8 L 16.6,7.1 L 18.6,8.1 L 20.7,6.1 L 22.8,8.3 L 24.8,10.3 L 26.9,11.2 L 29.0,10.6 L 31.0,12.4 L 33.1,12.4 L 35.2,12.6 L 37.2,9.5 L 39.3,11.6 L 41.4,13.6 L 43.4,15.7 L 45.5,17.1 L 47.6,17.3 L 49.7,18.7 L 51.7,19.9 L 53.8,21.8 L 55.9,23.0 L 57.9,23.0 L 60.0,23.0" stroke="#ef4444"/></svg>
                 </div>
                 <div class="metric-subtitle"><span>Fitness Globale</span><span id="kpi-total-ctl-sub"></span></div>
             </div>
@@ -453,11 +453,11 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>🚴 Bike CTL</span>
-                    <span id="trend-bike-ctl" class="trend-badge down" title="vs Media Ponderata 30g (19.8) | Giallo ≤ -8% • Rosso ≤ -18%">-20.3%</span>
+                    <span id="trend-bike-ctl" class="trend-badge down" title="vs Media Ponderata 30g (19.6) | Giallo ≤ -8% • Rosso ≤ -18%">-19.3%</span>
                 </div>
                 <div class="compact-val-row">
                     <div class="metric-value" id="kpi-bike-ctl"><span style="color:#ef4444">15.8</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-bike-ctl"><path d="M 0.0,3.0 L 2.1,4.6 L 4.1,4.1 L 6.2,3.3 L 8.3,4.6 L 10.3,3.0 L 12.4,4.4 L 14.5,6.0 L 16.6,3.3 L 18.6,4.9 L 20.7,5.5 L 22.8,6.8 L 24.8,8.2 L 26.9,9.8 L 29.0,10.9 L 31.0,8.8 L 33.1,10.1 L 35.2,8.8 L 37.2,10.1 L 39.3,11.5 L 41.4,12.6 L 43.4,14.0 L 45.5,15.3 L 47.6,16.4 L 49.7,17.5 L 51.7,18.9 L 53.8,20.0 L 55.9,21.1 L 57.9,22.2 L 60.0,23.0" stroke="#ef4444"/></svg>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-bike-ctl"><path d="M 0.0,4.6 L 2.1,4.1 L 4.1,3.3 L 6.2,4.6 L 8.3,3.0 L 10.3,4.4 L 12.4,6.0 L 14.5,3.3 L 16.6,4.9 L 18.6,5.5 L 20.7,6.8 L 22.8,8.2 L 24.8,9.8 L 26.9,10.9 L 29.0,8.8 L 31.0,10.1 L 33.1,8.8 L 35.2,10.1 L 37.2,11.5 L 39.3,12.6 L 41.4,14.0 L 43.4,15.3 L 45.5,16.4 L 47.6,17.5 L 49.7,18.9 L 51.7,20.0 L 53.8,21.1 L 55.9,22.2 L 57.9,23.0 L 60.0,23.0" stroke="#ef4444"/></svg>
                 </div>
                 <div class="metric-subtitle"><span>Carico Bici</span><span id="kpi-bike-ctl-sub"><span style="color:#94a3b8; font-weight:600;">Carico rel. 0.19</span></span></div>
             </div>
@@ -466,11 +466,11 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>🏃 Run CTL</span>
-                    <span id="trend-run-ctl" class="trend-badge up" title="vs Media Ponderata 30g (10.2) | Giallo ≤ -8% • Rosso ≤ -18%">+5.7%</span>
+                    <span id="trend-run-ctl" class="trend-badge up" title="vs Media Ponderata 30g (10.3) | Giallo ≤ -8% • Rosso ≤ -18%">+5.3%</span>
                 </div>
                 <div class="compact-val-row">
                     <div class="metric-value" id="kpi-run-ctl"><span style="color:#10b981">10.8</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-run-ctl"><path d="M 0.0,20.9 L 2.1,16.1 L 4.1,17.5 L 6.2,18.9 L 8.3,20.2 L 10.3,22.3 L 12.4,18.2 L 14.5,19.6 L 16.6,20.9 L 18.6,23.0 L 20.7,23.0 L 22.8,10.6 L 24.8,12.0 L 26.9,14.0 L 29.0,11.3 L 31.0,12.7 L 33.1,14.7 L 35.2,16.1 L 37.2,17.5 L 39.3,3.0 L 41.4,4.4 L 43.4,6.4 L 45.5,8.5 L 47.6,9.9 L 49.7,7.8 L 51.7,9.9 L 53.8,11.3 L 55.9,13.3 L 57.9,13.3 L 60.0,8.5" stroke="#10b981"/></svg>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-run-ctl"><path d="M 0.0,16.1 L 2.1,17.5 L 4.1,18.9 L 6.2,20.2 L 8.3,22.3 L 10.3,18.2 L 12.4,19.6 L 14.5,20.9 L 16.6,23.0 L 18.6,23.0 L 20.7,10.6 L 22.8,12.0 L 24.8,14.0 L 26.9,11.3 L 29.0,12.7 L 31.0,14.7 L 33.1,16.1 L 35.2,17.5 L 37.2,3.0 L 39.3,4.4 L 41.4,6.4 L 43.4,8.5 L 45.5,9.9 L 47.6,7.8 L 49.7,9.9 L 51.7,11.3 L 53.8,13.3 L 55.9,13.3 L 57.9,8.5 L 60.0,8.5" stroke="#10b981"/></svg>
                 </div>
                 <div class="metric-subtitle">
                     <span id="desktop-chassis-badge" title="Telaio/Motore: 68% (Equilibrato)" style="color: #10b981; font-weight: 700; font-size: 0.68rem;">⚖️ Telaio: 68%</span>
@@ -493,7 +493,7 @@
                         <span>🚴 Ciclismo: Z2 sotto LT1 (45-75 min, FC 125-140)</span>
                         <span style="color:#10b981; font-size:0.75rem;">Consigliato</span>
                     </div>
-                    <div class="workout-subcard-desc">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 43ms, banda 51–54 | RHR 51bpm). TSB 19. Vietate sessioni moderate/intense (Vesterinen 2016; Javaloyes 2019).</div>
+                    <div class="workout-subcard-desc">HRV 7gg sotto banda (rientro a 53ms) (HRV 7gg 42ms, banda 52–54 | RHR --). TSB 16. Vietate sessioni moderate/intense (Vesterinen 2016; Javaloyes 2019).</div>
                     <div class="workout-subcard-meta">Con caldo: ore fresche, sali prima e dopo</div>
                 </div>
 
@@ -623,7 +623,7 @@
                     </div>
 
                     <!-- Lista Altri Eventi Calendario -->
-                    <div style="display: flex; flex-direction: column; gap: 0.4rem; max-height: 520px; overflow-y: auto; padding-right: 2px;" id="upcoming-events-list"><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏋️ HYROX Verona (Veronafiere)</span><span style="color: var(--text-muted);">30/01 (tra 47 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI INVERNALI DI LANCI - prova regionale</span><span style="color: var(--text-muted);">30/01 (tra 47 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI ITALIANI di PROVE MULTIPLE INDOOR MASTER E CAMPIONATI ITALIANI INVERNALI di LAN</span><span style="color: var(--text-muted);">06/02 (tra 54 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>⛰️ Brunello Crossing Montalcino (Trail Val d'Orcia)</span><span style="color: var(--text-muted);">14/02 (tra 62 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI ITALIANI INDOOR MASTER</span><span style="color: var(--text-muted);">05/03 (tra 81 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🚴 Granfondo Strade Bianche Siena (Edizione 2027)</span><span style="color: var(--text-muted);">07/03 (tra 83 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏍️ Campionato Regionale Motocross Toscana FMI (Round 1)</span><span style="color: var(--text-muted);">07/03 (tra 83 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI MONDIALI INDOOR MASTER</span><span style="color: var(--text-muted);">18/03 (tra 94 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏃🚴🏃 Duathlon Classico del Litorale Pisano (No Draft)</span><span style="color: var(--text-muted);">29/03 (tra 105 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI ITALIANI PENTATHLON dei LANCI MASTER INVERNALE</span><span style="color: var(--text-muted);">03/04 (tra 110 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏃🚴🏃 Duathlon Sprint della Lunigiana (Aulla)</span><span style="color: var(--text-muted);">11/04 (tra 118 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATO ITALIANO INDIVIDUALE ASSOLUTO, PROMESSE e MASTER - "FESTA DEI 10.000 su pista"</span><span style="color: var(--text-muted);">24/04 (tra 131 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ C.D.S. REGIONALE MASTER SU PISTA (valido come prova della Fase di Qualificazione) entro il</span><span style="color: var(--text-muted);">02/05 (tra 139 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI REGIONALI INDIVIDUALI MASTER SU PISTA (validi come prova della Fase di Qualific</span><span style="color: var(--text-muted);">23/05 (tra 160 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏋️ HYROX Rimini (Rimini Wellness)</span><span style="color: var(--text-muted);">29/05 (tra 166 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ Meeting Pista Toscana FIDAL — Test 400m SENZA Chiodate (Gate 62"-64")</span><span style="color: var(--text-muted);">29/05 (tra 166 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI ITALIANI MASTER DI PROVE MULTIPLE e STAFFETTE (4x100 M/F; 4x400 M/F; 4x100 MIST</span><span style="color: var(--text-muted);">29/05 (tra 166 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏊🏃 8° Swimrun del Bilancino (Circuito Nazionale FITRI)</span><span style="color: var(--text-muted);">06/06 (tra 174 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ Finale Nazionale C.d.S. Master su Pista FIDAL 2027</span><span style="color: var(--text-muted);">19/06 (tra 187 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ C.D.S. MASTER SU PISTA - Finale Nazionale</span><span style="color: var(--text-muted);">19/06 (tra 187 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ Campionati Regionali Individuali Master Toscana su Pista (400m SM50)</span><span style="color: var(--text-muted);">26/06 (tra 194 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI EUROPEI MASTER</span><span style="color: var(--text-muted);">11/08 (tra 240 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI REGIONALI PENTATHLON dei LANCI MASTER entro il 5 settembre 2027</span><span style="color: var(--text-muted);">05/09 (tra 265 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ Campionati Italiani Individuali Master su Pista FIDAL 2027 — 400m SM50</span><span style="color: var(--text-muted);">17/09 (tra 277 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ TROFEO DELLE REGIONI MASTER su PISTA</span><span style="color: var(--text-muted);">09/10 (tra 299 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI ITALIANI PENTATHLON dei LANCI MASTER ESTIVO</span><span style="color: var(--text-muted);">23/10 (tra 313 gg)</span></div></div>
+                    <div style="display: flex; flex-direction: column; gap: 0.4rem; max-height: 520px; overflow-y: auto; padding-right: 2px;" id="upcoming-events-list"><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏋️ HYROX Verona (Veronafiere)</span><span style="color: var(--text-muted);">30/01 (tra 46 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI INVERNALI DI LANCI - prova regionale</span><span style="color: var(--text-muted);">30/01 (tra 46 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI ITALIANI di PROVE MULTIPLE INDOOR MASTER E CAMPIONATI ITALIANI INVERNALI di LAN</span><span style="color: var(--text-muted);">06/02 (tra 53 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>⛰️ Brunello Crossing Montalcino (Trail Val d'Orcia)</span><span style="color: var(--text-muted);">14/02 (tra 61 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI ITALIANI INDOOR MASTER</span><span style="color: var(--text-muted);">05/03 (tra 80 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🚴 Granfondo Strade Bianche Siena (Edizione 2027)</span><span style="color: var(--text-muted);">07/03 (tra 82 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏍️ Campionato Regionale Motocross Toscana FMI (Round 1)</span><span style="color: var(--text-muted);">07/03 (tra 82 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI MONDIALI INDOOR MASTER</span><span style="color: var(--text-muted);">18/03 (tra 93 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏃🚴🏃 Duathlon Classico del Litorale Pisano (No Draft)</span><span style="color: var(--text-muted);">29/03 (tra 104 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI ITALIANI PENTATHLON dei LANCI MASTER INVERNALE</span><span style="color: var(--text-muted);">03/04 (tra 109 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏃🚴🏃 Duathlon Sprint della Lunigiana (Aulla)</span><span style="color: var(--text-muted);">11/04 (tra 117 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATO ITALIANO INDIVIDUALE ASSOLUTO, PROMESSE e MASTER - "FESTA DEI 10.000 su pista"</span><span style="color: var(--text-muted);">24/04 (tra 130 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ C.D.S. REGIONALE MASTER SU PISTA (valido come prova della Fase di Qualificazione) entro il</span><span style="color: var(--text-muted);">02/05 (tra 138 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI REGIONALI INDIVIDUALI MASTER SU PISTA (validi come prova della Fase di Qualific</span><span style="color: var(--text-muted);">23/05 (tra 159 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏋️ HYROX Rimini (Rimini Wellness)</span><span style="color: var(--text-muted);">29/05 (tra 165 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ Meeting Pista Toscana FIDAL — Test 400m SENZA Chiodate (Gate 62"-64")</span><span style="color: var(--text-muted);">29/05 (tra 165 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI ITALIANI MASTER DI PROVE MULTIPLE e STAFFETTE (4x100 M/F; 4x400 M/F; 4x100 MIST</span><span style="color: var(--text-muted);">29/05 (tra 165 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏊🏃 8° Swimrun del Bilancino (Circuito Nazionale FITRI)</span><span style="color: var(--text-muted);">06/06 (tra 173 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ Finale Nazionale C.d.S. Master su Pista FIDAL 2027</span><span style="color: var(--text-muted);">19/06 (tra 186 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ C.D.S. MASTER SU PISTA - Finale Nazionale</span><span style="color: var(--text-muted);">19/06 (tra 186 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ Campionati Regionali Individuali Master Toscana su Pista (400m SM50)</span><span style="color: var(--text-muted);">26/06 (tra 193 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI EUROPEI MASTER</span><span style="color: var(--text-muted);">11/08 (tra 239 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI REGIONALI PENTATHLON dei LANCI MASTER entro il 5 settembre 2027</span><span style="color: var(--text-muted);">05/09 (tra 264 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ Campionati Italiani Individuali Master su Pista FIDAL 2027 — 400m SM50</span><span style="color: var(--text-muted);">17/09 (tra 276 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ TROFEO DELLE REGIONI MASTER su PISTA</span><span style="color: var(--text-muted);">09/10 (tra 298 gg)</span></div><div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px;"><span>🏟️ CAMPIONATI ITALIANI PENTATHLON dei LANCI MASTER ESTIVO</span><span style="color: var(--text-muted);">23/10 (tra 312 gg)</span></div></div>
                 </div>
             </div>
         </div>
@@ -636,7 +636,7 @@
                     <span style="font-weight: 800; font-size: 1.05rem; letter-spacing: -0.3px;">Peso Corporeo, Spesa Energetica &amp; Idratazione</span>
                     <div style="display: inline-flex; align-items: center; gap: 0.25rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 0.15rem 0.4rem; margin-left: 0.25rem;">
                         <button type="button" onclick="shiftNutritionDate(-1)" title="Giorno precedente" style="background: none; border: none; color: #38bdf8; cursor: pointer; font-size: 0.78rem; font-weight: 800; padding: 0.1rem 0.35rem;">◀</button>
-                        <span style="font-size: 0.75rem; color: #f8fafc; font-weight: 700; min-width: 110px; text-align: center;" id="nutrition-date-label">14/12/2026</span>
+                        <span style="font-size: 0.75rem; color: #f8fafc; font-weight: 700; min-width: 110px; text-align: center;" id="nutrition-date-label">15/12/2026</span>
                         <button type="button" onclick="shiftNutritionDate(1)" title="Giorno successivo" style="background: none; border: none; color: #38bdf8; cursor: pointer; font-size: 0.78rem; font-weight: 800; padding: 0.1rem 0.35rem;">▶</button>
                         <button type="button" id="btn-nutri-today" onclick="loadNutritionData()" style="display: none; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #10b981; border-radius: 5px; cursor: pointer; font-size: 0.65rem; font-weight: 700; padding: 0.1rem 0.4rem; margin-left: 0.15rem;">Oggi</button>
                     </div>
@@ -652,7 +652,7 @@
                 <div class="nutrition-stat-box" id="box-tdee">
                     <div class="nutri-stat-header">
                         <span>⚡ SPESA TOTALE (OUT)</span>
-                        <span class="nutri-stat-val" id="nutri-tdee-val">2,467 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">kcal</span></span>
+                        <span class="nutri-stat-val" id="nutri-tdee-val">2,234 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">kcal</span></span>
                     </div>
                     <div class="nutri-breakdown-list">
                         <div class="nutri-breakdown-item">
@@ -660,8 +660,8 @@
                             <strong id="nutri-bmr-val">2,094 kcal</strong>
                         </div>
                         <div class="nutri-breakdown-item">
-                            <span id="nutri-workout-desc">🏃 Corsa (30 min) • 142 bpm (FC Attiva)</span>
-                            <strong style="color: #60a5fa;" id="nutri-workout-val">+273 kcal</strong>
+                            <span id="nutri-workout-desc">🛌 Riposo / Nessuna Attività</span>
+                            <strong style="color: #60a5fa;" id="nutri-workout-val">+0 kcal</strong>
                         </div>
                         <div class="nutri-breakdown-item">
                             <span>🚶 NEAT &amp; Quotidiano</span>
@@ -674,7 +674,7 @@
                 <div class="nutrition-stat-box" id="box-fluids">
                     <div class="nutri-stat-header">
                         <span>💧 SUDORE &amp; IDRATAZIONE</span>
-                        <span class="nutri-stat-val" id="nutri-sweat-val" style="color: #38bdf8;">0.6 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">L</span></span>
+                        <span class="nutri-stat-val" id="nutri-sweat-val" style="color: #38bdf8;">0.0 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">L</span></span>
                     </div>
                     <div class="nutri-breakdown-list">
                         <div class="nutri-breakdown-item">
@@ -683,7 +683,7 @@
                         </div>
                         <div class="nutri-breakdown-item">
                             <span>🥤 Reintegro Acqua Target</span>
-                            <strong style="color: #38bdf8;" id="nutri-water-target">2.3 L / giorno</strong>
+                            <strong style="color: #38bdf8;" id="nutri-water-target">2.5 L / giorno</strong>
                         </div>
                         <div class="nutri-breakdown-item">
                             <span>💊 Victory Salt Caps (Regola 7.D)</span>
@@ -1204,7 +1204,7 @@
             <div class="dashboard-card" id="card-load-distribution">
                 <div class="dash-card-header">
                     <span>📊 Distribuzione Carico 30g (San Millán) & Torta 7g</span>
-                    <span style="font-size:0.72rem; color:var(--accent-green);" id="dist-target-badge" style="color:#94a3b8;">⚪ Volume 7gg insufficiente (59' < 120') · Mese: 86.9% Sotto LT1, Z3 9.1%</span>
+                    <span style="font-size:0.72rem; color:var(--accent-green);" id="dist-target-badge" style="color:#94a3b8;">⚪ Volume 7gg insufficiente (59' < 120') · Mese: 86.3% Sotto LT1, Z3 9.6%</span>
                 </div>
 
                 <!-- KPI Pill Bar Sotto LT1 vs No Z3 vs Z4/Z5 -->
@@ -1218,7 +1218,7 @@
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🟢 Z2 Aerobico / FatMax (Target San Millán: 70-80%)</span>
-                            <span style="color:#10b981;" id="dist-z2-text">54.8% (Mese 60.6% → 🟡 -5.8% 7g)</span>
+                            <span style="color:#10b981;" id="dist-z2-text">54.8% (Mese 59.1% → 🟡 -4.3% 7g)</span>
                         </div>
                         <div class="dist-bar-track">
                             <div class="dist-bar-fill" id="dist-z2-bar" style="width: 54.8%; background: #10b981;"></div>
@@ -1228,7 +1228,7 @@
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🔵 Z1 Recupero Attivo (Target San Millán: 10-15%)</span>
-                            <span style="color:#38bdf8;" id="dist-z1-text">15.5% (Mese 26.3% → 🟢 -10.8% 7g)</span>
+                            <span style="color:#38bdf8;" id="dist-z1-text">15.5% (Mese 27.2% → 🟢 -11.7% 7g)</span>
                         </div>
                         <div class="dist-bar-track">
                             <div class="dist-bar-fill" id="dist-z1-bar" style="width: 15.5%; background: #38bdf8;"></div>
@@ -1238,7 +1238,7 @@
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🟡 Z3 Tempo / Zona Grigia (Target: ≤5% "No Z3")</span>
-                            <span style="color:#f59e0b;" id="dist-z3-text">25.6% (Mese 9.1% → 🔴 Eccesso Zona Grigia)</span>
+                            <span style="color:#f59e0b;" id="dist-z3-text">25.6% (Mese 9.6% → 🔴 Eccesso Zona Grigia)</span>
                         </div>
                         <div class="dist-bar-track">
                             <div class="dist-bar-fill" id="dist-z3-bar" style="width: 25.6%; background: #f59e0b;"></div>
@@ -1248,7 +1248,7 @@
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🟣 Z4-Z5 Soglia & VO2Max (Target San Millán: 10-15%)</span>
-                            <span style="color:#8b5cf6;" id="dist-z4z5-text">4.1% (Mese 4.0% → 🟢 Controllo Ottimale)</span>
+                            <span style="color:#8b5cf6;" id="dist-z4z5-text">4.1% (Mese 4.2% → 🟢 Controllo Ottimale)</span>
                         </div>
                         <div class="dist-bar-track">
                             <div class="dist-bar-fill" id="dist-z4z5-bar" style="width: 4.1%; background: #8b5cf6;"></div>
@@ -1258,7 +1258,7 @@
 
                 <div class="dist-pie-direction" id="dist-feedback">
                     <span>🔄</span>
-                    <span id="dist-feedback-text"><strong>Campione settimanale troppo piccolo (59 min):</strong> le percentuali a 7 giorni non sono statisticamente significative. Riferimento cronico 30 giorni: <strong>86.9%</strong> sotto LT1, Z3 al <strong>9.1%</strong>, Z4/Z5 al 4.0%.</span>
+                    <span id="dist-feedback-text"><strong>Campione settimanale troppo piccolo (59 min):</strong> le percentuali a 7 giorni non sono statisticamente significative. Riferimento cronico 30 giorni: <strong>86.3%</strong> sotto LT1, Z3 al <strong>9.6%</strong>, Z4/Z5 al 4.2%.</span>
                 </div>
             </div>
 
@@ -1729,6 +1729,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1797286197"></script>
+    <script src="static/js/app.js?v=1797289489"></script>
 </body>
 </html>
