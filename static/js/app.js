@@ -2432,6 +2432,7 @@ function loadDailyCheck() {
             renderWellness(n1.wellness_today);
             renderWellness(n1.wellness_today, 'm-wellness-rows', 'm-wellness-status');
             if (typeof renderBentoBrief === 'function') renderBentoBrief(n1);
+            if (typeof renderTodayExtras === 'function') renderTodayExtras(n1);
 
             const yc = n1.yesterday_check;
             const yBox = document.getElementById('yesterday-box');
@@ -2491,6 +2492,7 @@ function _bindFormInputs() {
             if (g !== '') body.gommone_h = parseFloat(g);
             if (f !== '') body.forza_min = parseFloat(f);
             if (ps && ps.value !== '') { body.dolore_0_10 = parseFloat(ps.value); if (pz && pz.value) body.dolore_zona = pz.value; }
+            body.sintomi = _readSymptoms('d-');
             const rpe = document.getElementById('log-rpe');
             if (rpe && rpe.value !== '') body['RPE 1-10'] = parseFloat(rpe.value);
             if (Object.keys(body).length) _postDailyLog(body, document.getElementById('log-status'));
@@ -2655,7 +2657,9 @@ function renderBentoBrief(n1) {
     if (!el || !n1) return;
     const cur = n1.current_readiness || {}, tr = cur.hrv_trend || {};
     const rg = n1.discipline_load && n1.discipline_load.run, dt = n1.detraining, yc = n1.yesterday_check, stg = n1.strength;
-    let h = `<div><strong style="color:${cur.color || '#94a3b8'}">${_esc(cur.zone || '--')}</strong> • HRV 7 gg ${tr.rmssd7 != null ? tr.rmssd7 : '--'} ms (banda ${tr.band_lower_ms != null ? tr.band_lower_ms : '--'}–${tr.band_upper_ms != null ? tr.band_upper_ms : '--'})${tr.lit_mode ? ` • rientro ≥ ${tr.band_mean_ms}` : ''}</div>`;
+    const fr = n1.data_freshness;
+    let h = (fr && !fr.ok) ? `<div style="color:#f59e0b;">⚠️ ${_esc(fr.msg)}</div>` : '';
+    h += `<div><strong style="color:${cur.color || '#94a3b8'}">${_esc(cur.zone || '--')}</strong> • HRV 7 gg ${tr.rmssd7 != null ? tr.rmssd7 : '--'} ms (banda ${tr.band_lower_ms != null ? tr.band_lower_ms : '--'}–${tr.band_upper_ms != null ? tr.band_upper_ms : '--'})${tr.lit_mode ? ` • rientro ≥ ${tr.band_mean_ms}` : ''}</div>`;
     if (rg) h += `<div>🏃 Corsa <strong style="color:${rg.color}">${rg.label}</strong>: ${_esc(rg.prescription)}</div>`;
     if (dt) h += `<div>📉 Forma: <strong style="color:${dt.color}">${dt.level === 'alert' ? 'ALLARME' : (dt.level === 'warn' ? 'ATTENZIONE' : 'OK')}</strong> • ${dt.days_since_aerobic != null ? dt.days_since_aerobic : '--'} gg senza aerobico ≥ 30' • CTL ${dt.ctl_change_pct != null ? dt.ctl_change_pct + '%' : '--'} in 21 gg</div>`;
     if (yc) h += `<div>🔁 Ieri: <span style="color:${yc.color}">${_esc(yc.verdict)}</span></div>`;
@@ -2672,6 +2676,7 @@ function renderBentoBrief(n1) {
             🩹 <select id="m-dolore-zona" style="${_INP}"><option value="">zona</option>${zones}</select>
             <input id="m-dolore" type="number" min="0" max="10" placeholder="0-10" style="width:46px; ${_INP}">
             RPE <input id="m-rpe" type="number" min="0" max="10" placeholder="0-10" style="width:46px; ${_INP}" title="Fatica della sessione principale (CR-10 di Foster)">
+            <span id="m-sintomi" style="display:inline-flex; gap:0.25rem; flex-wrap:wrap;"></span>
             <button id="m-log-save" style="${_BTN}">Salva</button><span id="m-log-status" style="font-size:0.66rem; color:#94a3b8;"></span></div>` +
             strengthFormHtml('m-', (n1.strength_progress || {}).list);
         document.getElementById('m-log-save').addEventListener('click', () => {
@@ -2681,10 +2686,67 @@ function renderBentoBrief(n1) {
             if (g !== '') body.gommone_h = parseFloat(g);
             if (f !== '') body.forza_min = parseFloat(f);
             if (ps !== '') { body.dolore_0_10 = parseFloat(ps); if (pz) body.dolore_zona = pz; }
+            body.sintomi = _readSymptoms('m-');
             const mr = document.getElementById('m-rpe').value;
             if (mr !== '') body['RPE 1-10'] = parseFloat(mr);
             if (Object.keys(body).length) _postDailyLog(body, document.getElementById('m-log-status'));
         });
         bindStrengthForm('m-');
+    }
+}
+
+
+// ---------------------------------------------------------------------------
+// 14/12/2026 — dati aggiornati, sintomi, caldo & acclimatamento
+// ---------------------------------------------------------------------------
+const _SYMPTOMS = [['febbre', '🤒 febbre'], ['dolori', 'dolori diffusi'], ['tosse', 'tosse'], ['gastro', 'gastro'], ['malessere', 'malessere'], ['naso', 'naso'], ['gola', 'gola']];
+
+function symptomsHtml(prefix, active) {
+    return _SYMPTOMS.map(([k, l]) => {
+        const on = (active || []).includes(k);
+        return `<label style="display:inline-flex; align-items:center; gap:0.15rem; font-size:0.68rem; padding:0.05rem 0.3rem; border-radius:6px; border:1px solid ${on ? '#ef4444' : 'rgba(255,255,255,0.15)'}; cursor:pointer;"><input type="checkbox" class="${prefix}sint" value="${k}" ${on ? 'checked' : ''} style="margin:0;">${l}</label>`;
+    }).join('');
+}
+
+function _readSymptoms(prefix) {
+    return Array.from(document.querySelectorAll('.' + prefix + 'sint')).filter(c => c.checked).map(c => c.value).join(',');
+}
+
+function renderTodayExtras(n1) {
+    const f = n1.data_freshness, fe = document.getElementById('data-freshness');
+    if (fe && f) {
+        fe.innerHTML = f.ok ? `<span style="color:#10b981;">● dati della notte aggiornati</span>` : `<span style="color:#f59e0b;">⚠️ ${_esc(f.msg)}</span>`;
+    }
+    const ls = document.getElementById('log-sintomi');
+    if (ls && !ls.dataset.built) { ls.dataset.built = '1'; ls.innerHTML = symptomsHtml('d-', n1.symptoms_today); }
+    const ms = document.getElementById('m-sintomi');
+    if (ms && !ms.dataset.built) { ms.dataset.built = '1'; ms.innerHTML = symptomsHtml('m-', n1.symptoms_today); }
+
+    const h = n1.heat, hb = document.getElementById('heat-body'), hv = document.getElementById('heat-verdict');
+    if (hb && h) {
+        const nights = h.days.filter(d => d.temp_stanza != null || d.temp_esterna != null);
+        let s = nights.length ? nights.slice(-5).map(d => `<div>${_esc(d.date)}: fuori ${d.temp_esterna != null ? d.temp_esterna + '°' : '--'} • stanza ${d.temp_stanza != null ? d.temp_stanza + '°' : '--'} • HRV ${d.hrv != null ? d.hrv : '--'} • FC ${d.rhr != null ? d.rhr : '--'}</div>`).join('')
+                              : '<div style="color:#94a3b8;">Nessuna temperatura registrata.</div>';
+        if (h.warm_nights) s += `<div style="color:#f97316;">${h.warm_nights} notti con stanza > 24 °C negli ultimi 10 gg. ${_esc(h.note)}</div>`;
+        s += h.tests.length ? '<div style="margin-top:0.25rem;"><strong>Test tapis:</strong> ' + h.tests.map(x => `${_esc(x.date)} ${x.hr} bpm${x.temp != null ? ` (${x.temp}°)` : ''}`).join(' → ') + '</div>'
+                            : '<div style="color:#94a3b8; margin-top:0.25rem;">Nessun test tapis: il primo fa da riferimento.</div>';
+        hb.innerHTML = s;
+        if (hv) {
+            if (h.verdict) { hv.textContent = `${h.verdict.delta_bpm > 0 ? '+' : ''}${h.verdict.delta_bpm} bpm • ${h.verdict.text}`; hv.style.color = h.verdict.delta_bpm <= -3 ? '#10b981' : (h.verdict.delta_bpm >= 3 ? '#ef4444' : '#94a3b8'); }
+            else hv.textContent = '';
+        }
+    }
+    const hs = document.getElementById('heat-save');
+    if (hs && !hs.dataset.bound) {
+        hs.dataset.bound = '1';
+        hs.addEventListener('click', () => {
+            const body = {};
+            const v = id => document.getElementById(id).value;
+            if (v('heat-ext') !== '') body.temp_esterna = parseFloat(v('heat-ext'));
+            if (v('heat-room') !== '') body.temp_stanza = parseFloat(v('heat-room'));
+            if (v('heat-hr') !== '') body.acclim_hr = parseFloat(v('heat-hr'));
+            if (v('heat-t') !== '') body.acclim_temp = parseFloat(v('heat-t'));
+            if (Object.keys(body).length) _postDailyLog(body, document.getElementById('heat-status'));
+        });
     }
 }
