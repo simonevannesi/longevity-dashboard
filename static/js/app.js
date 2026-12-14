@@ -518,8 +518,8 @@ function renderDashboard(dataArray) {
     }
     if (tsbSubEl && acwrVal !== null) {
         const acwrNum = Math.round(parseFloat(acwrVal) * 100) / 100;
-        const acwrColor = (acwrNum > 1.50 || acwrNum < 0.60) ? '#ef4444' : ((acwrNum >= 0.80 && acwrNum <= 1.30) ? '#10b981' : '#facc15');
-        tsbSubEl.innerHTML = `<span style="color:${acwrColor}; font-weight:600;">ACWR ${acwrNum.toFixed(2)}</span>`;
+        // §7.B v2: carico relativo totale solo descrittivo
+        tsbSubEl.innerHTML = `<span style="color:#94a3b8; font-weight:600;" title="ATL/CTL: carico acuto rispetto a quello abituale">Carico rel. ${acwrNum.toFixed(2)}</span>`;
     }
     const tsbBadgeEl = document.getElementById('trend-tsb');
     if (tsbBadgeEl) {
@@ -556,8 +556,8 @@ function renderDashboard(dataArray) {
     const bCtlSubEl = document.getElementById('kpi-bike-ctl-sub');
     if (bCtlSubEl && bikeCtlVal !== null && bAtlVal !== null && bikeCtlVal > 0) {
         const bAcwr = Math.round((bAtlVal / bikeCtlVal) * 100) / 100;
-        const bAcwrColor = (bAcwr > 1.50 || bAcwr < 0.60) ? '#ef4444' : ((bAcwr >= 0.80 && bAcwr <= 1.30) ? '#10b981' : '#facc15');
-        bCtlSubEl.innerHTML = `<span style="color:${bAcwrColor}; font-weight:600;">ACWR ${bAcwr.toFixed(2)}</span>`;
+        const bAcwrColor = bAcwr > 1.50 ? '#f59e0b' : '#94a3b8';
+        bCtlSubEl.innerHTML = `<span style="color:${bAcwrColor}; font-weight:600;">Carico rel. ${bAcwr.toFixed(2)}</span>`;
     }
     updatePctBadge('trend-bike-ctl', bCtlStatus, bCtlEwma ? `vs Media Ponderata 30g (${bCtlEwma.toFixed(1)}) | Giallo ≤ -8% • Rosso ≤ -18%` : '');
     renderSparkline('spark-bike-ctl', bikeCtlSeries, bCtlColor);
@@ -576,8 +576,8 @@ function renderDashboard(dataArray) {
     const rCtlSubEl = document.getElementById('kpi-run-ctl-sub');
     if (rCtlSubEl && runCtlVal !== null && rAtlVal !== null && runCtlVal > 0) {
         const rAcwr = Math.round((rAtlVal / runCtlVal) * 100) / 100;
-        const rAcwrColor = (rAcwr > 1.40 || rAcwr < 0.60) ? '#ef4444' : ((rAcwr >= 0.80 && rAcwr <= 1.30) ? '#10b981' : '#facc15');
-        rCtlSubEl.innerHTML = `<span style="color:${rAcwrColor}; font-weight:600;">ACWR ${rAcwr.toFixed(2)}</span>`;
+        const rAcwrColor = rAcwr > 1.50 ? '#ef4444' : (rAcwr > 1.30 ? '#f59e0b' : '#10b981');
+        rCtlSubEl.innerHTML = `<span style="color:${rAcwrColor}; font-weight:600;">Carico rel. ${rAcwr.toFixed(2)}</span>`;
     }
     updatePctBadge('trend-run-ctl', rCtlStatus, rCtlEwma ? `vs Media Ponderata 30g (${rCtlEwma.toFixed(1)}) | Giallo ≤ -8% • Rosso ≤ -18%` : '');
     renderSparkline('spark-run-ctl', runCtlSeries, rCtlColor);
@@ -713,8 +713,9 @@ function loadRacePrep() {
                 let html = '';
                 
                 // Show other target races if "all" or matching
-                if (window._targetRaces && window._targetRaces.length > 1) {
-                    window._targetRaces.slice(1).forEach(r => {
+                // Card gara rimossa (13/12/2026): tutte le gare target vanno nella lista calendario
+                if (window._targetRaces && window._targetRaces.length > 0) {
+                    window._targetRaces.forEach(r => {
                         if (discipline === 'all' || r.discipline === discipline) {
                             html += `
                             <div style="display: flex; justify-content: space-between; font-size: 0.78rem; padding: 0.35rem 0.5rem; background: rgba(251, 191, 36, 0.08); border-left: 3px solid #fbbf24; border-radius: 6px;">
@@ -970,7 +971,10 @@ function renderNutritionCard(data) {
             deltaEl.innerHTML = `${wEst.weighted_avg_weight || wEst.current_weight || 84.8} <span class="nutri-weight-unit">kg</span>`;
             deltaEl.style.color = '#38bdf8';
         }
-        setEl('nutri-weight-delta-hint', 'Target Longevità: 82–83 kg (~12% BF)');
+        const trendTxt = (wEst.real_7d_delta_kg !== null && wEst.real_7d_delta_kg !== undefined)
+            ? ` • Trend ${wEst.real_7d_delta_kg > 0 ? '+' : ''}${wEst.real_7d_delta_kg.toFixed(2)} kg/sett (${wEst.trend_span_days}gg)`
+            : '';
+        setEl('nutri-weight-delta-hint', `Target Longevità: 82–83 kg (~12% BF)${trendTxt}`);
     }
 
     // 🥩 Body Composition (Garmin Index) 6-Card Grid
@@ -1161,6 +1165,8 @@ function loadData() {
         .catch(err => console.error("Error fetching v2 data:", err));
     
     loadRacePrep();
+    loadDailyCheck();
+    loadFormProgress();
     loadWorkoutSuggestions();
     loadNutritionData();
     setupWeightInput();
@@ -1854,8 +1860,8 @@ function updateBentoView() {
 
     const acwrBadge = document.getElementById('bento-acwr-badge');
     if (acwrBadge) {
-        const acwrCol = (acwr > 1.50 || acwr < 0.60) ? '#ef4444' : (acwr >= 0.80 && acwr <= 1.30 ? '#10b981' : '#facc15');
-        acwrBadge.textContent = `🛡️ ACWR ${acwr.toFixed(2)} (${acwr <= 1.30 && acwr >= 0.80 ? 'Ottimale' : 'Attenzione'})`;
+        const acwrCol = '#94a3b8';
+        acwrBadge.textContent = `Carico rel. ${acwr.toFixed(2)}`;
         acwrBadge.style.color = acwrCol;
         acwrBadge.style.borderColor = acwrCol + '55';
         acwrBadge.style.background = acwrCol + '18';
@@ -1956,13 +1962,16 @@ function updateBentoView() {
 
     const healthStatusEl = document.getElementById('bento-health-status');
     if (healthStatusEl) {
-        const isTachy = rhr >= 48 || (hrv < hrvLow - 5);
-        const isCareful = rhr >= 47 || hrv < hrvLow;
-        const hStatusTxt = isTachy ? 'Stress Severo' : (isCareful ? 'Fatica Autonomica' : 'Vagale Ottimale');
-        const hStatusCol = isTachy ? '#ef4444' : (isCareful ? '#facc15' : '#10b981');
-        healthStatusEl.textContent = hStatusTxt;
-        healthStatusEl.style.color = hStatusCol;
-        healthStatusEl.style.borderColor = hStatusCol + '55';
+        // §7.A v2: stato unico dal motore N=1 (media HRV 7 gg vs banda), niente soglie RHR assolute
+        fetch('/api/n1_learning').then(r => r.json()).then(n1 => {
+            const z = n1 && n1.current_readiness ? n1.current_readiness.zone : null;
+            if (!z) return;
+            const hStatusTxt = z === 'ROSSO' ? 'Stress Severo' : (z === 'GIALLO' ? 'LIT • Sotto LT1' : 'Vagale Ottimale');
+            const hStatusCol = z === 'ROSSO' ? '#ef4444' : (z === 'GIALLO' ? '#facc15' : '#10b981');
+            healthStatusEl.textContent = hStatusTxt;
+            healthStatusEl.style.color = hStatusCol;
+            healthStatusEl.style.borderColor = hStatusCol + '55';
+        }).catch(() => {});
     }
 
     // 3. READINESS & WORKOUT SUGGESTIONS (COSA FARE OGGI)
@@ -2333,3 +2342,344 @@ window.switchBentoTab = switchBentoTab;
 window.pushWorkoutToGarmin = pushWorkoutToGarmin;
 
 
+
+
+// ---------------------------------------------------------------------------
+// 🧭 Check giornaliero + Readiness HRV 7 gg (13/12/2026, Regola delle prove §0.5)
+// ---------------------------------------------------------------------------
+function _esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderHrv7Spark(series, color) {
+    const svg = document.getElementById('readiness-hrv7-spark');
+    if (!svg || !series || series.length < 2) return;
+    const W = 90, H = 30, pad = 2;
+    const vals = [];
+    series.forEach(p => { vals.push(p.rmssd7, p.lower, p.upper); });
+    const lo = Math.min(...vals) - 1, hi = Math.max(...vals) + 1;
+    const x = i => pad + i * (W - 2 * pad) / (series.length - 1);
+    const y = v => H - pad - (v - lo) * (H - 2 * pad) / (hi - lo);
+    const up = series.map((p, i) => `${x(i).toFixed(1)},${y(p.upper).toFixed(1)}`);
+    const dn = series.map((p, i) => `${x(i).toFixed(1)},${y(p.lower).toFixed(1)}`).reverse();
+    const line = series.map((p, i) => `${x(i).toFixed(1)},${y(p.rmssd7).toFixed(1)}`).join(' ');
+    const last = series[series.length - 1];
+    svg.innerHTML = `<polygon points="${up.concat(dn).join(' ')}" fill="rgba(148,163,184,0.22)"/>` +
+        `<polyline points="${line}" fill="none" stroke="${color}" stroke-width="1.6"/>` +
+        `<circle cx="${x(series.length - 1).toFixed(1)}" cy="${y(last.rmssd7).toFixed(1)}" r="2" fill="${color}"/>`;
+}
+
+function renderWellness(w, rowsId, statusId) {
+    rowsId = rowsId || 'wellness-rows'; statusId = statusId || 'wellness-status';
+    const rows = document.getElementById(rowsId);
+    const status = document.getElementById(statusId);
+    if (!rows) return;
+    const defs = [
+        {key: 'gambe', label: '🦵 Gambe', lo: 'pesanti', hi: 'fresche'},
+        {key: 'stress', label: '🧠 Stress', lo: 'basso', hi: 'alto'},
+        {key: 'voglia', label: '🔥 Voglia', lo: 'nessuna', hi: 'tanta'}
+    ];
+    rows.innerHTML = defs.map(d => {
+        const cur = w ? w[d.key] : null;
+        const btns = [1, 2, 3, 4, 5].map(v => {
+            const on = cur != null && Math.round(cur) === v;
+            return `<button data-k="${d.key}" data-v="${v}" class="wellness-btn" style="min-width:28px; padding:0.15rem 0.4rem; border-radius:6px; cursor:pointer; font-weight:700; font-size:0.75rem; border:1px solid ${on ? '#38bdf8' : 'rgba(255,255,255,0.15)'}; background:${on ? 'rgba(56,189,248,0.25)' : 'rgba(255,255,255,0.03)'}; color:#e2e8f0;">${v}</button>`;
+        }).join('');
+        return `<div style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem; font-size:0.75rem;">
+            <span style="min-width:72px;">${d.label}</span>
+            <span style="font-size:0.6rem; color:#64748b;">${d.lo}</span>
+            <span style="display:flex; gap:0.2rem;">${btns}</span>
+            <span style="font-size:0.6rem; color:#64748b;">${d.hi}</span></div>`;
+    }).join('');
+    const filled = w && w.gambe != null && w.stress != null && w.voglia != null;
+    if (status) status.textContent = filled ? `✅ registrato ${w.date}` : (w ? `da compilare (${w.date})` : '');
+    rows.querySelectorAll('.wellness-btn').forEach(b => {
+        b.addEventListener('click', () => {
+            const body = {}; body[b.dataset.k] = parseInt(b.dataset.v, 10);
+            if (status) status.textContent = 'salvataggio...';
+            fetch('/api/wellness', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+                .then(r => r.json())
+                .then(res => {
+                    if (res.status === 'ok') { renderWellness(res.wellness); renderWellness(res.wellness, 'm-wellness-rows', 'm-wellness-status'); }
+                    else if (status) { status.textContent = `⚠️ ${res.message || 'errore'}`; }
+                })
+                .catch(() => { if (status) status.textContent = '⚠️ server non raggiungibile'; });
+        });
+    });
+}
+
+function loadDailyCheck() {
+    fetch('/api/n1_learning')
+        .then(r => r.json())
+        .then(n1 => {
+            if (!n1) return;
+            const cur = n1.current_readiness || {};
+            const tr = cur.hrv_trend;
+            const color = cur.color || '#94a3b8';
+            renderHrv7Spark(n1.hrv_trend_series, color);
+            const line = document.getElementById('readiness-hrv7-line');
+            if (line && tr) {
+                let txt = `Grafico: media HRV 7 gg (linea) vs banda normale (area)`;
+                if (tr.lit_mode) txt = `LIT da ${tr.days_lit} gg • intensità di nuovo libera con HRV 7 gg ≥ <strong style="color:${color}">${tr.band_mean_ms} ms</strong>`;
+                line.innerHTML = txt;
+            }
+
+            renderWellness(n1.wellness_today);
+            renderWellness(n1.wellness_today, 'm-wellness-rows', 'm-wellness-status');
+            if (typeof renderBentoBrief === 'function') renderBentoBrief(n1);
+
+            const yc = n1.yesterday_check;
+            const yBox = document.getElementById('yesterday-box');
+            const yBody = document.getElementById('yesterday-body');
+            const yDate = document.getElementById('yesterday-date');
+            if (yBody) {
+                if (!yc) { yBody.textContent = 'Dati insufficienti.'; }
+                else {
+                    if (yDate) yDate.textContent = yc.date;
+                    if (yBox) yBox.style.borderLeftColor = yc.color;
+                    const sign = yc.delta_ms > 0 ? '+' : '';
+                    yBody.innerHTML = `<div><strong>Consiglio:</strong> ${_esc(yc.zone)} — ${_esc(yc.prescription)}</div>
+                        <div><strong>Fatto:</strong> ${_esc(yc.done)}</div>
+                        <div><strong>Esito:</strong> HRV 7 gg ${yc.rmssd7_yesterday} → ${yc.rmssd7_today} ms (${sign}${yc.delta_ms})${yc.rhr_delta != null ? ` • FC riposo ${yc.rhr_delta > 0 ? '+' : ''}${yc.rhr_delta}` : ''}</div>
+                        <div style="color:${yc.color}; font-weight:700;">${_esc(yc.verdict)}</div>
+                        <div style="font-size:0.62rem; color:#64748b;">Criterio: ${_esc(yc.criterion)}</div>`;
+                }
+            }
+
+            const dt = n1.detraining;
+            const dBox = document.getElementById('detraining-box');
+            const dBody = document.getElementById('detraining-body');
+            const dLvl = document.getElementById('detraining-level');
+            if (dBody && dt) {
+                if (dBox) dBox.style.borderLeftColor = dt.color;
+                if (dLvl) { dLvl.textContent = dt.level === 'alert' ? '⚠️ ALLARME' : (dt.level === 'warn' ? 'ATTENZIONE' : 'OK'); dLvl.style.color = dt.color; }
+                dBody.innerHTML = `<div><strong>Giorni senza aerobico ≥ 30':</strong> ${dt.days_since_aerobic != null ? dt.days_since_aerobic : '--'}${dt.last_aerobic ? ` (ultimo: ${_esc(dt.last_aerobic)})` : ''}</div>
+                    <div><strong>CTL 21 gg:</strong> ${dt.ctl_21d_ago != null ? dt.ctl_21d_ago.toFixed(1) : '--'} → ${dt.ctl_now != null ? dt.ctl_now.toFixed(1) : '--'}${dt.ctl_change_pct != null ? ` (${dt.ctl_change_pct > 0 ? '+' : ''}${dt.ctl_change_pct}%)` : ''}</div>
+                    <div style="font-size:0.62rem; color:#64748b;">${_esc(dt.evidence)} Allarme: ≥ 10 gg o CTL −15%.</div>`;
+            }
+        })
+        .catch(err => console.error('Daily check:', err));
+}
+
+// ---------------------------------------------------------------------------
+// 📈 Forma & progressione + registrazioni gommone/forza (13/12/2026, AGENTS.md §19)
+// ---------------------------------------------------------------------------
+function _postDailyLog(body, statusEl) {
+    if (statusEl) statusEl.textContent = 'salvataggio...';
+    return fetch('/api/daily_log', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+        .then(r => r.json())
+        .then(res => {
+            if (res.status === 'ok') { if (statusEl) statusEl.textContent = '✅ salvato'; loadFormProgress(); loadDailyCheck(); }
+            else if (statusEl) statusEl.textContent = `⚠️ ${res.message || 'errore'}`;
+        })
+        .catch(() => { if (statusEl) statusEl.textContent = '⚠️ server non raggiungibile'; });
+}
+
+function _bindFormInputs() {
+    const ls = document.getElementById('log-save');
+    if (ls && !ls.dataset.bound) {
+        ls.dataset.bound = '1';
+        ls.addEventListener('click', () => {
+            const g = document.getElementById('log-gommone').value, f = document.getElementById('log-forza').value;
+            const pz = document.getElementById('log-dolore-zona'), ps = document.getElementById('log-dolore');
+            const body = {};
+            if (g !== '') body.gommone_h = parseFloat(g);
+            if (f !== '') body.forza_min = parseFloat(f);
+            if (ps && ps.value !== '') { body.dolore_0_10 = parseFloat(ps.value); if (pz && pz.value) body.dolore_zona = pz.value; }
+            const rpe = document.getElementById('log-rpe');
+            if (rpe && rpe.value !== '') body['RPE 1-10'] = parseFloat(rpe.value);
+            if (Object.keys(body).length) _postDailyLog(body, document.getElementById('log-status'));
+        });
+    }
+    const ts = document.getElementById('test-save');
+    if (ts && !ts.dataset.bound) {
+        ts.dataset.bound = '1';
+        ts.addEventListener('click', () => {
+            const w = document.getElementById('test-w').value, hr = document.getElementById('test-hr').value, tc = document.getElementById('test-t').value;
+            const st = document.getElementById('test-status');
+            if (w === '' || hr === '') { if (st) st.textContent = '⚠️ servono W e FC'; return; }
+            const body = {test_z2_w: parseFloat(w), test_z2_hr: parseFloat(hr)};
+            if (tc !== '') body.test_z2_temp = parseFloat(tc);
+            _postDailyLog(body, st);
+        });
+    }
+}
+
+function loadFormProgress() {
+    _bindFormInputs();
+    fetch('/api/n1_learning')
+        .then(r => r.json())
+        .then(n1 => {
+            if (!n1) return;
+            const dl = n1.daily_log || {};
+            const gEl = document.getElementById('log-gommone'), fEl = document.getElementById('log-forza');
+            if (gEl && dl.gommone_h != null && gEl.value === '') gEl.value = dl.gommone_h;
+            if (fEl && dl.forza_min != null && fEl.value === '') fEl.value = dl.forza_min;
+
+            const pzEl = document.getElementById('log-dolore-zona'), psEl = document.getElementById('log-dolore');
+            if (psEl && dl.dolore_0_10 != null && psEl.value === '') psEl.value = dl.dolore_0_10;
+            if (pzEl && dl.dolore_zona && !pzEl.value) pzEl.value = dl.dolore_zona;
+
+            renderStrengthBlocks(n1);
+            const dlo = n1.discipline_load;
+            const rb = document.getElementById('form-run-guard');
+            if (rb && dlo && dlo.run) {
+                const r = dlo.run;
+                rb.style.borderLeftColor = r.color;
+                rb.innerHTML = `<div class="workout-subcard-title"><span>🏃 Limite corsa (§7.B)</span><span style="font-size:0.68rem; color:${r.color}; font-weight:800;">${r.label}</span></div>
+                    <div class="workout-subcard-desc"><div>${_esc(r.prescription)}${r.why ? ` <span style="color:#94a3b8;">(${_esc(r.why)})</span>` : ''}</div>
+                    <div>Carico rel. corsa <strong>${r.rel != null ? r.rel : '--'}</strong> (giallo > 1.3, rosso > 1.5) • km 7 gg <strong>${r.km_7d}</strong> vs media ${r.km_prev_week_avg != null ? r.km_prev_week_avg : '--'}${r.km_pct != null ? ` (${r.km_pct > 0 ? '+' : ''}${r.km_pct}%)` : ' (base < 5 km)'} (giallo > +10%, rosso > +30%)</div>
+                    <div>Carico rel. bici ${dlo.bike.rel != null ? dlo.bike.rel : '--'}${dlo.bike.warn ? ' ⚠️ picco' : ''} (avviso > 1.5)</div>
+                    ${n1.nm_window && n1.nm_window.active ? `<div style="color:#f59e0b;"><strong>Recupero muscolare</strong> dopo ${_esc(n1.nm_window.what)} del ${_esc(n1.nm_window.since)} (RPE ${n1.nm_window.rpe}${n1.nm_window.src === 'ricordo' ? ', valore tipico' : ''}): ancora ${n1.nm_window.hours_left} h. ${_esc(n1.nm_window.rule)}</div>` : ''}
+                    ${n1.global_load ? `<div>Carico globale sRPE 7 gg <strong>${n1.global_load.srpe_7d}</strong> UA (media sett. 28 gg ${n1.global_load.srpe_28d_week_avg}) • sessioni con RPE ${n1.global_load.coverage_28d_pct != null ? n1.global_load.coverage_28d_pct + '%' : '--'}${n1.global_load.last_mx ? ` • ultimo MX ${_esc(n1.global_load.last_mx.date)}: ${n1.global_load.last_mx.srpe} UA` : ''}</div>` : ''}
+                    <div style="font-size:0.62rem; color:#64748b;">${_esc(dlo.evidence)}</div></div>`;
+            }
+
+            const af = n1.aerobic_form || {};
+            const tl = document.getElementById('form-test-list');
+            const tt = document.getElementById('form-test-trend');
+            if (tl) {
+                const tests = af.tests || [];
+                tl.innerHTML = tests.length
+                    ? tests.slice(-5).reverse().map(x => `<div>${_esc(x.date)} • ${x.w} W • FC ${x.hr}${x.temp != null ? ` @ ${x.temp}°C` : ''} → <strong>${x.hr_20c} bpm a 20 °C</strong></div>`).join('')
+                    : '<div style="color:#94a3b8;">Nessun test registrato: il primo fa da riferimento.</div>';
+            }
+            if (tt) {
+                if (af.test_trend) {
+                    const d = af.test_trend.delta_bpm;
+                    tt.textContent = `${d > 0 ? '+' : ''}${d} bpm vs mediana • ${af.test_trend.verdict}`;
+                    tt.style.color = d <= -2 ? '#10b981' : (d >= 2 ? '#ef4444' : '#94a3b8');
+                } else { tt.textContent = ''; }
+            }
+
+            const eb = document.getElementById('form-ef-body');
+            if (eb) {
+                const rides = af.ef_rides || [];
+                let h = '<div style="font-size:0.68rem; color:#94a3b8;">EF solo su uscite confrontabili (IF 0.65–0.78, ≥ 45\'): nei tuoi dati EF e IF hanno r = 0.95.</div>';
+                h += rides.length ? rides.slice(-5).reverse().map(x => `<div>${_esc(x.date)} • IF ${x.if.toFixed(2)} • EF ${x.ef.toFixed(2)}${x.ef_corr ? ` (corr. ${x.ef_corr.toFixed(2)})` : ''}${x.temp != null ? ` • ${x.temp}°C` : ''}</div>`).join('') : '<div>Nessuna uscita confrontabile.</div>';
+                if (af.lt1) {
+                    h += `<div style="margin-top:0.35rem;"><strong>LT1 da DFA α1:</strong> ${af.lt1.mean} ± ${af.lt1.sd} bpm (${af.lt1.min}–${af.lt1.max}, ${af.lt1.n} test; ultimo ${af.lt1.last} il ${_esc(af.lt1.last_date)})</div>`;
+                    h += '<div style="font-size:0.62rem; color:#64748b;">Variazioni di ±3 bpm stanno nel rumore del metodo. La FC alle soglie non cambia col caldo (IJSPP 2021, PMID 33735834): cambia la potenza.</div>';
+                }
+                eb.innerHTML = h;
+            }
+
+            const pb = document.getElementById('form-prog-body');
+            const sb = document.getElementById('form-strength-badge');
+            const pr = n1.progression, stg = n1.strength;
+            if (pb) {
+                let h = '';
+                if (pr) {
+                    h += `<div><strong>CTL:</strong> ${pr.ctl.toFixed(1)} → obiettivo ${pr.ctl_target} (≈ ${pr.weeks_to_target} sett. a +${pr.ramp_hi}/sett.)</div>`;
+                    if (pr.weekly_tss_lo != null) h += `<div><strong>TSS settimanale:</strong> ${pr.weekly_tss_lo}–${pr.weekly_tss_hi} (rampa +${pr.ramp_lo}…+${pr.ramp_hi} CTL)</div>`;
+                    h += `<div style="font-size:0.7rem; color:#cbd5e1;">${_esc(pr.note)}</div>`;
+                    h += `<div style="font-size:0.62rem; color:#64748b;">Calcolo dal modello CTL (τ 42 gg). Rampa = EURISTICA: nessun trial sul ritmo ottimale; la regola del 10% non ha ridotto gli infortuni (Buist 2008). ${_esc(pr.run_rule)}</div>`;
+                }
+                if (stg) {
+                    h += `<div style="margin-top:0.35rem;"><strong>Forza:</strong> ${stg.sessions_7d} sedute negli ultimi 7 gg • media ${stg.avg_week_28d}/sett. su 28 gg • obiettivo ≥ ${stg.target_week}/sett.</div>`;
+                    h += `<div style="font-size:0.62rem; color:#64748b;">${_esc(stg.evidence)} Il TRX leggero conta come seduta ma non basta come carico per massa e osso.</div>`;
+                    if (sb) { sb.textContent = `${stg.sessions_7d}/${stg.target_week} sett.`; sb.style.color = stg.color; }
+                }
+                pb.innerHTML = h;
+            }
+        })
+        .catch(err => console.error('Form progress:', err));
+}
+
+
+// ---------------------------------------------------------------------------
+// 🏋️ Progressione forza + 📱 Bento «In breve» (13/12/2026)
+// ---------------------------------------------------------------------------
+const _INP = 'background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;';
+const _BTN = 'padding:0.15rem 0.6rem; border-radius:6px; cursor:pointer; font-weight:700; font-size:0.72rem; border:1px solid #38bdf8; background:rgba(56,189,248,0.15); color:#e2e8f0;';
+
+function strengthFormHtml(prefix, list) {
+    const opts = (list || []).map(x => `<option value="${_esc(x)}">${_esc(x)}</option>`).join('');
+    return `<div style="display:flex; flex-wrap:wrap; gap:0.3rem; align-items:center; font-size:0.72rem; margin-top:0.3rem;">
+        <select id="${prefix}st-ex" style="${_INP}">${opts}</select>
+        <input id="${prefix}st-kg" type="number" step="0.5" placeholder="kg" style="width:52px; ${_INP}">
+        <input id="${prefix}st-reps" type="number" min="1" max="50" placeholder="rip." style="width:46px; ${_INP}">
+        <button id="${prefix}st-save" style="${_BTN}">+ serie</button>
+        <span id="${prefix}st-status" style="font-size:0.66rem; color:#94a3b8;"></span></div>`;
+}
+
+function bindStrengthForm(prefix) {
+    const b = document.getElementById(prefix + 'st-save');
+    if (!b || b.dataset.bound) return;
+    b.dataset.bound = '1';
+    b.addEventListener('click', () => {
+        const st = document.getElementById(prefix + 'st-status');
+        const body = {exercise: document.getElementById(prefix + 'st-ex').value,
+                      kg: parseFloat(document.getElementById(prefix + 'st-kg').value),
+                      reps: parseInt(document.getElementById(prefix + 'st-reps').value, 10)};
+        if (isNaN(body.kg) || isNaN(body.reps)) { if (st) st.textContent = '⚠️ servono kg e ripetizioni'; return; }
+        if (st) st.textContent = 'salvataggio...';
+        fetch('/api/strength_set', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+            .then(r => r.json()).then(res => {
+                if (res.status === 'ok') { if (st) st.textContent = '✅ salvata'; loadFormProgress(); loadDailyCheck(); }
+                else if (st) st.textContent = `⚠️ ${res.message || 'errore'}`;
+            }).catch(() => { if (st) st.textContent = '⚠️ server non raggiungibile'; });
+    });
+}
+
+function strengthProgressHtml(sp) {
+    if (!sp) return '';
+    let h = '';
+    if (sp.exercises && sp.exercises.length) {
+        h += sp.exercises.map(e => `<div>${_esc(e.exercise)}: 1RM stimato <strong>${e.e1rm_28d != null ? e.e1rm_28d + ' kg' : '--'}</strong>${e.change_pct != null ? ` (${e.change_pct > 0 ? '+' : ''}${e.change_pct}% vs 28 gg prima)` : ''} <span style="color:#94a3b8;">• ultima ${_esc(e.last)}</span></div>`).join('');
+        h += `<div style="font-size:0.66rem; color:#94a3b8;">Serie ultimi 28 gg: ${sp.sets_28d} • nella fascia ≤ 12 rip. (≈ ≥ 70% 1RM): ${sp.heavy_share != null ? sp.heavy_share + '%' : '--'}</div>`;
+    } else {
+        h += '<div style="color:#94a3b8;">Nessuna serie registrata: registra 2–3 esercizi base con kg e ripetizioni (≤ 10 rip. per stimare il massimale).</div>';
+    }
+    h += '<div style="font-size:0.62rem; color:#64748b;">1RM stimato con Epley, affidabile fino a 10 ripetizioni (Mayhew 2008; Reynolds 2006). Obiettivo carichi fino a 70–85% 1RM (NSCA 2019).</div>';
+    return h;
+}
+
+function renderStrengthBlocks(n1) {
+    const box = document.getElementById('form-strength-progress');
+    const sp = n1.strength_progress;
+    if (box && sp) {
+        if (!document.getElementById('d-st-save')) box.insertAdjacentHTML('beforebegin', strengthFormHtml('d-', sp.list));
+        bindStrengthForm('d-');
+        box.innerHTML = strengthProgressHtml(sp);
+    }
+}
+
+function renderBentoBrief(n1) {
+    const el = document.getElementById('m-brief');
+    if (!el || !n1) return;
+    const cur = n1.current_readiness || {}, tr = cur.hrv_trend || {};
+    const rg = n1.discipline_load && n1.discipline_load.run, dt = n1.detraining, yc = n1.yesterday_check, stg = n1.strength;
+    let h = `<div><strong style="color:${cur.color || '#94a3b8'}">${_esc(cur.zone || '--')}</strong> • HRV 7 gg ${tr.rmssd7 != null ? tr.rmssd7 : '--'} ms (banda ${tr.band_lower_ms != null ? tr.band_lower_ms : '--'}–${tr.band_upper_ms != null ? tr.band_upper_ms : '--'})${tr.lit_mode ? ` • rientro ≥ ${tr.band_mean_ms}` : ''}</div>`;
+    if (rg) h += `<div>🏃 Corsa <strong style="color:${rg.color}">${rg.label}</strong>: ${_esc(rg.prescription)}</div>`;
+    if (dt) h += `<div>📉 Forma: <strong style="color:${dt.color}">${dt.level === 'alert' ? 'ALLARME' : (dt.level === 'warn' ? 'ATTENZIONE' : 'OK')}</strong> • ${dt.days_since_aerobic != null ? dt.days_since_aerobic : '--'} gg senza aerobico ≥ 30' • CTL ${dt.ctl_change_pct != null ? dt.ctl_change_pct + '%' : '--'} in 21 gg</div>`;
+    if (yc) h += `<div>🔁 Ieri: <span style="color:${yc.color}">${_esc(yc.verdict)}</span></div>`;
+    if (stg) h += `<div>🏋️ Forza: ${stg.sessions_7d}/${stg.target_week} sedute in 7 gg</div>`;
+    if (n1.nm_window && n1.nm_window.active) h += `<div style="color:#f59e0b;">💪 Recupero muscolare dopo ${_esc(n1.nm_window.what)}: ancora ${n1.nm_window.hours_left} h — solo Z2</div>`;
+    el.innerHTML = h;
+    const ql = document.getElementById('m-quicklog');
+    if (ql && !ql.dataset.built) {
+        ql.dataset.built = '1';
+        const zones = ['achille', 'polpaccio', 'ginocchio', 'anca', 'schiena', 'piede', 'spalla', 'altro'].map(z => `<option value="${z}">${z}</option>`).join('');
+        ql.innerHTML = `<div style="display:flex; flex-wrap:wrap; gap:0.3rem; align-items:center; font-size:0.72rem;">
+            ⛵ <input id="m-gommone" type="number" step="0.5" placeholder="ore" style="width:50px; ${_INP}">
+            🏋️ <input id="m-forza" type="number" step="5" placeholder="min" style="width:50px; ${_INP}">
+            🩹 <select id="m-dolore-zona" style="${_INP}"><option value="">zona</option>${zones}</select>
+            <input id="m-dolore" type="number" min="0" max="10" placeholder="0-10" style="width:46px; ${_INP}">
+            RPE <input id="m-rpe" type="number" min="0" max="10" placeholder="0-10" style="width:46px; ${_INP}" title="Fatica della sessione principale (CR-10 di Foster)">
+            <button id="m-log-save" style="${_BTN}">Salva</button><span id="m-log-status" style="font-size:0.66rem; color:#94a3b8;"></span></div>` +
+            strengthFormHtml('m-', (n1.strength_progress || {}).list);
+        document.getElementById('m-log-save').addEventListener('click', () => {
+            const body = {};
+            const g = document.getElementById('m-gommone').value, f = document.getElementById('m-forza').value;
+            const ps = document.getElementById('m-dolore').value, pz = document.getElementById('m-dolore-zona').value;
+            if (g !== '') body.gommone_h = parseFloat(g);
+            if (f !== '') body.forza_min = parseFloat(f);
+            if (ps !== '') { body.dolore_0_10 = parseFloat(ps); if (pz) body.dolore_zona = pz; }
+            const mr = document.getElementById('m-rpe').value;
+            if (mr !== '') body['RPE 1-10'] = parseFloat(mr);
+            if (Object.keys(body).length) _postDailyLog(body, document.getElementById('m-log-status'));
+        });
+        bindStrengthForm('m-');
+    }
+}
