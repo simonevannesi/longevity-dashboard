@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1797251049">
+    <link rel="stylesheet" href="static/css/styles.css?v=1797252019">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 14/12 13:24.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 14/12 13:40.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -384,6 +384,7 @@
                     <svg class="sparkline-svg" viewBox="0 0 90 30" id="readiness-hrv7-spark" style="width:90px;height:30px;" aria-label="Media HRV 7 giorni con banda normale"></svg>
                 </div>
                 <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#facc15;">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 43ms, banda 51–54 | RHR 51bpm).</div>
+                <div id="data-freshness" style="font-size:0.64rem; margin-top:0.2rem;"></div>
                 <div id="readiness-hrv7-line" style="font-size:0.66rem; color:#94a3b8; margin-top:0.2rem; line-height:1.3;" title="Regola 7.A v2: media lnRMSSD 7 gg contro banda media ± 0,5 SD (Vesterinen 2016)"></div>
                 <div id="desktop-battery-box" style="margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px dashed rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
                     <span id="desktop-battery-badge" style="font-size: 0.72rem; font-weight: 800; color: #facc15;">🟡 LIT DAY</span>
@@ -489,7 +490,8 @@
                             <span>⛵ Gommone</span><input id="log-gommone" type="number" min="0" max="14" step="0.5" placeholder="ore" style="width:58px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
                             <span>🏋️ Forza</span><input id="log-forza" type="number" min="0" max="240" step="5" placeholder="min" style="width:58px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
                             <span>🩹 Dolore</span><select id="log-dolore-zona" style="background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.1rem 0.2rem;"><option value="">zona</option><option value="achille">Achille</option><option value="polpaccio">Polpaccio</option><option value="ginocchio">Ginocchio</option><option value="anca">Anca</option><option value="schiena">Schiena</option><option value="piede">Piede</option><option value="spalla">Spalla</option><option value="altro">Altro</option></select><input id="log-dolore" type="number" min="0" max="10" step="1" placeholder="0-10" style="width:50px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
-<span title="Fatica della sessione principale, scala CR-10 di Foster (0 = riposo, 10 = massimale)">RPE</span><input id="log-rpe" type="number" min="0" max="10" step="1" placeholder="0-10" style="width:50px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
+<span id="log-sintomi" style="display:inline-flex; gap:0.25rem; flex-wrap:wrap;" title="Regola del collo: febbre/dolori/tosse/gastro/malessere = riposo; solo naso/gola = facile"></span>
+                            <span title="Fatica della sessione principale, scala CR-10 di Foster (0 = riposo, 10 = massimale)">RPE</span><input id="log-rpe" type="number" min="0" max="10" step="1" placeholder="0-10" style="width:50px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
                                                         <button id="log-save" style="padding:0.15rem 0.6rem; border-radius:6px; cursor:pointer; font-weight:700; font-size:0.72rem; border:1px solid #38bdf8; background:rgba(56,189,248,0.15); color:#e2e8f0;">Salva</button>
                             <span id="log-status" style="font-size:0.66rem; color:#94a3b8;"></span>
                         </div>
@@ -502,6 +504,19 @@
                     <div class="workout-subcard" id="detraining-box" style="border-left:3px solid #94a3b8;">
                         <div class="workout-subcard-title"><span>📉 Perdita di forma</span><span id="detraining-level" style="font-size:0.68rem;"></span></div>
                         <div class="workout-subcard-desc" id="detraining-body">Caricamento...</div>
+                    </div>
+                    <div class="workout-subcard" id="heat-box" style="border-left:3px solid #f97316;">
+                        <div class="workout-subcard-title"><span>🌡️ Caldo & acclimatamento</span><span id="heat-verdict" style="font-size:0.68rem;"></span></div>
+                        <div style="display:flex; flex-wrap:wrap; gap:0.3rem; align-items:center; font-size:0.72rem; margin:0.3rem 0;">
+                            Fuori <input id="heat-ext" type="number" placeholder="°C" style="width:48px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
+                            Stanza notte <input id="heat-room" type="number" placeholder="°C" style="width:48px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
+                            Test tapis FC <input id="heat-hr" type="number" placeholder="bpm" style="width:52px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
+                            a <input id="heat-t" type="number" placeholder="°C" style="width:44px; background:rgba(255,255,255,0.05); color:#e2e8f0; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:0.15rem 0.3rem;">
+                            <button id="heat-save" style="padding:0.15rem 0.6rem; border-radius:6px; cursor:pointer; font-weight:700; font-size:0.72rem; border:1px solid #f97316; background:rgba(249,115,22,0.15); color:#e2e8f0;">Salva</button>
+                            <span id="heat-status" style="font-size:0.66rem; color:#94a3b8;"></span>
+                        </div>
+                        <div class="workout-subcard-desc" id="heat-body" style="font-size:0.72rem;">Caricamento...</div>
+                        <div style="font-size:0.62rem; color:#64748b;">Test: 10' sul tapis a 10 km/h e 1%, FC media dei minuti 5–10. Con l'acclimatamento la FC a carico fisso scende in 3–6 giorni (Kissling 2020; Akerman 2016).</div>
                     </div>
                 </div>
             </div>
@@ -1709,6 +1724,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1797251049"></script>
+    <script src="static/js/app.js?v=1797252019"></script>
 </body>
 </html>
