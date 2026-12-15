@@ -824,6 +824,7 @@ function loadWorkoutSuggestions() {
                     </div>` : ''}
                     <div class="workout-subcard-meta">${w.run_meta}</div>
                 </div>
+                <div id="d-today-plus"></div>
 
                 ${w.hyrox_title ? `
                 <div class="workout-subcard" style="border-left: 3px solid #f59e0b; margin-top:8px;">
@@ -845,6 +846,7 @@ function loadWorkoutSuggestions() {
                     <div class="workout-subcard-meta">${w.swim_meta}</div>
                 </div>` : ''}
             `;
+            renderTodayPlus(w.today_plus, 'd-today-plus');
         })
         .catch(err => console.error("Error fetching workout suggestions:", err));
 }
@@ -2797,3 +2799,84 @@ function _shortMeta(s) {
     let x = _stripEmoji(s).split(/(?<=[.!])\s/)[0].replace(/[.]$/, '');
     return x.length > 60 ? x.slice(0, 59).trim() + '…' : x;
 }
+
+// ---------------------------------------------------------------------------
+// 15/12/2026 — Oggi in più (tetto TSS dal profilo, caldo A/B, RPE mancanti) + Il tuo profilo (AGENTS.md §20)
+// ---------------------------------------------------------------------------
+function renderTodayPlus(tp, elId) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!tp) { el.innerHTML = ''; return; }
+    const rows = [];
+    if (tp.tss_cap) rows.push(`<div class="tp-row"><span class="tp-k">Tetto</span><span>max ${Math.round(tp.tss_cap)} TSS${tp.over_cap ? ` <span class="tp-sub">· ${tp.over_cap}</span>` : ''}</span></div>`);
+    if (tp.order) rows.push(`<div class="tp-row"><span class="tp-k">Ordine</span><span>${tp.order.split(':')[0]}</span></div>`);
+    const h = tp.heat;
+    if (h) {
+        const c = h.level === 'alto' ? '#ef4444' : (h.level === 'attenzione' ? '#f59e0b' : '#10b981');
+        rows.push(`<div class="tp-row"><span class="tp-k" style="color:${c}">Caldo</span><span><b>A</b> ${h.plan_a} · <b>B</b> ${h.plan_b.split(':')[0]}` +
+            ` <span class="tp-sub">picco WBGT ${Math.round(h.peak_wbgt)} alle ${String(h.peak_h).padStart(2, '0')}</span></span></div>`);
+    }
+    (tp.rpe_pending || []).forEach((p, i) => {
+        const id = `${elId}-rpe-${i}`;
+        const btns = Array.from({length: 10}, (_, k) => `<button type="button" data-v="${k + 1}">${k + 1}</button>`).join('');
+        rows.push(`<div class="tp-rpe" id="${id}"><div class="tp-row"><span class="tp-k" style="color:#38bdf8">RPE?</span>` +
+            `<span>${p.label} <span class="tp-sub">(${p.back === 0 ? 'oggi' : (p.back === 1 ? 'ieri' : p.date)})</span></span></div>` +
+            `<div class="rpe-btns">${btns}</div>` +
+            ((p.sport === 'run' || p.sport === 'bike') ? `<label class="tp-sub"><input type="checkbox" class="rpe-nostrap"> senza fascia cardio</label>` : '') +
+            `<span class="tp-sub rpe-st"></span></div>`);
+    });
+    el.innerHTML = rows.length ? `<div class="tp-box">${rows.join('')}</div>` : '';
+    (tp.rpe_pending || []).forEach((p, i) => {
+        const box = document.getElementById(`${elId}-rpe-${i}`);
+        if (!box) return;
+        box.querySelectorAll('.rpe-btns button').forEach(b => b.addEventListener('click', () => {
+            const body = {date: p.iso, 'RPE 1-10': Number(b.dataset.v)};
+            const ns = box.querySelector('.rpe-nostrap');
+            if (ns && ns.checked) body.hr_fascia = 0;
+            _postDailyLog(body, box.querySelector('.rpe-st')).then(() => {
+                box.innerHTML = `<div class="tp-row"><span class="tp-k" style="color:#10b981">RPE</span><span>${p.label}: ${b.dataset.v}/10 salvato</span></div>`;
+            });
+        }));
+    });
+}
+
+function renderProfile(p, elId) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!p || !p.ready) { el.innerHTML = `<div class="tp-sub">Servono almeno 30 notti di dati (ora ${p ? p.nights : 0}).</div>`; return; }
+    const col = {'confermato': '#10b981', 'tendenza': '#f59e0b', 'non diverso dal solito': '#64748b', 'in osservazione': '#64748b', 'dati insufficienti': '#334155'};
+    const lab = {'confermato': 'confermato', 'tendenza': 'tendenza', 'non diverso dal solito': 'non confermato', 'in osservazione': 'pochi dati', 'dati insufficienti': 'nessun dato'};
+    const pct = v => (v === null || v === undefined) ? '--' : `${v > 0 ? '+' : ''}${Math.round(v)}%`;
+    const row = (title, value, st, n) => `<div class="pf-row"><span class="pf-dot" style="background:${col[st] || '#64748b'}"></span>` +
+        `<span class="pf-t">${title}</span><span class="pf-v">${value}</span><span class="pf-s" style="color:${col[st] || '#64748b'}">${lab[st] || st} · n=${n}</span></div>`;
+    const rows = [];
+    const rah = p.recovery_after_hard || {}, d = rah.days || [];
+    const d1 = d.find(x => x.day === 1), d2 = d.find(x => x.day === 2);
+    if (d1) rows.push(row(`Dopo un giorno > ${Math.round(rah.threshold_tss)} TSS`, `domani ${pct(d1.mean)}, dopo 2 gg ${pct(d2 && d2.mean)}`, d1.status, d1.n));
+    const dz = (p.dose || []).filter(x => x.label !== 'riposo' && x.n > 0);
+    dz.forEach(x => rows.push(row(`Giorno ${x.label} TSS`, `domani ${pct(x.mean)}`, x.status, x.n)));
+    const sc = p.sport_cost || {};
+    if (sc.run && sc.bike) rows.push(row('Corsa vs bici (20–80 TSS)', `${pct(sc.run.mean)} vs ${pct(sc.bike.mean)}`,
+        (p.run_vs_bike && p.run_vs_bike.usable) ? 'confermato' : (sc.run.n < p.min_n || sc.bike.n < p.min_n ? 'in osservazione' : 'non diverso dal solito'), `${sc.run.n}/${sc.bike.n}`));
+    if (p.mx) rows.push(row('Motocross', `domani ${pct(p.mx.d1.mean)}, dopo 2 gg ${pct(p.mx.d2.mean)}`, p.mx.d1.status, p.mx.d1.n));
+    const sl = p.sleep || {};
+    if (sl.short) rows.push(row('Notte < 7 h', `stessa mattina ${pct(sl.short.mean)}`, sl.short.status, sl.short.n));
+    if (sl.score_low) rows.push(row('Sleep score < 60', `stessa mattina ${pct(sl.score_low.mean)}`, sl.score_low.status, sl.score_low.n));
+    el.innerHTML = `<div class="pf-head">HRV della notte dopo, rispetto alla tua media di 4 settimane</div>${rows.join('')}` +
+        `<div class="tp-sub" style="margin-top:0.35rem">${p.nights} notti · conta solo un effetto ≥ ±${p.swc_pct}% con n ≥ ${p.min_n} · si aggiorna ogni giorno</div>` +
+        `<div class="src-note">Fonti: modello impulso-risposta individuale (Banister 1975; Busso 2003); HRV lnRMSSD vs media 28 gg (Plews 2012); variazione minima utile 0,5 DS (Buchheit 2014); corsa vs bici: Nieman 2014, Brain Behav Immun.</div>`;
+}
+
+function loadTodayPlus() {
+    fetch('/api/workout_suggestions').then(r => r.json()).then(w => {
+        if (!w) return;
+        renderTodayPlus(w.today_plus, 'd-today-plus');
+        renderTodayPlus(w.today_plus, 'm-today-plus');
+    }).catch(() => {});
+    fetch('/api/n1_learning').then(r => r.json()).then(n1 => {
+        if (!n1) return;
+        renderProfile(n1.personal_profile, 'profile-body');
+        renderProfile(n1.personal_profile, 'm-profile-body');
+    }).catch(() => {});
+}
+document.addEventListener('DOMContentLoaded', () => setTimeout(loadTodayPlus, 400));
