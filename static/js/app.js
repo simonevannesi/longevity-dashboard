@@ -2808,7 +2808,13 @@ function renderTodayPlus(tp, elId) {
     if (!el) return;
     if (!tp) { el.innerHTML = ''; return; }
     const rows = [];
-    if (tp.tss_cap) rows.push(`<div class="tp-row"><span class="tp-k">Tetto</span><span>max ${Math.round(tp.tss_cap)} TSS${tp.over_cap ? ` <span class="tp-sub">· ${tp.over_cap}</span>` : ''}</span></div>`);
+    if (tp.tss_cap) rows.push(`<div class="tp-row"><span class="tp-k">Tetto</span><span>max ${Math.round(tp.tss_cap)} TSS <span class="tp-sub">(${tp.tss_cap_rel}× CTL ${Math.round(tp.ctl_today)}${tp.over_cap ? ` · ${tp.over_cap}` : ''})</span></span></div>`);
+    const sg = tp.strength;
+    if (sg) {
+        const c = sg.when === 'oggi' ? '#38bdf8' : (sg.when.startsWith('obiettivo') || sg.when.startsWith('fatta') ? '#10b981' : '#94a3b8');
+        rows.push(`<div class="tp-row"><span class="tp-k" style="color:${c}">Forza</span><span><b>${sg.when}</b> · ${sg.done_7d}/${sg.target} questa settimana` +
+            (sg.when === 'oggi' ? `<br><span class="tp-sub">${sg.session} · ${sg.note}</span>` : '') + `</span></div>`);
+    }
     if (tp.order) rows.push(`<div class="tp-row"><span class="tp-k">Ordine</span><span>${tp.order.split(':')[0]}</span></div>`);
     const h = tp.heat;
     if (h) {
@@ -2847,24 +2853,36 @@ function renderProfile(p, elId) {
     const col = {'confermato': '#10b981', 'tendenza': '#f59e0b', 'non diverso dal solito': '#64748b', 'in osservazione': '#64748b', 'dati insufficienti': '#334155'};
     const lab = {'confermato': 'confermato', 'tendenza': 'tendenza', 'non diverso dal solito': 'non confermato', 'in osservazione': 'pochi dati', 'dati insufficienti': 'nessun dato'};
     const pct = v => (v === null || v === undefined) ? '--' : `${v > 0 ? '+' : ''}${Math.round(v)}%`;
-    const row = (title, value, st, n) => `<div class="pf-row"><span class="pf-dot" style="background:${col[st] || '#64748b'}"></span>` +
-        `<span class="pf-t">${title}</span><span class="pf-v">${value}</span><span class="pf-s" style="color:${col[st] || '#64748b'}">${lab[st] || st} · n=${n}</span></div>`;
-    const rows = [];
+    const arrow = v => (v === null || v === undefined) ? '' : (v > 0 ? '<span style="color:#10b981">▲</span> ' : (v < 0 ? '<span style="color:#ef4444">▼</span> ' : ''));
+    const row = (title, value, st, n, v) => `<div class="pf-row"><span class="pf-dot" style="background:${col[st] || '#64748b'}"></span>` +
+        `<span class="pf-t">${title}</span><span class="pf-v">${arrow(v)}${value}</span><span class="pf-s" style="color:${col[st] || '#64748b'}">${lab[st] || st} · n=${n}</span></div>`;
+    const sec = t => `<div class="pf-sec">${t}</div>`;
+    const out = [`<div class="pf-head">HRV della notte dopo, rispetto alla tua media di 4 settimane</div>`];
+
+    out.push(sec(`Carico relativo alla forma del giorno (TSS ÷ CTL; oggi CTL ${p.ctl_today ? Math.round(p.ctl_today) : '--'})`));
+    (p.dose || []).filter(x => x.label !== 'riposo' && x.n > 0).forEach(x => {
+        const tss = p.ctl_today ? ` <span class="tp-sub">(oggi ${x.hi < 1e8 ? `${Math.round(x.lo * p.ctl_today)}–${Math.round(x.hi * p.ctl_today)}` : `≥ ${Math.round(x.lo * p.ctl_today)}`} TSS)</span>` : '';
+        out.push(row(`Giorno ${x.label}${tss}`, `domani ${pct(x.mean)}`, x.status, x.n, x.mean));
+    });
     const rah = p.recovery_after_hard || {}, d = rah.days || [];
-    const d1 = d.find(x => x.day === 1), d2 = d.find(x => x.day === 2);
-    if (d1) rows.push(row(`Dopo un giorno > ${Math.round(rah.threshold_tss)} TSS`, `domani ${pct(d1.mean)}, dopo 2 gg ${pct(d2 && d2.mean)}`, d1.status, d1.n));
-    const dz = (p.dose || []).filter(x => x.label !== 'riposo' && x.n > 0);
-    dz.forEach(x => rows.push(row(`Giorno ${x.label} TSS`, `domani ${pct(x.mean)}`, x.status, x.n)));
-    const sc = p.sport_cost || {};
-    if (sc.run && sc.bike) rows.push(row('Corsa vs bici (20–80 TSS)', `${pct(sc.run.mean)} vs ${pct(sc.bike.mean)}`,
-        (p.run_vs_bike && p.run_vs_bike.usable) ? 'confermato' : (sc.run.n < p.min_n || sc.bike.n < p.min_n ? 'in osservazione' : 'non diverso dal solito'), `${sc.run.n}/${sc.bike.n}`));
-    if (p.mx) rows.push(row('Motocross', `domani ${pct(p.mx.d1.mean)}, dopo 2 gg ${pct(p.mx.d2.mean)}`, p.mx.d1.status, p.mx.d1.n));
+    const d2 = d.find(x => x.day === 2);
+    if (d2) out.push(row(`2 giorni dopo un giorno ≥ ${rah.threshold_rel}× CTL`, pct(d2.mean), d2.status, d2.n, d2.mean));
+
+    out.push(sec('Cosa ti fa salire o scendere'));
+    const drv = (p.drivers || []).filter(x => x.n > 0).slice().sort((a, b) => (b.mean || 0) - (a.mean || 0));
+    drv.forEach(x => out.push(row(x.label, `${x.when} ${pct(x.mean)}`, x.status, x.n, x.mean)));
+    if (p.mx) out.push(row('Motocross', `domani ${pct(p.mx.d1.mean)}, dopo 2 gg ${pct(p.mx.d2.mean)}`, p.mx.d1.status, p.mx.d1.n, p.mx.d1.mean));
     const sl = p.sleep || {};
-    if (sl.short) rows.push(row('Notte < 7 h', `stessa mattina ${pct(sl.short.mean)}`, sl.short.status, sl.short.n));
-    if (sl.score_low) rows.push(row('Sleep score < 60', `stessa mattina ${pct(sl.score_low.mean)}`, sl.score_low.status, sl.score_low.n));
-    el.innerHTML = `<div class="pf-head">HRV della notte dopo, rispetto alla tua media di 4 settimane</div>${rows.join('')}` +
-        `<div class="tp-sub" style="margin-top:0.35rem">${p.nights} notti · conta solo un effetto ≥ ±${p.swc_pct}% con n ≥ ${p.min_n} · si aggiorna ogni giorno</div>` +
-        `<div class="src-note">Fonti: modello impulso-risposta individuale (Banister 1975; Busso 2003); HRV lnRMSSD vs media 28 gg (Plews 2012); variazione minima utile 0,5 DS (Buchheit 2014); corsa vs bici: Nieman 2014, Brain Behav Immun.</div>`;
+    if (sl.short) out.push(row('Notte < 7 h', `stessa mattina ${pct(sl.short.mean)}`, sl.short.status, sl.short.n, sl.short.mean));
+    if (sl.score_low) out.push(row('Sleep score < 60', `stessa mattina ${pct(sl.score_low.mean)}`, sl.score_low.status, sl.score_low.n, sl.score_low.mean));
+
+    const dm = p.dose_models || {};
+    const best = Object.entries(dm).filter(([, v]) => v.rho !== null).sort((a, b) => a[1].rho - b[1].rho)[0];
+    if (best) out.push(`<div class="tp-sub" style="margin-top:0.35rem">Misura del carico che ti spiega meglio: <b>${best[0]}</b> (ρ ${best[1].rho}, n=${best[1].n}${best[1].sig ? '' : ', non ancora significativa'}). ` +
+        Object.entries(dm).map(([k, v]) => `${k} ρ ${v.rho}`).join(' · ') + `</div>`);
+    out.push(`<div class="tp-sub" style="margin-top:0.25rem">${p.nights} notti · conta solo un effetto ≥ ±${p.swc_pct}% con n ≥ ${p.min_n} · si aggiorna ogni giorno</div>`);
+    out.push(`<div class="src-note">Fonti: impulso-risposta individuale (Banister 1975; Busso 2003, MSSE: risposta alla dose variabile nel tempo); HRV lnRMSSD vs media 28 gg (Plews 2012); variazione minima utile 0,5 DS (Buchheit 2014); sleep score Garmin include il recupero notturno (Garmin/Firstbeat).</div>`);
+    el.innerHTML = out.join('');
 }
 
 function loadTodayPlus() {
