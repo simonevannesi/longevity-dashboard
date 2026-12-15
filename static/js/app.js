@@ -2891,6 +2891,14 @@ function renderProfile(p, elId) {
     if (sl.short) out.push(row('Notte < 7 h', `stessa mattina ${pct(sl.short.mean)}`, sl.short.status, sl.short.n, sl.short.mean, sl.short));
     if (sl.score_low) out.push(row('Sleep score < 60', `stessa mattina ${pct(sl.score_low.mean)}`, sl.score_low.status, sl.score_low.n, sl.score_low.mean, sl.score_low));
 
+    if ((p.trips || []).length) {
+        out.push(sec('Trasferte: HRV media durante vs 14 giorni prima'));
+        p.trips.slice().reverse().forEach(t => {
+            const c = t.hrv_pct <= -p.swc_pct ? '#ef4444' : (t.hrv_pct >= p.swc_pct ? '#10b981' : '#64748b');
+            out.push(`<div class="pf-row"><span class="pf-dot" style="background:${c}"></span><span class="pf-t">${t.name}${t.ongoing ? ' <span class="tp-sub">(in corso)</span>' : ''} <span class="tp-sub">${t.start.slice(5).split('-').reverse().join('/')} · ${t.nights} notti</span></span>` +
+                `<span class="pf-v">${arrow(t.hrv_pct)}${pct(t.hrv_pct)}</span><span class="pf-s" style="color:#94a3b8">RHR ${t.rhr_delta > 0 ? '+' : ''}${t.rhr_delta ?? '--'}</span></div>`);
+        });
+    }
     const dm = p.dose_models || {};
     const best = Object.entries(dm).filter(([, v]) => v.rho !== null).sort((a, b) => a[1].rho - b[1].rho)[0];
     if (best) out.push(`<div class="tp-sub" style="margin-top:0.35rem">Misura del carico che ti spiega meglio: <b>${best[0]}</b> (ρ ${best[1].rho}, n=${best[1].n}${best[1].sig ? '' : ', non ancora significativa'}). ` +
