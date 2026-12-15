@@ -4856,3 +4856,4 @@ body.show-src .src-toggle-btn { border-color: var(--ok) !important; color: var(-
 .pf-v{color:#cbd5e1;font-variant-numeric:tabular-nums}
 .pf-s{font-size:0.66rem;white-space:nowrap}
 @media (max-width:700px){.pf-row{grid-template-columns:0.55rem 1fr auto;row-gap:0.05rem}.pf-s{grid-column:2 / 4}.rpe-btns,.tp-rpe label{margin-left:0}}
+.pf-sec{margin:0.55rem 0 0.15rem;color:#94a3b8;font-size:0.66rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em}
