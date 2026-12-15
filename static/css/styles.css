@@ -4857,3 +4857,46 @@ body.show-src .src-toggle-btn { border-color: var(--ok) !important; color: var(-
 .pf-s{font-size:0.66rem;white-space:nowrap}
 @media (max-width:700px){.pf-row{grid-template-columns:0.55rem 1fr auto;row-gap:0.05rem}.pf-s{grid-column:2 / 4}.rpe-btns,.tp-rpe label{margin-left:0}}
 .pf-sec{margin:0.55rem 0 0.15rem;color:#94a3b8;font-size:0.66rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em}
+
+/* =====================================================================
+   DESKTOP 15/12/2026 — pulizia: una griglia, bordi neutri, niente overflow
+   ===================================================================== */
+@media (min-width: 1101px) {
+    #desktop-full-container { max-width: 1380px; margin: 0 auto; }
+    /* KPI: 7 card in una riga senza tagli */
+    #desktop-full-container .kpi-row-grid { display: grid !important; grid-template-columns: minmax(240px, 1.5fr) repeat(6, minmax(0, 1fr)) !important; gap: 0.6rem !important; overflow: visible !important; }
+    #desktop-full-container .kpi-row-grid > * { min-width: 0 !important; }
+    #desktop-full-container .kpi-card { padding: 0.85rem 0.8rem !important; }
+    #desktop-full-container .metric-value { font-size: clamp(1.35rem, 1.6vw, 1.75rem) !important; white-space: nowrap; }
+    #desktop-full-container .compact-val-row { gap: 0.3rem; }
+    #desktop-full-container .compact-val-row .sparkline-svg { width: 44px !important; flex-shrink: 1; min-width: 0; }
+    #desktop-full-container .metric-subtitle { font-size: 0.66rem !important; color: #64748b !important; }
+    #desktop-full-container .readiness-subtitle { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    /* bordi colorati decorativi → neutri (il colore resta solo dove indica uno stato) */
+    #desktop-full-container [style*="border-left"] { border-left: 1px solid rgba(255,255,255,0.06) !important; }
+    #desktop-full-container .workout-subcard { border: 1px solid rgba(255,255,255,0.06) !important; }
+    .hero-row #card-workout-suggestions { border-top: 1px solid var(--card-border) !important; }
+    /* intestazioni uniformi */
+    #desktop-full-container .dash-card-header { padding-bottom: 0.55rem; margin-bottom: 0.2rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    #desktop-full-container .dash-card-header > span:first-child { font-size: 0.98rem !important; font-weight: 700; color: #e2e8f0; }
+    #desktop-full-container .dash-card-header > span:last-child:not(:first-child) { color: #64748b !important; font-size: 0.68rem !important; }
+    #desktop-full-container .workout-subcard-title { font-size: 0.86rem; }
+    #desktop-full-container .workout-subcard-desc { font-size: 0.8rem; color: #cbd5e1; }
+    #desktop-full-container .workout-subcard-meta { font-size: 0.72rem; color: #64748b; }
+    /* Check giornaliero: niente sovrapposizioni dei bottoni */
+    #card-daily-check > div:nth-of-type(2) { grid-template-columns: minmax(330px, 1.3fr) 1fr 1fr !important; }
+    #wellness-rows > div { flex-wrap: wrap; row-gap: 0.25rem; }
+    #wellness-rows .wellness-btn { min-width: 24px !important; padding: 0.1rem 0.3rem !important; font-size: 0.7rem !important; }
+    /* Forma & progressione: altezza del contenuto, non della colonna più lunga */
+    #card-form-progress > div:nth-of-type(2), #card-form-progress .dashboard-grid-row { align-items: start !important; }
+    /* calendario: righe pulite */
+    #upcoming-events-list > div { background: rgba(255,255,255,0.02) !important; border: none !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; border-radius: 0 !important; }
+    /* pillole contesto più discrete */
+    .context-command-bar { background: transparent !important; border: none !important; padding-left: 0 !important; }
+    .context-pill { background: rgba(255,255,255,0.03) !important; border-color: rgba(255,255,255,0.08) !important; color: #cbd5e1 !important; }
+}
+@media (min-width: 1101px) {
+    #card-daily-nutrition [class*="card"], #card-daily-nutrition [class*="param"], #card-daily-nutrition [class*="metric"], #card-daily-nutrition [class*="box"] { border-color: rgba(255,255,255,0.06) !important; background-color: rgba(255,255,255,0.02) !important; box-shadow: none !important; }
+    #upcoming-events-list { max-height: 330px !important; font-size: 0.78rem; }
+    #card-workout-suggestions .dash-card-header { flex-wrap: wrap; row-gap: 0.2rem; }
+}
