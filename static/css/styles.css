@@ -4839,3 +4839,20 @@ body.show-src .src-toggle-btn { border-color: var(--ok) !important; color: var(-
 
 /* doppione dello stato nella card «Cosa fare oggi» (14/12/2026) */
 #bento-readiness-badge { display: none !important; }
+
+/* 15/12/2026 — Oggi in più + Il tuo profilo */
+.tp-box{margin-top:0.5rem;padding:0.45rem 0.6rem;border-radius:10px;background:rgba(148,163,184,0.06);border:1px solid rgba(148,163,184,0.15);display:flex;flex-direction:column;gap:0.3rem;font-size:0.74rem;color:#cbd5e1}
+.tp-row{display:flex;gap:0.5rem;align-items:baseline}
+.tp-k{min-width:3.6rem;font-weight:700;color:#94a3b8;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.03em}
+.tp-sub{color:#64748b;font-size:0.68rem}
+.rpe-btns{display:flex;gap:0.25rem;flex-wrap:wrap;margin:0.25rem 0 0.15rem 4.1rem}
+.rpe-btns button{min-width:1.9rem;height:1.9rem;border-radius:7px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.08);color:#e2e8f0;font-weight:700;cursor:pointer}
+.rpe-btns button:hover{background:rgba(56,189,248,0.25)}
+.tp-rpe label{margin-left:4.1rem;display:inline-flex;gap:0.3rem;align-items:center}
+.pf-head{color:#94a3b8;font-size:0.7rem;margin-bottom:0.3rem}
+.pf-row{display:grid;grid-template-columns:0.55rem 1fr auto auto;gap:0.5rem;align-items:center;padding:0.22rem 0;border-bottom:1px solid rgba(148,163,184,0.08)}
+.pf-dot{width:0.5rem;height:0.5rem;border-radius:50%}
+.pf-t{color:#e2e8f0}
+.pf-v{color:#cbd5e1;font-variant-numeric:tabular-nums}
+.pf-s{font-size:0.66rem;white-space:nowrap}
+@media (max-width:700px){.pf-row{grid-template-columns:0.55rem 1fr auto;row-gap:0.05rem}.pf-s{grid-column:2 / 4}.rpe-btns,.tp-rpe label{margin-left:0}}
