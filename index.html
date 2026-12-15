@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1797335885">
+    <link rel="stylesheet" href="static/css/styles.css?v=1797336236">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 15/12 12:58.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 15/12 13:03.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -177,6 +177,7 @@
                         <div class="concise-meta" id="bento-run-meta">Sessione programmata per domani</div>
                     </div>
                 </div>
+                <div id="m-today-plus"></div>
             </div>
 
             <!-- 2. STATO FORMA & CARICO -->
@@ -189,6 +190,12 @@
                     <div id="m-wellness-rows" style="display:flex; flex-direction:column; gap:0.3rem; margin-top:0.5rem;"></div>
                     <div id="m-quicklog" style="margin-top:0.45rem;"></div>
                 </details>
+            </div>
+
+            <!-- 🧬 Il tuo profilo N=1 (15/12/2026, AGENTS.md §20) -->
+            <div class="bento-card" id="bento-sec-profile">
+                <div class="bento-card-header"><span class="bento-card-eyebrow">🧬 IL TUO PROFILO</span></div>
+                <div id="m-profile-body" style="font-size:0.72rem;">Caricamento...</div>
             </div>
 
             <div class="bento-card bento-hero-training" id="bento-sec-load">
@@ -559,6 +566,17 @@
                         <div class="src-note">Test: 10' sul tapis a 10 km/h e 1%, FC media dei minuti 5–10. Con l'acclimatamento la FC a carico fisso scende in 3–6 giorni (Kissling 2020; Akerman 2016).</div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- 🧬 Il tuo profilo N=1 (15/12/2026, AGENTS.md §20) -->
+        <div class="dashboard-grid-row" style="grid-template-columns: 1fr;">
+            <div class="dashboard-card" id="card-profile">
+                <div class="dash-card-header">
+                    <span>🧬 Il tuo profilo</span>
+                    <span style="font-size:0.68rem; color:#94a3b8;">Come rispondi al carico, imparato dai tuoi dati</span>
+                </div>
+                <div id="profile-body" style="font-size:0.78rem;">Caricamento...</div>
             </div>
         </div>
 
@@ -1729,6 +1747,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1797335885"></script>
+    <script src="static/js/app.js?v=1797336236"></script>
 </body>
 </html>
