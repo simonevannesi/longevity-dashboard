@@ -2854,34 +2854,49 @@ function renderProfile(p, elId) {
     const lab = {'confermato': 'confermato', 'tendenza': 'tendenza', 'non diverso dal solito': 'non confermato', 'in osservazione': 'pochi dati', 'dati insufficienti': 'nessun dato'};
     const pct = v => (v === null || v === undefined) ? '--' : `${v > 0 ? '+' : ''}${Math.round(v)}%`;
     const arrow = v => (v === null || v === undefined) ? '' : (v >= 0.5 ? '<span style="color:#10b981">▲</span> ' : (v <= -0.5 ? '<span style="color:#ef4444">▼</span> ' : ''));
-    const row = (title, value, st, n, v) => `<div class="pf-row"><span class="pf-dot" style="background:${col[st] || '#64748b'}"></span>` +
-        `<span class="pf-t">${title}</span><span class="pf-v">${arrow(v)}${value}</span><span class="pf-s" style="color:${col[st] || '#64748b'}">${lab[st] || st} · n=${n}</span></div>`;
+    const row = (title, value, st, n, v, x) => {
+        x = x || {};
+        const pr = x.p_real;
+        let c = '#64748b', tag;
+        if (pr === null || pr === undefined) { tag = `pochi dati · n=${n}`; }
+        else {
+            c = (st === 'confermato') ? '#10b981' : (pr >= 90 ? '#f59e0b' : '#64748b');
+            let hint = '';
+            if (st === 'confermato') hint = 'confermato';
+            else if (x.small) hint = pr >= 90 ? 'vero ma piccolo' : 'effetto piccolo';
+            else if (x.n_needed && x.n_needed > n) hint = `servono ~${x.n_needed - n} casi in più`;
+            else if (n < (p.min_n || 8)) hint = `servono ${(p.min_n || 8) - n} casi in più`;
+            tag = `<b>${pr}%</b> · n=${n}${hint ? ' · ' + hint : ''}`;
+        }
+        return `<div class="pf-row"><span class="pf-dot" style="background:${c}"></span>` +
+            `<span class="pf-t">${title}</span><span class="pf-v">${arrow(v)}${value}</span><span class="pf-s" style="color:${c}">${tag}</span></div>`;
+    };
     const sec = t => `<div class="pf-sec">${t}</div>`;
     const out = [`<div class="pf-head">HRV della notte dopo, rispetto alla tua media di 4 settimane</div>`];
 
     out.push(sec(`Carico relativo alla forma del giorno (TSS ÷ CTL; oggi CTL ${p.ctl_today ? Math.round(p.ctl_today) : '--'})`));
     (p.dose || []).filter(x => x.label !== 'riposo' && x.n > 0).forEach(x => {
         const tss = p.ctl_today ? ` <span class="tp-sub">(oggi ${x.hi < 1e8 ? `${Math.round(x.lo * p.ctl_today)}–${Math.round(x.hi * p.ctl_today)}` : `≥ ${Math.round(x.lo * p.ctl_today)}`} TSS)</span>` : '';
-        out.push(row(`Giorno ${x.label}${tss}`, `domani ${pct(x.mean)}`, x.status, x.n, x.mean));
+        out.push(row(`Giorno ${x.label}${tss}`, `domani ${pct(x.mean)}`, x.status, x.n, x.mean, x));
     });
     const rah = p.recovery_after_hard || {}, d = rah.days || [];
     const d2 = d.find(x => x.day === 2);
-    if (d2) out.push(row(`2 giorni dopo un giorno ≥ ${rah.threshold_rel}× CTL`, pct(d2.mean), d2.status, d2.n, d2.mean));
+    if (d2) out.push(row(`2 giorni dopo un giorno ≥ ${rah.threshold_rel}× CTL`, pct(d2.mean), d2.status, d2.n, d2.mean, d2));
 
     out.push(sec('Cosa ti fa salire o scendere'));
     const drv = (p.drivers || []).filter(x => x.n > 0).slice().sort((a, b) => (b.mean || 0) - (a.mean || 0));
-    drv.forEach(x => out.push(row(x.label, `${x.when} ${pct(x.mean)}`, x.status, x.n, x.mean)));
-    if (p.mx) out.push(row('Motocross', `domani ${pct(p.mx.d1.mean)}, dopo 2 gg ${pct(p.mx.d2.mean)}`, p.mx.d1.status, p.mx.d1.n, p.mx.d1.mean));
+    drv.forEach(x => out.push(row(x.label, `${x.when} ${pct(x.mean)}`, x.status, x.n, x.mean, x)));
+    if (p.mx) out.push(row('Motocross', `domani ${pct(p.mx.d1.mean)}, dopo 2 gg ${pct(p.mx.d2.mean)}`, p.mx.d1.status, p.mx.d1.n, p.mx.d1.mean, p.mx.d1));
     const sl = p.sleep || {};
-    if (sl.short) out.push(row('Notte < 7 h', `stessa mattina ${pct(sl.short.mean)}`, sl.short.status, sl.short.n, sl.short.mean));
-    if (sl.score_low) out.push(row('Sleep score < 60', `stessa mattina ${pct(sl.score_low.mean)}`, sl.score_low.status, sl.score_low.n, sl.score_low.mean));
+    if (sl.short) out.push(row('Notte < 7 h', `stessa mattina ${pct(sl.short.mean)}`, sl.short.status, sl.short.n, sl.short.mean, sl.short));
+    if (sl.score_low) out.push(row('Sleep score < 60', `stessa mattina ${pct(sl.score_low.mean)}`, sl.score_low.status, sl.score_low.n, sl.score_low.mean, sl.score_low));
 
     const dm = p.dose_models || {};
     const best = Object.entries(dm).filter(([, v]) => v.rho !== null).sort((a, b) => a[1].rho - b[1].rho)[0];
     if (best) out.push(`<div class="tp-sub" style="margin-top:0.35rem">Misura del carico che ti spiega meglio: <b>${best[0]}</b> (ρ ${best[1].rho}, n=${best[1].n}${best[1].sig ? '' : ', non ancora significativa'}). ` +
         Object.entries(dm).map(([k, v]) => `${k} ρ ${v.rho}`).join(' · ') + `</div>`);
-    out.push(`<div class="tp-sub" style="margin-top:0.25rem">${p.nights} notti · conta solo un effetto ≥ ±${p.swc_pct}% con n ≥ ${p.min_n} · si aggiorna ogni giorno</div>`);
-    out.push(`<div class="src-note">Fonti: impulso-risposta individuale (Banister 1975; Busso 2003, MSSE: risposta alla dose variabile nel tempo); HRV lnRMSSD vs media 28 gg (Plews 2012); variazione minima utile 0,5 DS (Buchheit 2014); sleep score Garmin include il recupero notturno (Garmin/Firstbeat).</div>`);
+    out.push(`<div class="tp-sub" style="margin-top:0.25rem"><b>%</b> = probabilità che l'effetto sia vero (stesso segno). Confermato = ≥ 97,5%, almeno ±${p.swc_pct}% e n ≥ ${p.min_n}. Arancione = ≥ 90%. ${p.nights} notti, si aggiorna ogni giorno.</div>`);
+    out.push(`<div class="src-note">Fonti: impulso-risposta individuale (Banister 1975; Busso 2003, MSSE: risposta alla dose variabile nel tempo); HRV lnRMSSD vs media 28 gg (Plews 2012); variazione minima utile 0,5 DS (Buchheit 2014); probabilità con prior piatto sulla t di Student (Batterham & Hopkins 2006; limiti: Sainani 2018); sleep score Garmin include il recupero notturno (Garmin/Firstbeat).</div>`);
     el.innerHTML = out.join('');
 }
 
