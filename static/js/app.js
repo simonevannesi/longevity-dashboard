@@ -2812,7 +2812,7 @@ function renderTodayPlus(tp, elId) {
     const sg = tp.strength;
     if (sg) {
         const c = sg.when === 'oggi' ? '#38bdf8' : (sg.when.startsWith('obiettivo') || sg.when.startsWith('fatta') ? '#10b981' : '#94a3b8');
-        rows.push(`<div class="tp-row"><span class="tp-k" style="color:${c}">Forza</span><span><b>${sg.when}</b> · ${sg.done_7d}/${sg.target} questa settimana` +
+        rows.push(`<div class="tp-row"><span class="tp-k" style="color:${c}">Forza</span><span><b>${sg.when}</b> · ${sg.done_7d}/${sg.target} con carico in 7 gg${sg.light_7d > 0 ? ` <span class="tp-sub">(+${sg.light_7d} TRX leggero)</span>` : ''}` +
             (sg.when === 'oggi' ? `<br><span class="tp-sub">${sg.session} · ${sg.note}</span>` : '') + `</span></div>`);
     }
     if (tp.order) rows.push(`<div class="tp-row"><span class="tp-k">Ordine</span><span>${tp.order.split(':')[0]}</span></div>`);
@@ -2853,7 +2853,7 @@ function renderProfile(p, elId) {
     const col = {'confermato': '#10b981', 'tendenza': '#f59e0b', 'non diverso dal solito': '#64748b', 'in osservazione': '#64748b', 'dati insufficienti': '#334155'};
     const lab = {'confermato': 'confermato', 'tendenza': 'tendenza', 'non diverso dal solito': 'non confermato', 'in osservazione': 'pochi dati', 'dati insufficienti': 'nessun dato'};
     const pct = v => (v === null || v === undefined) ? '--' : `${v > 0 ? '+' : ''}${Math.round(v)}%`;
-    const arrow = v => (v === null || v === undefined) ? '' : (v > 0 ? '<span style="color:#10b981">▲</span> ' : (v < 0 ? '<span style="color:#ef4444">▼</span> ' : ''));
+    const arrow = v => (v === null || v === undefined) ? '' : (v >= 0.5 ? '<span style="color:#10b981">▲</span> ' : (v <= -0.5 ? '<span style="color:#ef4444">▼</span> ' : ''));
     const row = (title, value, st, n, v) => `<div class="pf-row"><span class="pf-dot" style="background:${col[st] || '#64748b'}"></span>` +
         `<span class="pf-t">${title}</span><span class="pf-v">${arrow(v)}${value}</span><span class="pf-s" style="color:${col[st] || '#64748b'}">${lab[st] || st} · n=${n}</span></div>`;
     const sec = t => `<div class="pf-sec">${t}</div>`;
