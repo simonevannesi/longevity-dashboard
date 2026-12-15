@@ -157,7 +157,8 @@ function renderLatestActivity(dataArray) {
     const hrMax = getVal(last, 'HR max', 'hr_max');
     const ef = getVal(last, 'EF');
     const efCorr = getVal(last, 'EF_CORRETTO');
-    const pahr = last['Pa:Hr'] || 'N/D';
+    const noStrap = Number(last['hr_fascia']) === 0;   // §19.10: FC dal polso, non affidabile
+    const pahr = noStrap ? 'N/D' : (last['Pa:Hr'] || 'N/D');
     const temp = getVal(last, 'TEMP');
     const note = last['note'] || 'Nessuna nota aggiuntiva per questa sessione.';
 
@@ -238,11 +239,14 @@ function renderLatestActivity(dataArray) {
     const tssRaw = (wattVal !== null && wattVal > 0) ? getVal(last, 'TSS') : null;
     const tssFallback = getVal(last, 'TSS');
     const hrtssCorr = getVal(last, 'hrTSS_run_bike_corrected', 'hrTSS');
-    const hasHr = hr !== null && hr > 0;
+    const hasHr = !noStrap && hr !== null && hr > 0;
 
     let tssStr = 'N/D';
     let tssSubStr = '';
-    if (tssRaw !== null && hrtssCorr !== null && hrtssCorr > 0 && hasHr) {
+    if (noStrap && tssFallback !== null && tssFallback > 0) {
+        tssStr = `${tssFallback.toFixed(1)} rTSS`;
+        tssSubStr = 'Dal passo (senza fascia cardio)';
+    } else if (tssRaw !== null && hrtssCorr !== null && hrtssCorr > 0 && hasHr) {
         const ratio = tssRaw / hrtssCorr;
         tssStr = `${tssRaw.toFixed(1)} TSS / ${hrtssCorr.toFixed(1)} hrTSS`;
         tssSubStr = `Rapporto TSS/hrTSS: ${ratio.toFixed(2)}`;
@@ -260,7 +264,9 @@ function renderLatestActivity(dataArray) {
     // EF calculation & display
     let displayEf = 'N/D';
     let displayEfSub = 'Nessuna Fascia Cardio';
-    if (ef !== null && !isNaN(ef)) {
+    if (noStrap) {
+        displayEfSub = 'Senza fascia: non calcolata';
+    } else if (ef !== null && !isNaN(ef)) {
         displayEf = ef.toFixed(2);
         if (efCorr !== null && !isNaN(efCorr)) {
             displayEfSub = `Corr: ${efCorr.toFixed(2)}`;
@@ -302,7 +308,7 @@ function renderLatestActivity(dataArray) {
     setEl('act-tss', tssStr);
     setEl('act-if', tssSubStr);
     setEl('act-hr', hr !== null ? `${Math.round(hr)} bpm` : 'N/D');
-    setEl('act-hrmax', hrMax !== null ? `Max: ${Math.round(hrMax)} bpm` : '');
+    setEl('act-hrmax', noStrap ? 'Polso, senza fascia: non affidabile' : (hrMax !== null ? `Max: ${Math.round(hrMax)} bpm` : ''));
     if (isSwim) {
         displayEf = powerValStr;
         displayEfSub = hasHr ? `FC ${Math.round(hr)} bpm (Z1 Rigenerante)` : 'Z1 Rigenerante';
@@ -798,7 +804,7 @@ function loadWorkoutSuggestions() {
             
             container.innerHTML = `
                 <div class="dash-card-header">
-                    <span>🎯 Programmazione Allenamento di Oggi</span>
+                    <span>Cosa fare oggi</span>
                     <span style="font-size:0.72rem; color:var(--accent-gold);">${w.badge}</span>
                 </div>
 
@@ -2921,3 +2927,22 @@ function loadTodayPlus() {
     }).catch(() => {});
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(loadTodayPlus, 400));
+
+// DESKTOP 15/12/2026: titoli senza emoji (gerarchia data da tipografia, non da icone)
+(function () {
+    const SEL = '#desktop-full-container .dash-card-header > span:first-child, #desktop-full-container .workout-subcard-title > span:first-child, #desktop-full-container .kpi-card-header > span:first-child';
+    let t = null;
+    function clean() {
+        if (window.innerWidth < 1101) return;
+        document.querySelectorAll(SEL).forEach(el => {
+            if (el.children.length) return;   // solo testo semplice
+            const s = _stripEmoji(el.textContent || '');
+            if (s && s !== el.textContent) el.textContent = s;
+        });
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        clean();
+        const root = document.getElementById('desktop-full-container');
+        if (root) new MutationObserver(() => { clearTimeout(t); t = setTimeout(clean, 120); }).observe(root, {childList: true, subtree: true});
+    });
+})();
