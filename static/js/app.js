@@ -2924,6 +2924,8 @@ function loadTodayPlus() {
         if (!n1) return;
         renderProfile(n1.personal_profile, 'profile-body');
         renderProfile(n1.personal_profile, 'm-profile-body');
+        renderEpisodes(n1.hrv_episodes, 'profile-body');
+        renderEpisodes(n1.hrv_episodes, 'm-profile-body');
     }).catch(() => {});
 }
 document.addEventListener('DOMContentLoaded', () => setTimeout(loadTodayPlus, 400));
@@ -2946,3 +2948,22 @@ document.addEventListener('DOMContentLoaded', () => setTimeout(loadTodayPlus, 40
         if (root) new MutationObserver(() => { clearTimeout(t); t = setTimeout(clean, 120); }).observe(root, {childList: true, subtree: true});
     });
 })();
+
+
+// 16/12/2026 — Episodi di HRV basso su tutto lo storico (Runalyze dal 2024 + CSV), AGENTS.md §20.11
+function renderEpisodes(e, elId) {
+    const el = document.getElementById(elId);
+    if (!el || !e || !e.episodes) return;
+    const fmt = d => d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(2, 4);
+    const cur = e.current;
+    const head = `<div class="pf-sec">HRV basso: tutti gli episodi dal ${fmt(e.since)} (${e.nights} notti)</div>` +
+        `<div class="pf-row"><span class="pf-dot" style="background:#10b981"></span><span class="pf-t">${e.n_closed} episodi chiusi, tutti rientrati</span>` +
+        `<span class="pf-v">mediana ${Math.round(e.median_days)} gg · 75% entro ${Math.round(e.p75_days)} gg</span><span class="pf-s" style="color:#94a3b8">il più lungo ${e.max_days} gg</span></div>` +
+        (cur ? `<div class="pf-row"><span class="pf-dot" style="background:#f59e0b"></span><span class="pf-t">Episodio attuale dal ${fmt(cur.start)}</span>` +
+            `<span class="pf-v">${cur.days}° giorno · ${cur.drop_pct}% · RHR ${cur.rhr_delta > 0 ? '+' : ''}${cur.rhr_delta}</span>` +
+            `<span class="pf-s" style="color:#f59e0b">più lungo del ${e.current_percentile}% degli episodi</span></div>` : '');
+    const last = e.episodes.filter(x => !x.ongoing).slice(-6).reverse().map(x =>
+        `<div class="pf-row"><span class="pf-dot" style="background:#334155"></span><span class="pf-t">${fmt(x.start)} → ${fmt(x.end)}</span>` +
+        `<span class="pf-v">${x.days} gg · ${x.drop_pct}%</span><span class="pf-s" style="color:#64748b">RHR ${x.rhr_delta !== null && x.rhr_delta > 0 ? '+' : ''}${x.rhr_delta ?? '--'}</span></div>`).join('');
+    el.insertAdjacentHTML('beforeend', head + last);
+}
