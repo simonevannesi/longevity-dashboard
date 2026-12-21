@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1797856343">
+    <link rel="stylesheet" href="static/css/styles.css?v=1797859485">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 21/12 13:32.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 21/12 14:24.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -1271,21 +1271,21 @@
             <!-- 🌤️ Strategic Weather Windows Card (Location Ultima Attività / GPS) -->
             <div class="dashboard-card" id="card-weather-windows">
                 <div class="dash-card-header">
-                    <span>🌤️ Meteo Allenamento — <span id="weather-loc">Lido di Camaiore (LU)</span></span>
+                    <span>🌤️ Meteo Allenamento — <span id="weather-loc">Location GPS (-3.74, -38.49)</span></span>
                     <span style="font-size:0.72rem; color:var(--accent-cyan);" id="weather-badge">Live Open-Meteo</span>
                 </div>
 
                 <div class="weather-windows-row">
                     <div class="weather-win-item">
                         <div class="weather-win-header">Mattina (8:00 - 12:00)</div>
-                        <div class="weather-win-temp" id="w-morning-temp">☀️ 11°C</div>
-                        <div class="weather-win-detail" id="w-morning-detail">Vento 13 km/h | Pioggia 88%</div>
+                        <div class="weather-win-temp" id="w-morning-temp">☀️ 30°C</div>
+                        <div class="weather-win-detail" id="w-morning-detail">Vento 23 km/h | Pioggia 16%</div>
                     </div>
 
                     <div class="weather-win-item">
                         <div class="weather-win-header">Pomeriggio (12:00 - 18:00)</div>
-                        <div class="weather-win-temp" id="w-afternoon-temp">⛅ 11°C</div>
-                        <div class="weather-win-detail" id="w-afternoon-detail">Vento 14 km/h | Pioggia 54%</div>
+                        <div class="weather-win-temp" id="w-afternoon-temp">⛅ 30°C</div>
+                        <div class="weather-win-detail" id="w-afternoon-detail">Vento 21 km/h | Pioggia 4%</div>
                     </div>
                 </div>
 
@@ -1746,6 +1746,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1797856343"></script>
+    <script src="static/js/app.js?v=1797859485"></script>
 </body>
 </html>
