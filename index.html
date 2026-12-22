@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1797955188">
+    <link rel="stylesheet" href="static/css/styles.css?v=1797977424">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 22/12 16:59.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 22/12 23:10.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -128,7 +128,7 @@
                     </div>
                 </div>
 
-                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV 62 ms • FC 46 bpm • TSB +16.7</div>
+                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV 62 ms • FC 43 bpm • TSB +16.7</div>
 
                 <!-- Drift Alert N=1 (visibile SOLO se rileva un cambiamento fisiologico significativo) -->
                 <div id="bento-phys-alert" style="display: none; font-size: 0.73rem; padding: 0.42rem 0.65rem; border-radius: 10px; border-left: 3px solid #10b981; background: rgba(16, 185, 129, 0.10); color: #e2e8f0; line-height: 1.3;">
@@ -256,13 +256,13 @@
                     </div>
                     <div class="bento-bio-col">
                         <span class="bento-bio-lbl">💓 RHR</span>
-                        <div class="bento-bio-val text-brand-sky" id="bento-rhr-val">46 <small>bpm</small></div>
-                        <span class="bento-bio-sub" id="bento-rhr-sub">Baseline: 46 bpm (-0 bpm)</span>
+                        <div class="bento-bio-val text-brand-sky" id="bento-rhr-val">43 <small>bpm</small></div>
+                        <span class="bento-bio-sub" id="bento-rhr-sub">Baseline: 46 bpm (-3 bpm)</span>
                     </div>
                     <div class="bento-bio-col">
                         <span class="bento-bio-lbl">🌙 Sonno</span>
-                        <div class="bento-bio-val text-brand-purple" id="bento-sleep-val">-- <small>h</small></div>
-                        <span class="bento-bio-sub" id="bento-sleep-sub">In attesa sync Garmin</span>
+                        <div class="bento-bio-val text-brand-purple" id="bento-sleep-val">3.2 <small>h</small></div>
+                        <span class="bento-bio-sub" id="bento-sleep-sub">Score 38 • Sonno Breve / Cautela</span>
                     </div>
                 </div>
 
@@ -352,7 +352,7 @@
                     </div>
                     <div class="bento-macro-item">
                         <span class="bento-macro-label">TDEE Attivo</span>
-                        <span class="bento-macro-val" id="bento-tdee-val" style="color: #f8fafc;">2,194 <small>kcal</small></span>
+                        <span class="bento-macro-val" id="bento-tdee-val" style="color: #f8fafc;">2,179 <small>kcal</small></span>
                     </div>
                 </div>
 
@@ -394,7 +394,7 @@
                     <div class="readiness-title" id="kpi-readiness" style="color:#f59e0b;">GIALLO</div>
                     <svg class="sparkline-svg" viewBox="0 0 90 30" id="readiness-hrv7-spark" style="width:90px;height:30px;" aria-label="Media HRV 7 giorni con banda normale"></svg>
                 </div>
-                <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#f59e0b;">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 44ms, banda 50–54 | RHR 46bpm).</div>
+                <div class="readiness-subtitle" id="kpi-readiness-desc" style="color:#f59e0b;">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 44ms, banda 50–54 | RHR 43bpm).</div>
                 <div id="data-freshness" style="font-size:0.64rem; margin-top:0.2rem;"></div>
                 <div id="readiness-hrv7-line" style="font-size:0.66rem; color:#94a3b8; margin-top:0.2rem; line-height:1.3;" title="Regola 7.A v2: media lnRMSSD 7 gg contro banda media ± 0,5 SD (Vesterinen 2016)"></div>
                 <div id="desktop-battery-box" style="margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px dashed rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
@@ -420,11 +420,11 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>🌙 Sonno / RHR</span>
-                    <span id="trend-sleep" class="trend-badge up" title="Sonno vs EWMA 28g (76.4) | RHR vs EWMA 28g (47.2 bpm)">0.0%</span>
+                    <span id="trend-sleep" class="trend-badge down" title="Sonno vs EWMA 28g (73.8) | RHR vs EWMA 28g (46.9 bpm)">-48.5%</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-sleep"><span style="color:#10b981">---</span> <span style="opacity:0.5;">/</span> <span style="color:#10b981">46 <span style="font-size:0.65em;">bpm</span></span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-sleep"><path d="M 0.0,5.6 L 2.1,11.5 L 4.1,8.5 L 6.2,9.0 L 8.3,9.0 L 10.3,4.3 L 12.4,6.0 L 14.5,6.0 L 16.6,3.0 L 18.6,7.3 L 20.7,5.1 L 22.8,11.9 L 24.8,11.5 L 26.9,13.6 L 29.0,3.9 L 31.0,11.1 L 33.1,23.0 L 35.2,9.8 L 39.3,11.5 L 41.4,10.2 L 43.4,10.2 L 45.5,8.1 L 47.6,20.9 L 49.7,17.5 L 51.7,9.8 L 53.8,8.5 L 55.9,9.8 L 57.9,11.5" stroke="#10b981"/></svg>
+                    <div class="metric-value" id="kpi-sleep"><span style="color:#ef4444">38</span> <span style="opacity:0.5;">/</span> <span style="color:#10b981">43 <span style="font-size:0.65em;">bpm</span></span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-sleep"><path d="M 0.0,5.1 L 2.1,10.1 L 4.1,7.6 L 6.2,8.0 L 8.3,8.0 L 10.3,4.1 L 12.4,5.5 L 14.5,5.5 L 16.6,3.0 L 18.6,6.6 L 20.7,4.8 L 22.8,10.5 L 24.8,10.1 L 26.9,11.9 L 29.0,3.7 L 31.0,9.8 L 33.1,19.8 L 35.2,8.7 L 39.3,10.1 L 41.4,9.1 L 43.4,9.1 L 45.5,7.3 L 47.6,18.0 L 49.7,15.1 L 51.7,8.7 L 53.8,7.6 L 55.9,8.7 L 57.9,10.1 L 60.0,23.0" stroke="#ef4444"/></svg>
                 </div>
                 <div class="metric-subtitle"><span title="Valori della singola notte vs media EWMA 28 gg: descrivono il dato, non decidono lo stato">Valore del giorno • Score / FC</span><span id="kpi-sleep-sub"></span></div>
             </div>
@@ -499,7 +499,7 @@
                         <span>🚴 Ciclismo: Z2 sotto LT1 (45-75 min, FC 125-140)</span>
                         <span style="color:#10b981; font-size:0.75rem;">Consigliato</span>
                     </div>
-                    <div class="workout-subcard-desc">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 44ms, banda 50–54 | RHR 46bpm). TSB 17. Vietate sessioni moderate/intense (Vesterinen 2016; Javaloyes 2019).</div>
+                    <div class="workout-subcard-desc">HRV 7gg sotto banda (rientro a 52ms) (HRV 7gg 44ms, banda 50–54 | RHR 43bpm). TSB 17. Vietate sessioni moderate/intense (Vesterinen 2016; Javaloyes 2019).</div>
                     <div class="workout-subcard-meta">Con caldo: ore fresche, sali prima e dopo</div>
                 </div>
 
@@ -658,7 +658,7 @@
                 <div class="nutrition-stat-box" id="box-tdee">
                     <div class="nutri-stat-header">
                         <span>⚡ SPESA TOTALE (OUT)</span>
-                        <span class="nutri-stat-val" id="nutri-tdee-val">2,194 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">kcal</span></span>
+                        <span class="nutri-stat-val" id="nutri-tdee-val">2,179 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">kcal</span></span>
                     </div>
                     <div class="nutri-breakdown-list">
                         <div class="nutri-breakdown-item">
@@ -1279,13 +1279,13 @@
                     <div class="weather-win-item">
                         <div class="weather-win-header">Mattina (8:00 - 12:00)</div>
                         <div class="weather-win-temp" id="w-morning-temp">☀️ 30°C</div>
-                        <div class="weather-win-detail" id="w-morning-detail">Vento 24 km/h | Pioggia 56%</div>
+                        <div class="weather-win-detail" id="w-morning-detail">Vento 23 km/h | Pioggia 56%</div>
                     </div>
 
                     <div class="weather-win-item">
                         <div class="weather-win-header">Pomeriggio (12:00 - 18:00)</div>
                         <div class="weather-win-temp" id="w-afternoon-temp">⛅ 30°C</div>
-                        <div class="weather-win-detail" id="w-afternoon-detail">Vento 23 km/h | Pioggia 14%</div>
+                        <div class="weather-win-detail" id="w-afternoon-detail">Vento 22 km/h | Pioggia 14%</div>
                     </div>
                 </div>
 
@@ -1746,6 +1746,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1797955188"></script>
+    <script src="static/js/app.js?v=1797977424"></script>
 </body>
 </html>
