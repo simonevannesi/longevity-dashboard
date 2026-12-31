@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1798707749">
+    <link rel="stylesheet" href="static/css/styles.css?v=1798708282">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 31/12 10:02.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 31/12 10:11.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -128,7 +128,7 @@
                     </div>
                 </div>
 
-                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV 49 ms • FC 46 bpm • TSB +7.1</div>
+                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV 49 ms • FC 46 bpm • TSB +6.0</div>
 
                 <!-- Drift Alert N=1 (visibile SOLO se rileva un cambiamento fisiologico significativo) -->
                 <div id="bento-phys-alert" style="display: none; font-size: 0.73rem; padding: 0.42rem 0.65rem; border-radius: 10px; border-left: 3px solid #10b981; background: rgba(16, 185, 129, 0.10); color: #e2e8f0; line-height: 1.3;">
@@ -155,7 +155,7 @@
                     <div class="bento-concise-item presc-bike" id="bento-slot-primary">
                         <div class="concise-head">
                             <span class="concise-icon" id="bento-workout-icon">🚴</span>
-                            <strong class="concise-title" id="bento-bike-title">Recupero motocross 24 h · solo Z2, niente intensità — 🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 35 TSS)</strong>
+                            <strong class="concise-title" id="bento-bike-title">🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 35 TSS)</strong>
                             <span class="concise-tss" id="bento-bike-target">40 TSS</span>
                         </div>
                         <div class="concise-meta" id="bento-bike-meta">Programma del giorno</div>
@@ -171,7 +171,7 @@
                     <div class="bento-concise-item presc-run" style="border-left: 3px solid #38bdf8; background: rgba(56, 189, 248, 0.04);">
                         <div class="concise-head">
                             <span class="concise-icon" id="bento-slot2-icon">🏃‍♂️</span>
-                            <strong class="concise-title" id="bento-run-title">🏃 Corsa — limite GIALLO: Corsa solo facile, niente lunghi né ripetute.</strong>
+                            <strong class="concise-title" id="bento-run-title">🏃 Corsa: Z2 Aerobico Fluido (Target: 23 TSS | Max 45 min)</strong>
                             <span class="concise-tss" id="bento-run-target" style="color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12);">35 TSS</span>
                         </div>
                         <div class="concise-meta" id="bento-run-meta">👟 Ramp Rate Ortopedico: max 45 min (-32% vs 66' del 19/12)</div>
@@ -202,22 +202,22 @@
                 <div class="bento-load-grid-4">
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">CTL</span>
-                        <span class="bento-load-val" id="bento-ctl-val" style="color:#ef4444;">29.2</span>
+                        <span class="bento-load-val" id="bento-ctl-val" style="color:#ef4444;">29.4</span>
                         <span class="bento-load-sub" id="bento-ctl-sub">Fitness</span>
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">ATL</span>
-                        <span class="bento-load-val text-brand-amber" id="bento-atl-val">22.1</span>
+                        <span class="bento-load-val text-brand-amber" id="bento-atl-val">23.5</span>
                         <span class="bento-load-sub">Carico 7gg</span>
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">TSB</span>
-                        <span class="bento-load-val" id="bento-tsb-val" style="color:#10b981;">+7.1</span>
+                        <span class="bento-load-val" id="bento-tsb-val" style="color:#10b981;">+6.0</span>
                         <span class="bento-load-sub" id="bento-tsb-status">Freschezza</span>
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">Ramp 7g</span>
-                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#10b981;">-0.6</span>
+                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#10b981;">-0.4</span>
                         <span class="bento-load-sub">CTL/sett</span>
                     </div>
                 </div>
@@ -433,24 +433,24 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>⚖️ Bilancio TSB</span>
-                    <span id="trend-tsb" class="trend-badge up" title="Delta vs EWMA 14g (+15.8) | Verde ≥ -10 • Giallo -20..-10 • Rosso < -20">-8.7</span>
+                    <span id="trend-tsb" class="trend-badge up" title="Delta vs EWMA 14g (+15.7) | Verde ≥ -10 • Giallo -20..-10 • Rosso < -20">-9.7</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-tsb"><span style="color:#10b981">+7.1</span> <span style="font-size:0.7em; opacity:0.8;">TSB</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-tsb"><path d="M 0.0,11.8 L 2.1,14.0 L 4.1,14.8 L 6.2,23.0 L 8.3,18.2 L 10.3,14.3 L 12.4,11.0 L 14.5,9.4 L 16.6,11.0 L 18.6,9.5 L 20.7,8.3 L 22.8,6.2 L 24.8,5.5 L 26.9,8.4 L 29.0,6.5 L 31.0,8.0 L 33.1,6.3 L 35.2,4.9 L 37.2,11.3 L 39.3,9.1 L 41.4,7.5 L 43.4,6.0 L 45.5,4.9 L 47.6,4.1 L 49.7,3.5 L 51.7,3.0 L 53.8,3.8 L 55.9,6.7 L 57.9,12.4 L 60.0,16.8" stroke="#10b981"/></svg>
+                    <div class="metric-value" id="kpi-tsb"><span style="color:#10b981">+6</span> <span style="font-size:0.7em; opacity:0.8;">TSB</span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-tsb"><path d="M 0.0,11.8 L 2.1,14.0 L 4.1,14.8 L 6.2,23.0 L 8.3,18.2 L 10.3,14.3 L 12.4,11.0 L 14.5,9.4 L 16.6,11.0 L 18.6,9.5 L 20.7,8.3 L 22.8,6.2 L 24.8,5.5 L 26.9,8.4 L 29.0,6.5 L 31.0,8.0 L 33.1,6.3 L 35.2,4.9 L 37.2,11.3 L 39.3,9.1 L 41.4,7.5 L 43.4,6.0 L 45.5,4.9 L 47.6,4.1 L 49.7,3.5 L 51.7,3.0 L 53.8,3.8 L 55.9,6.7 L 57.9,12.4 L 60.0,17.9" stroke="#10b981"/></svg>
                 </div>
-                <div class="metric-subtitle"><span>TSB / Carico rel.</span><span id="kpi-tsb-sub"><span style="color:#94a3b8; font-weight:600;" title="ATL/CTL: carico acuto rispetto a quello abituale">Carico rel. 0.76</span></span></div>
+                <div class="metric-subtitle"><span>TSB / Carico rel.</span><span id="kpi-tsb-sub"><span style="color:#94a3b8; font-weight:600;" title="ATL/CTL: carico acuto rispetto a quello abituale">Carico rel. 0.80</span></span></div>
             </div>
 
             <!-- 5. Total CTL Card -->
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>📊 Total CTL</span>
-                    <span id="trend-total-ctl" class="trend-badge down" title="vs Media Ponderata 30g (33.6) | Giallo ≤ -5% • Rosso ≤ -10%">-13.2%</span>
+                    <span id="trend-total-ctl" class="trend-badge down" title="vs Media Ponderata 30g (33.7) | Giallo ≤ -5% • Rosso ≤ -10%">-12.7%</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-total-ctl"><span style="color:#ef4444">29.2</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-total-ctl"><path d="M 0.0,5.0 L 2.1,5.1 L 4.1,3.0 L 6.2,4.4 L 8.3,5.8 L 10.3,7.3 L 12.4,8.2 L 14.5,8.4 L 16.6,9.4 L 18.6,10.2 L 20.7,11.5 L 22.8,12.4 L 24.8,12.4 L 26.9,13.5 L 29.0,13.8 L 31.0,14.9 L 33.1,16.0 L 35.2,15.1 L 37.2,16.2 L 39.3,17.3 L 41.4,18.3 L 43.4,19.5 L 45.5,20.4 L 47.6,21.4 L 49.7,22.4 L 51.7,23.0 L 53.8,23.0 L 55.9,22.0 L 57.9,21.3 L 60.0,21.3" stroke="#ef4444"/></svg>
+                    <div class="metric-value" id="kpi-total-ctl"><span style="color:#ef4444">29.4</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-total-ctl"><path d="M 0.0,5.0 L 2.1,5.1 L 4.1,3.0 L 6.2,4.4 L 8.3,5.8 L 10.3,7.3 L 12.4,8.2 L 14.5,8.4 L 16.6,9.4 L 18.6,10.2 L 20.7,11.5 L 22.8,12.4 L 24.8,12.4 L 26.9,13.5 L 29.0,13.8 L 31.0,14.9 L 33.1,16.0 L 35.2,15.1 L 37.2,16.2 L 39.3,17.3 L 41.4,18.3 L 43.4,19.5 L 45.5,20.4 L 47.6,21.4 L 49.7,22.4 L 51.7,23.0 L 53.8,23.0 L 55.9,22.0 L 57.9,21.0 L 60.0,21.0" stroke="#ef4444"/></svg>
                 </div>
                 <div class="metric-subtitle"><span>Fitness Globale</span><span id="kpi-total-ctl-sub"></span></div>
             </div>
@@ -496,7 +496,7 @@
 
                 <div class="workout-subcard" style="border-left: 3px solid #60a5fa;">
                     <div class="workout-subcard-title">
-                        <span>Recupero motocross 24 h · solo Z2, niente intensità — 🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 35 TSS)</span>
+                        <span>🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 35 TSS)</span>
                         <span style="color:#10b981; font-size:0.75rem;">Consigliato</span>
                     </div>
                     <div class="workout-subcard-desc">60-90 min @ 175-195W (FC Target: 130-142 bpm). Focus su cadenza fluida ed efficienza mitocondriale.</div>
@@ -505,10 +505,10 @@
 
                 <div class="workout-subcard" style="border-left: 3px solid #34d399;">
                     <div class="workout-subcard-title">
-                        <span>🏃 Corsa — limite GIALLO: Corsa solo facile, niente lunghi né ripetute.</span>
+                        <span>🏃 Corsa: Z2 Aerobico Fluido (Target: 23 TSS | Max 45 min)</span>
                         <span style="color:#38bdf8; font-size:0.75rem;">Opzione Alternativa</span>
                     </div>
-                    <div class="workout-subcard-desc">Motivo: recupero muscolare dopo motocross del 30/12 (24 h). 40–45 min @ 5:10 - 5:25 min/km su terreno morbido. 👟 Ramp Rate Ortopedico: max 45 min (-32% vs 66' del 19/12).</div>
+                    <div class="workout-subcard-desc">40–45 min @ 5:10 - 5:25 min/km su terreno morbido. 👟 Ramp Rate Ortopedico: max 45 min (-32% vs 66' del 19/12).</div>
                     <div class="workout-subcard-meta">Finestra meteo ottimale: 17:00 - 18:30 • Progressione tendinea protetta: tetto massimo anti-infortunio per tendine d'Achille e L4-S1 (Regola 7.C). Incremento max -32%.</div>
                 </div>
 
@@ -898,8 +898,8 @@
 
                 <div class="act-stat-item " id="card-act-tss">
                     <div class="act-stat-label">Carico Allenamento</div>
-                    <div class="act-stat-val" id="act-tss">52.0 hrTSS</div>
-                    <div class="act-stat-sub" id="act-if">Pure hrTSS (Termoregolato)</div>
+                    <div class="act-stat-val" id="act-tss">61.8 TSS</div>
+                    <div class="act-stat-sub" id="act-if">Carico Stimato</div>
                 </div>
 
                 <div class="act-stat-item " id="card-act-hr">
@@ -923,7 +923,7 @@
 
             <div class="activity-note-box" id="act-note-box">
                 <span>⚡</span>
-                <span id="act-note">MX Pioppogatto (ex Track_me Garmin, ricalcolato con LTHR 169)</span>
+                <span id="act-note">MX Pioppogatto senza fascia (FC polso ignorata; §10.2: 57 TSS/h)</span>
             </div>
         </section>
 
@@ -1746,6 +1746,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1798707749"></script>
+    <script src="static/js/app.js?v=1798708282"></script>
 </body>
 </html>
