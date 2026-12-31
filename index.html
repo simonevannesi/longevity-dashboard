@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1798707594">
+    <link rel="stylesheet" href="static/css/styles.css?v=1798707749">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 31/12 09:59.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 31/12 10:02.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -121,14 +121,14 @@
                 <div class="bento-battery-row" id="bento-battery-box">
                     <div class="bento-battery-header" style="justify-content: space-between; align-items: center;">
                         <span class="bento-battery-lbl" id="bento-battery-badge" style="color: #94a3b8; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px;">🥈 SILVER DAY</span>
-                        <strong class="bento-battery-pct" id="bento-battery-pct" style="color: #94a3b8; font-size: 0.95rem;">84%</strong>
+                        <strong class="bento-battery-pct" id="bento-battery-pct" style="color: #94a3b8; font-size: 0.95rem;">83%</strong>
                     </div>
                     <div class="bento-battery-track">
-                        <div class="bento-battery-fill" id="bento-battery-bar" style="width: 84%; background: #94a3b8;"></div>
+                        <div class="bento-battery-fill" id="bento-battery-bar" style="width: 83%; background: #94a3b8;"></div>
                     </div>
                 </div>
 
-                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV 49 ms • FC 46 bpm • TSB +15.5</div>
+                <div class="bento-readiness-summary-concise" id="bento-readiness-summary">HRV 49 ms • FC 46 bpm • TSB +7.1</div>
 
                 <!-- Drift Alert N=1 (visibile SOLO se rileva un cambiamento fisiologico significativo) -->
                 <div id="bento-phys-alert" style="display: none; font-size: 0.73rem; padding: 0.42rem 0.65rem; border-radius: 10px; border-left: 3px solid #10b981; background: rgba(16, 185, 129, 0.10); color: #e2e8f0; line-height: 1.3;">
@@ -155,7 +155,7 @@
                     <div class="bento-concise-item presc-bike" id="bento-slot-primary">
                         <div class="concise-head">
                             <span class="concise-icon" id="bento-workout-icon">🚴</span>
-                            <strong class="concise-title" id="bento-bike-title">🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 32 TSS)</strong>
+                            <strong class="concise-title" id="bento-bike-title">Recupero motocross 24 h · solo Z2, niente intensità — 🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 35 TSS)</strong>
                             <span class="concise-tss" id="bento-bike-target">40 TSS</span>
                         </div>
                         <div class="concise-meta" id="bento-bike-meta">Programma del giorno</div>
@@ -171,7 +171,7 @@
                     <div class="bento-concise-item presc-run" style="border-left: 3px solid #38bdf8; background: rgba(56, 189, 248, 0.04);">
                         <div class="concise-head">
                             <span class="concise-icon" id="bento-slot2-icon">🏃‍♂️</span>
-                            <strong class="concise-title" id="bento-run-title">🏃 Corsa: Z2 Aerobico Fluido (Target: 22 TSS | Max 45 min)</strong>
+                            <strong class="concise-title" id="bento-run-title">🏃 Corsa — limite GIALLO: Corsa solo facile, niente lunghi né ripetute.</strong>
                             <span class="concise-tss" id="bento-run-target" style="color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12);">35 TSS</span>
                         </div>
                         <div class="concise-meta" id="bento-run-meta">👟 Ramp Rate Ortopedico: max 45 min (-32% vs 66' del 19/12)</div>
@@ -202,22 +202,22 @@
                 <div class="bento-load-grid-4">
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">CTL</span>
-                        <span class="bento-load-val" id="bento-ctl-val" style="color:#ef4444;">27.1</span>
+                        <span class="bento-load-val" id="bento-ctl-val" style="color:#ef4444;">29.2</span>
                         <span class="bento-load-sub" id="bento-ctl-sub">Fitness</span>
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">ATL</span>
-                        <span class="bento-load-val text-brand-amber" id="bento-atl-val">11.6</span>
+                        <span class="bento-load-val text-brand-amber" id="bento-atl-val">22.1</span>
                         <span class="bento-load-sub">Carico 7gg</span>
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">TSB</span>
-                        <span class="bento-load-val" id="bento-tsb-val" style="color:#10b981;">+15.5</span>
+                        <span class="bento-load-val" id="bento-tsb-val" style="color:#10b981;">+7.1</span>
                         <span class="bento-load-sub" id="bento-tsb-status">Freschezza</span>
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">Ramp 7g</span>
-                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#f59e0b;">-2.7</span>
+                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#10b981;">-0.6</span>
                         <span class="bento-load-sub">CTL/sett</span>
                     </div>
                 </div>
@@ -284,22 +284,22 @@
             <div class="bento-card bento-card-zones" id="bento-sec-zones">
                 <div class="bento-card-header">
                     <span class="bento-card-eyebrow">📊 POLARIZZAZIONE (7G)</span>
-                    <span class="bento-badge-emerald" id="bento-sanmillan-badge">🟢 Target Sotto LT1: 90.0%</span>
+                    <span class="bento-badge-emerald" id="bento-sanmillan-badge">🟢 Target Sotto LT1: 0.0%</span>
                 </div>
 
                 <!-- Stacked Polarization Bar -->
                 <div class="bento-zones-bar-wrap">
                     <div class="bento-zones-bar">
-                        <div class="bar-z2" id="bento-bar-z2" style="width: 65.0%;" title="Z2 FatMax: 65.0%"></div>
-                        <div class="bar-z1" id="bento-bar-z1" style="width: 25.0%;" title="Z1 Rec: 25.0%"></div>
-                        <div class="bar-z3" id="bento-bar-z3" style="width: 5.0%;" title="Z3 Grigia: 5.0%"></div>
-                        <div class="bar-z4z5" id="bento-bar-z4z5" style="width: 5.0%;" title="Z4/Z5: 5.0%"></div>
+                        <div class="bar-z2" id="bento-bar-z2" style="width: 0.0%;" title="Z2 FatMax: 0.0%"></div>
+                        <div class="bar-z1" id="bento-bar-z1" style="width: 0.0%;" title="Z1 Rec: 0.0%"></div>
+                        <div class="bar-z3" id="bento-bar-z3" style="width: 0.0%;" title="Z3 Grigia: 0.0%"></div>
+                        <div class="bar-z4z5" id="bento-bar-z4z5" style="width: 0.0%;" title="Z4/Z5: 0.0%"></div>
                     </div>
                     <div class="bento-zones-legend">
-                        <span><span class="dot-z2"></span> Z2: <strong id="bento-txt-z2">65.0%</strong></span>
-                        <span><span class="dot-z1"></span> Z1: <strong id="bento-txt-z1">25.0%</strong></span>
-                        <span><span class="dot-z3"></span> Z3: <strong id="bento-txt-z3">5.0%</strong></span>
-                        <span><span class="dot-z4z5"></span> Z4/5: <strong id="bento-txt-z4z5">5.0%</strong></span>
+                        <span><span class="dot-z2"></span> Z2: <strong id="bento-txt-z2">0.0%</strong></span>
+                        <span><span class="dot-z1"></span> Z1: <strong id="bento-txt-z1">0.0%</strong></span>
+                        <span><span class="dot-z3"></span> Z3: <strong id="bento-txt-z3">0.0%</strong></span>
+                        <span><span class="dot-z4z5"></span> Z4/5: <strong id="bento-txt-z4z5">0.0%</strong></span>
                     </div>
                 </div>
 
@@ -399,7 +399,7 @@
                 <div id="readiness-hrv7-line" style="font-size:0.66rem; color:#94a3b8; margin-top:0.2rem; line-height:1.3;" title="Regola 7.A v2: media lnRMSSD 7 gg contro banda media ± 0,5 SD (Vesterinen 2016)"></div>
                 <div id="desktop-battery-box" style="margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px dashed rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between;">
                     <span id="desktop-battery-badge" style="font-size: 0.72rem; font-weight: 800; color: #94a3b8;">🥈 SILVER DAY</span>
-                    <strong id="desktop-battery-pct" style="font-size: 0.75rem; color: #94a3b8;">84%</strong>
+                    <strong id="desktop-battery-pct" style="font-size: 0.75rem; color: #94a3b8;">83%</strong>
                 </div>
             </div>
 
@@ -433,24 +433,24 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>⚖️ Bilancio TSB</span>
-                    <span id="trend-tsb" class="trend-badge up" title="Delta vs EWMA 14g (+18.7) | Verde ≥ -10 • Giallo -20..-10 • Rosso < -20">-3.2</span>
+                    <span id="trend-tsb" class="trend-badge up" title="Delta vs EWMA 14g (+15.8) | Verde ≥ -10 • Giallo -20..-10 • Rosso < -20">-8.7</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-tsb"><span style="color:#10b981">+15.5</span> <span style="font-size:0.7em; opacity:0.8;">TSB</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-tsb"><path d="M 0.0,12.2 L 2.1,14.3 L 4.1,15.1 L 6.2,23.0 L 8.3,18.4 L 10.3,14.5 L 12.4,11.4 L 14.5,9.9 L 16.6,11.4 L 18.6,9.9 L 20.7,8.8 L 22.8,6.8 L 24.8,6.1 L 26.9,8.9 L 29.0,7.0 L 31.0,8.5 L 33.1,6.8 L 35.2,5.5 L 37.2,11.6 L 39.3,9.6 L 41.4,8.0 L 43.4,6.6 L 45.5,5.5 L 47.6,4.7 L 49.7,4.1 L 51.7,3.7 L 53.8,3.3 L 55.9,3.1 L 57.9,3.0 L 60.0,9.1" stroke="#10b981"/></svg>
+                    <div class="metric-value" id="kpi-tsb"><span style="color:#10b981">+7.1</span> <span style="font-size:0.7em; opacity:0.8;">TSB</span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-tsb"><path d="M 0.0,11.8 L 2.1,14.0 L 4.1,14.8 L 6.2,23.0 L 8.3,18.2 L 10.3,14.3 L 12.4,11.0 L 14.5,9.4 L 16.6,11.0 L 18.6,9.5 L 20.7,8.3 L 22.8,6.2 L 24.8,5.5 L 26.9,8.4 L 29.0,6.5 L 31.0,8.0 L 33.1,6.3 L 35.2,4.9 L 37.2,11.3 L 39.3,9.1 L 41.4,7.5 L 43.4,6.0 L 45.5,4.9 L 47.6,4.1 L 49.7,3.5 L 51.7,3.0 L 53.8,3.8 L 55.9,6.7 L 57.9,12.4 L 60.0,16.8" stroke="#10b981"/></svg>
                 </div>
-                <div class="metric-subtitle"><span>TSB / Carico rel.</span><span id="kpi-tsb-sub"><span style="color:#94a3b8; font-weight:600;" title="ATL/CTL: carico acuto rispetto a quello abituale">Carico rel. 0.43</span></span></div>
+                <div class="metric-subtitle"><span>TSB / Carico rel.</span><span id="kpi-tsb-sub"><span style="color:#94a3b8; font-weight:600;" title="ATL/CTL: carico acuto rispetto a quello abituale">Carico rel. 0.76</span></span></div>
             </div>
 
             <!-- 5. Total CTL Card -->
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>📊 Total CTL</span>
-                    <span id="trend-total-ctl" class="trend-badge down" title="vs Media Ponderata 30g (33.2) | Giallo ≤ -5% • Rosso ≤ -10%">-18.3%</span>
+                    <span id="trend-total-ctl" class="trend-badge down" title="vs Media Ponderata 30g (33.6) | Giallo ≤ -5% • Rosso ≤ -10%">-13.2%</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-total-ctl"><span style="color:#ef4444">27.1</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-total-ctl"><path d="M 0.0,4.8 L 2.1,4.9 L 4.1,3.0 L 6.2,4.3 L 8.3,5.5 L 10.3,6.8 L 12.4,7.7 L 14.5,7.8 L 16.6,8.7 L 18.6,9.5 L 20.7,10.6 L 22.8,11.4 L 24.8,11.4 L 26.9,12.4 L 29.0,12.7 L 31.0,13.7 L 33.1,14.7 L 35.2,13.8 L 37.2,14.8 L 39.3,15.9 L 41.4,16.8 L 43.4,17.8 L 45.5,18.7 L 47.6,19.6 L 49.7,20.5 L 51.7,21.3 L 53.8,22.1 L 55.9,23.0 L 57.9,22.1 L 60.0,22.1" stroke="#ef4444"/></svg>
+                    <div class="metric-value" id="kpi-total-ctl"><span style="color:#ef4444">29.2</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-total-ctl"><path d="M 0.0,5.0 L 2.1,5.1 L 4.1,3.0 L 6.2,4.4 L 8.3,5.8 L 10.3,7.3 L 12.4,8.2 L 14.5,8.4 L 16.6,9.4 L 18.6,10.2 L 20.7,11.5 L 22.8,12.4 L 24.8,12.4 L 26.9,13.5 L 29.0,13.8 L 31.0,14.9 L 33.1,16.0 L 35.2,15.1 L 37.2,16.2 L 39.3,17.3 L 41.4,18.3 L 43.4,19.5 L 45.5,20.4 L 47.6,21.4 L 49.7,22.4 L 51.7,23.0 L 53.8,23.0 L 55.9,22.0 L 57.9,21.3 L 60.0,21.3" stroke="#ef4444"/></svg>
                 </div>
                 <div class="metric-subtitle"><span>Fitness Globale</span><span id="kpi-total-ctl-sub"></span></div>
             </div>
@@ -496,7 +496,7 @@
 
                 <div class="workout-subcard" style="border-left: 3px solid #60a5fa;">
                     <div class="workout-subcard-title">
-                        <span>🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 32 TSS)</span>
+                        <span>Recupero motocross 24 h · solo Z2, niente intensità — 🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 35 TSS)</span>
                         <span style="color:#10b981; font-size:0.75rem;">Consigliato</span>
                     </div>
                     <div class="workout-subcard-desc">60-90 min @ 175-195W (FC Target: 130-142 bpm). Focus su cadenza fluida ed efficienza mitocondriale.</div>
@@ -505,10 +505,10 @@
 
                 <div class="workout-subcard" style="border-left: 3px solid #34d399;">
                     <div class="workout-subcard-title">
-                        <span>🏃 Corsa: Z2 Aerobico Fluido (Target: 22 TSS | Max 45 min)</span>
+                        <span>🏃 Corsa — limite GIALLO: Corsa solo facile, niente lunghi né ripetute.</span>
                         <span style="color:#38bdf8; font-size:0.75rem;">Opzione Alternativa</span>
                     </div>
-                    <div class="workout-subcard-desc">40–45 min @ 5:10 - 5:25 min/km su terreno morbido. 👟 Ramp Rate Ortopedico: max 45 min (-32% vs 66' del 19/12).</div>
+                    <div class="workout-subcard-desc">Motivo: recupero muscolare dopo motocross del 30/12 (24 h). 40–45 min @ 5:10 - 5:25 min/km su terreno morbido. 👟 Ramp Rate Ortopedico: max 45 min (-32% vs 66' del 19/12).</div>
                     <div class="workout-subcard-meta">Finestra meteo ottimale: 17:00 - 18:30 • Progressione tendinea protetta: tetto massimo anti-infortunio per tendine d'Achille e L4-S1 (Regola 7.C). Incremento max -32%.</div>
                 </div>
 
@@ -877,8 +877,8 @@
         <section class="latest-activity-card" id="card-latest-activity">
             <div class="activity-header">
                 <div class="activity-title">
-                    <span class="activity-sport-icon" id="act-icon">🏋️</span>
-                    <span id="act-title">Ultima Attività (Track_me)</span>
+                    <span class="activity-sport-icon" id="act-icon">🏍️</span>
+                    <span id="act-title">Ultima Attività (Motocross)</span>
                 </div>
                 <div class="activity-meta" id="act-meta">30/12/2026</div>
             </div>
@@ -898,7 +898,7 @@
 
                 <div class="act-stat-item " id="card-act-tss">
                     <div class="act-stat-label">Carico Allenamento</div>
-                    <div class="act-stat-val" id="act-tss">54.6 hrTSS</div>
+                    <div class="act-stat-val" id="act-tss">52.0 hrTSS</div>
                     <div class="act-stat-sub" id="act-if">Pure hrTSS (Termoregolato)</div>
                 </div>
 
@@ -923,7 +923,7 @@
 
             <div class="activity-note-box" id="act-note-box">
                 <span>⚡</span>
-                <span id="act-note">Nessuna nota aggiuntiva per questa sessione.</span>
+                <span id="act-note">MX Pioppogatto (ex Track_me Garmin, ricalcolato con LTHR 169)</span>
             </div>
         </section>
 
@@ -1210,61 +1210,61 @@
             <div class="dashboard-card" id="card-load-distribution">
                 <div class="dash-card-header">
                     <span>📊 Distribuzione Carico 30g (San Millán) & Torta 7g</span>
-                    <span style="font-size:0.72rem; color:var(--accent-green);" id="dist-target-badge" style="color:#94a3b8;">⚪ Volume 7gg insufficiente (65' < 120') · Mese: 89.3% Sotto LT1, Z3 8.7%</span>
+                    <span style="font-size:0.72rem; color:var(--accent-green);" id="dist-target-badge" style="color:#94a3b8;">⚪ Volume 7gg insufficiente (1' < 120') · Mese: 89.2% Sotto LT1, Z3 9.4%</span>
                 </div>
 
                 <!-- KPI Pill Bar Sotto LT1 vs No Z3 vs Z4/Z5 -->
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:0.75rem; background:rgba(255,255,255,0.03); padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.07); flex-wrap:wrap; gap:6px;">
-                    <span>🎯 Sotto LT1 (Z1+Z2): <strong id="dist-under-lt1-badge" style="color:#10b981;">90.0% (Target 80-90%)</strong></span>
-                    <span>⚡ No Z3: <strong id="dist-z3-badge" style="color:#f59e0b;">5.0% (Target ≤5%)</strong></span>
-                    <span>🔥 Z4-Z5: <strong id="dist-z4z5-badge" style="color:#8b5cf6;">5.0% (Target 10-15%)</strong></span>
+                    <span>🎯 Sotto LT1 (Z1+Z2): <strong id="dist-under-lt1-badge" style="color:#10b981;">0.0% (Target 80-90%)</strong></span>
+                    <span>⚡ No Z3: <strong id="dist-z3-badge" style="color:#f59e0b;">0.0% (Target ≤5%)</strong></span>
+                    <span>🔥 Z4-Z5: <strong id="dist-z4z5-badge" style="color:#8b5cf6;">0.0% (Target 10-15%)</strong></span>
                 </div>
 
                 <div class="dist-bar-group">
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🟢 Z2 Aerobico / FatMax (Target San Millán: 70-80%)</span>
-                            <span style="color:#10b981;" id="dist-z2-text">65.0% (Mese 66.4% → 🟡 -1.4% 7g)</span>
+                            <span style="color:#10b981;" id="dist-z2-text">0.0% (Mese 66.7% → 🟡 -66.7% 7g)</span>
                         </div>
                         <div class="dist-bar-track">
-                            <div class="dist-bar-fill" id="dist-z2-bar" style="width: 65.0%; background: #10b981;"></div>
+                            <div class="dist-bar-fill" id="dist-z2-bar" style="width: 0.0%; background: #10b981;"></div>
                         </div>
                     </div>
 
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🔵 Z1 Recupero Attivo (Target San Millán: 10-15%)</span>
-                            <span style="color:#38bdf8;" id="dist-z1-text">25.0% (Mese 22.9% → 🟢 +2.1% 7g)</span>
+                            <span style="color:#38bdf8;" id="dist-z1-text">0.0% (Mese 22.5% → 🟢 -22.5% 7g)</span>
                         </div>
                         <div class="dist-bar-track">
-                            <div class="dist-bar-fill" id="dist-z1-bar" style="width: 25.0%; background: #38bdf8;"></div>
+                            <div class="dist-bar-fill" id="dist-z1-bar" style="width: 0.0%; background: #38bdf8;"></div>
                         </div>
                     </div>
 
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🟡 Z3 Tempo / Zona Grigia (Target: ≤5% "No Z3")</span>
-                            <span style="color:#f59e0b;" id="dist-z3-text">5.0% (Mese 8.7% → 🟢 Zona Grigia Neutralizzata)</span>
+                            <span style="color:#f59e0b;" id="dist-z3-text">0.0% (Mese 9.4% → 🟢 Zona Grigia Neutralizzata)</span>
                         </div>
                         <div class="dist-bar-track">
-                            <div class="dist-bar-fill" id="dist-z3-bar" style="width: 5.0%; background: #f59e0b;"></div>
+                            <div class="dist-bar-fill" id="dist-z3-bar" style="width: 0.0%; background: #f59e0b;"></div>
                         </div>
                     </div>
 
                     <div class="dist-bar-item">
                         <div class="dist-bar-label">
                             <span>🟣 Z4-Z5 Soglia & VO2Max (Target San Millán: 10-15%)</span>
-                            <span style="color:#8b5cf6;" id="dist-z4z5-text">5.0% (Mese 2.0% → 🟢 Controllo Ottimale)</span>
+                            <span style="color:#8b5cf6;" id="dist-z4z5-text">0.0% (Mese 1.4% → 🟢 Controllo Ottimale)</span>
                         </div>
                         <div class="dist-bar-track">
-                            <div class="dist-bar-fill" id="dist-z4z5-bar" style="width: 5.0%; background: #8b5cf6;"></div>
+                            <div class="dist-bar-fill" id="dist-z4z5-bar" style="width: 0.0%; background: #8b5cf6;"></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="dist-pie-direction" id="dist-feedback">
                     <span>🔄</span>
-                    <span id="dist-feedback-text"><strong>Campione settimanale troppo piccolo (65 min):</strong> le percentuali a 7 giorni non sono statisticamente significative. Riferimento cronico 30 giorni: <strong>89.3%</strong> sotto LT1, Z3 al <strong>8.7%</strong>, Z4/Z5 al 2.0%.</span>
+                    <span id="dist-feedback-text"><strong>Campione settimanale troppo piccolo (1 min):</strong> le percentuali a 7 giorni non sono statisticamente significative. Riferimento cronico 30 giorni: <strong>89.2%</strong> sotto LT1, Z3 al <strong>9.4%</strong>, Z4/Z5 al 1.4%.</span>
                 </div>
             </div>
 
@@ -1746,6 +1746,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1798707594"></script>
+    <script src="static/js/app.js?v=1798707749"></script>
 </body>
 </html>
