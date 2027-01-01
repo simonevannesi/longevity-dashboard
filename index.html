@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/styles.css?v=1798807416">
+    <link rel="stylesheet" href="static/css/styles.css?v=1798836390">
 
     <!-- iPhone PWA & iOS Safari Bookmark Optimization -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
               let clean = url.substring(5).split('?')[0];
               url = 'api/' + clean + '.json?v=' + _rt_ts;
             } else if (url === '/sync') {
-              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 01/01 13:43.'}), {headers: {'Content-Type': 'application/json'}}));
+              return Promise.resolve(new Response(JSON.stringify({status: 'info', message: 'Snapshot mobile aggiornato al 01/01 21:46.'}), {headers: {'Content-Type': 'application/json'}}));
             }
           }
           return _origFetch(url, opts).catch(() => new Response('{}'));
@@ -155,7 +155,7 @@
                     <div class="bento-concise-item presc-bike" id="bento-slot-primary">
                         <div class="concise-head">
                             <span class="concise-icon" id="bento-workout-icon">🚴</span>
-                            <strong class="concise-title" id="bento-bike-title">🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 38 TSS)</strong>
+                            <strong class="concise-title" id="bento-bike-title">🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 37 TSS)</strong>
                             <span class="concise-tss" id="bento-bike-target">40 TSS</span>
                         </div>
                         <div class="concise-meta" id="bento-bike-meta">Programma del giorno</div>
@@ -202,12 +202,12 @@
                 <div class="bento-load-grid-4">
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">CTL</span>
-                        <span class="bento-load-val" id="bento-ctl-val" style="color:#f59e0b;">31.7</span>
+                        <span class="bento-load-val" id="bento-ctl-val" style="color:#f59e0b;">30.8</span>
                         <span class="bento-load-sub" id="bento-ctl-sub">Fitness</span>
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">ATL</span>
-                        <span class="bento-load-val text-brand-amber" id="bento-atl-val">39.1</span>
+                        <span class="bento-load-val text-brand-amber" id="bento-atl-val">33.5</span>
                         <span class="bento-load-sub">Carico 7gg</span>
                     </div>
                     <div class="bento-load-box">
@@ -217,7 +217,7 @@
                     </div>
                     <div class="bento-load-box">
                         <span class="bento-load-lbl">Ramp 7g</span>
-                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#10b981;">+2.6</span>
+                        <span class="bento-load-val" id="bento-ramprate-val" style="color:#10b981;">+1.7</span>
                         <span class="bento-load-sub">CTL/sett</span>
                     </div>
                 </div>
@@ -227,12 +227,12 @@
                     <div class="ratio-strip-left">
                         <span class="ratio-icon">⚖️</span>
                         <span class="ratio-title">Telaio:</span>
-                        <span class="ratio-detail"><span id="bento-run-ctl">12.2</span> Run / <span id="bento-bike-ctl">10.2</span> Bike</span>
+                        <span class="ratio-detail"><span id="bento-run-ctl">11.2</span> Run / <span id="bento-bike-ctl">10.2</span> Bike</span>
                     </div>
                     <div class="ratio-strip-right">
                         <span class="bento-ratio-pill" id="bento-chassis-badge" style="color: #10b981; border: 1px solid #10b98166; background: #10b98118;">
                             <span class="pulse-dot-sm" id="bento-ratio-dot" style="background: #10b981;"></span>
-                            <strong id="bento-chassis-ratio">120%</strong>
+                            <strong id="bento-chassis-ratio">110%</strong>
                             <small id="bento-chassis-status">(Equilibrato)</small>
                         </span>
                     </div>
@@ -348,18 +348,18 @@
                     </div>
                     <div class="bento-macro-item">
                         <span class="bento-macro-label">Workout</span>
-                        <span class="bento-macro-val" id="bento-workout-val" style="color: #38bdf8;">+1116 <small>kcal</small></span>
+                        <span class="bento-macro-val" id="bento-workout-val" style="color: #38bdf8;">+1667 <small>kcal</small></span>
                     </div>
                     <div class="bento-macro-item">
                         <span class="bento-macro-label">TDEE Attivo</span>
-                        <span class="bento-macro-val" id="bento-tdee-val" style="color: #f8fafc;">3,533 <small>kcal</small></span>
+                        <span class="bento-macro-val" id="bento-tdee-val" style="color: #f8fafc;">4,084 <small>kcal</small></span>
                     </div>
                 </div>
 
                 <!-- Idratazione & Capsule di Sale (Regola 7.E) -->
                 <div class="bento-hydration-row">
                     <div class="hydration-item">
-                        <span>💧 Acqua: <strong id="bento-water-val">3.7 L</strong></span>
+                        <span>💧 Acqua: <strong id="bento-water-val">3.3 L</strong></span>
                     </div>
                     <div class="hydration-item">
                         <span>🧂 Sale Victory: <strong id="bento-salt-val">2 Caps</strong></span>
@@ -439,18 +439,18 @@
                     <div class="metric-value" id="kpi-tsb"><span style="color:#10b981">+8.6</span> <span style="font-size:0.7em; opacity:0.8;">TSB</span></div>
                     <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-tsb"><path d="M 0.0,14.0 L 2.1,14.8 L 4.1,23.0 L 6.2,18.2 L 8.3,14.3 L 10.3,11.0 L 12.4,9.4 L 14.5,11.0 L 16.6,9.5 L 18.6,8.3 L 20.7,6.2 L 22.8,5.5 L 24.8,8.4 L 26.9,6.5 L 29.0,8.0 L 31.0,6.3 L 33.1,4.9 L 35.2,11.3 L 37.2,9.1 L 39.3,7.5 L 41.4,6.0 L 43.4,4.9 L 45.5,4.1 L 47.6,3.5 L 49.7,3.0 L 51.7,3.8 L 53.8,6.7 L 55.9,12.4 L 57.9,17.9 L 60.0,15.3" stroke="#10b981"/></svg>
                 </div>
-                <div class="metric-subtitle"><span>TSB / Carico rel.</span><span id="kpi-tsb-sub"><span style="color:#94a3b8; font-weight:600;" title="ATL/CTL: carico acuto rispetto a quello abituale">Carico rel. 0.73</span></span></div>
+                <div class="metric-subtitle"><span>TSB / Carico rel.</span><span id="kpi-tsb-sub"><span style="color:#94a3b8; font-weight:600;" title="ATL/CTL: carico acuto rispetto a quello abituale">Carico rel. 0.72</span></span></div>
             </div>
 
             <!-- 5. Total CTL Card -->
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>📊 Total CTL</span>
-                    <span id="trend-total-ctl" class="trend-badge neutral" title="vs Media Ponderata 30g (33.5) | Giallo ≤ -5% • Rosso ≤ -10%">-5.4%</span>
+                    <span id="trend-total-ctl" class="trend-badge neutral" title="vs Media Ponderata 30g (33.4) | Giallo ≤ -5% • Rosso ≤ -10%">-7.9%</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-total-ctl"><span style="color:#f59e0b">31.7</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-total-ctl"><path d="M 0.0,5.1 L 2.1,3.0 L 4.1,4.4 L 6.2,5.8 L 8.3,7.3 L 10.3,8.2 L 12.4,8.4 L 14.5,9.4 L 16.6,10.2 L 18.6,11.5 L 20.7,12.4 L 22.8,12.4 L 24.8,13.5 L 26.9,13.8 L 29.0,14.9 L 31.0,16.0 L 33.1,15.1 L 35.2,16.2 L 37.2,17.3 L 39.3,18.3 L 41.4,19.5 L 43.4,20.4 L 45.5,21.4 L 47.6,22.4 L 49.7,23.0 L 51.7,23.0 L 53.8,22.0 L 55.9,21.0 L 57.9,22.0 L 60.0,17.8" stroke="#f59e0b"/></svg>
+                    <div class="metric-value" id="kpi-total-ctl"><span style="color:#f59e0b">30.8</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-total-ctl"><path d="M 0.0,5.1 L 2.1,3.0 L 4.1,4.4 L 6.2,5.8 L 8.3,7.3 L 10.3,8.2 L 12.4,8.4 L 14.5,9.4 L 16.6,10.2 L 18.6,11.5 L 20.7,12.4 L 22.8,12.4 L 24.8,13.5 L 26.9,13.8 L 29.0,14.9 L 31.0,16.0 L 33.1,15.1 L 35.2,16.2 L 37.2,17.3 L 39.3,18.3 L 41.4,19.5 L 43.4,20.4 L 45.5,21.4 L 47.6,22.4 L 49.7,23.0 L 51.7,23.0 L 53.8,22.0 L 55.9,21.0 L 57.9,22.0 L 60.0,19.0" stroke="#f59e0b"/></svg>
                 </div>
                 <div class="metric-subtitle"><span>Fitness Globale</span><span id="kpi-total-ctl-sub"></span></div>
             </div>
@@ -472,15 +472,15 @@
             <div class="kpi-card">
                 <div class="kpi-card-header">
                     <span>🏃 Run CTL</span>
-                    <span id="trend-run-ctl" class="trend-badge up" title="vs Media Ponderata 30g (10.2) | Giallo ≤ -8% • Rosso ≤ -18%">+19.4%</span>
+                    <span id="trend-run-ctl" class="trend-badge up" title="vs Media Ponderata 30g (10.2) | Giallo ≤ -8% • Rosso ≤ -18%">+10.3%</span>
                 </div>
                 <div class="compact-val-row">
-                    <div class="metric-value" id="kpi-run-ctl"><span style="color:#10b981">12.2</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
-                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-run-ctl"><path d="M 0.0,18.4 L 2.1,6.4 L 4.1,7.6 L 6.2,9.3 L 8.3,11.0 L 10.3,12.1 L 12.4,10.4 L 14.5,12.1 L 16.6,13.3 L 18.6,15.0 L 20.7,15.0 L 22.8,11.6 L 24.8,12.7 L 26.9,10.4 L 29.0,12.1 L 31.0,13.3 L 33.1,5.9 L 35.2,7.6 L 37.2,9.3 L 39.3,10.4 L 41.4,12.1 L 43.4,13.9 L 45.5,15.0 L 47.6,16.1 L 49.7,17.9 L 51.7,19.0 L 53.8,20.1 L 55.9,21.3 L 57.9,23.0 L 60.0,3.0" stroke="#10b981"/></svg>
+                    <div class="metric-value" id="kpi-run-ctl"><span style="color:#10b981">11.2</span> <span style="font-size:0.7em; opacity:0.8;">CTL</span></div>
+                    <svg class="sparkline-svg" viewBox="0 0 60 26" id="spark-run-ctl"><path d="M 0.0,17.7 L 2.1,3.7 L 4.1,5.0 L 6.2,7.0 L 8.3,9.0 L 10.3,10.3 L 12.4,8.3 L 14.5,10.3 L 16.6,11.7 L 18.6,13.7 L 20.7,13.7 L 22.8,9.7 L 24.8,11.0 L 26.9,8.3 L 29.0,10.3 L 31.0,11.7 L 33.1,3.0 L 35.2,5.0 L 37.2,7.0 L 39.3,8.3 L 41.4,10.3 L 43.4,12.3 L 45.5,13.7 L 47.6,15.0 L 49.7,17.0 L 51.7,18.3 L 53.8,19.7 L 55.9,21.0 L 57.9,23.0 L 60.0,6.3" stroke="#10b981"/></svg>
                 </div>
                 <div class="metric-subtitle">
-                    <span id="desktop-chassis-badge" title="Telaio/Motore: 120% (Equilibrato)" style="color: #10b981; font-weight: 700; font-size: 0.68rem;">⚖️ Telaio: 120%</span>
-                    <span id="kpi-run-ctl-sub"><span style="color:#ef4444; font-weight:600;">Carico rel. 1.98</span></span>
+                    <span id="desktop-chassis-badge" title="Telaio/Motore: 110% (Equilibrato)" style="color: #10b981; font-weight: 700; font-size: 0.68rem;">⚖️ Telaio: 110%</span>
+                    <span id="kpi-run-ctl-sub"><span style="color:#ef4444; font-weight:600;">Carico rel. 1.66</span></span>
                 </div>
             </div>
         </div>
@@ -496,7 +496,7 @@
 
                 <div class="workout-subcard" style="border-left: 3px solid #60a5fa;">
                     <div class="workout-subcard-title">
-                        <span>🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 38 TSS)</span>
+                        <span>🚴 Ciclismo: Z2 LT1 Aerobico Prolungato (Target: 37 TSS)</span>
                         <span style="color:#10b981; font-size:0.75rem;">Consigliato</span>
                     </div>
                     <div class="workout-subcard-desc">60-90 min @ 175-195W (FC Target: 130-142 bpm). Focus su cadenza fluida ed efficienza mitocondriale.</div>
@@ -508,7 +508,7 @@
                         <span>🏃 Corsa — limite ROSSO: Corsa sostituita da bici o nuoto, oppure facile e ≤ 30'.</span>
                         <span style="color:#38bdf8; font-size:0.75rem;">Opzione Alternativa</span>
                     </div>
-                    <div class="workout-subcard-desc">Motivo: carico relativo corsa 1.98, km +87% in 2 sett.. 40–45 min @ 5:10 - 5:25 min/km su terreno morbido. 👟 Ramp Rate Ortopedico: max 45 min (-60% vs 114' del 01/01).</div>
+                    <div class="workout-subcard-desc">Motivo: carico relativo corsa 1.66, km +87% in 2 sett.. 40–45 min @ 5:10 - 5:25 min/km su terreno morbido. 👟 Ramp Rate Ortopedico: max 45 min (-60% vs 114' del 01/01).</div>
                     <div class="workout-subcard-meta">Finestra meteo ottimale: 17:00 - 18:30 • Progressione tendinea protetta: tetto massimo anti-infortunio per tendine d'Achille e L4-S1 (Regola 7.C). Incremento max -60%.</div>
                 </div>
 
@@ -658,7 +658,7 @@
                 <div class="nutrition-stat-box" id="box-tdee">
                     <div class="nutri-stat-header">
                         <span>⚡ SPESA TOTALE (OUT)</span>
-                        <span class="nutri-stat-val" id="nutri-tdee-val">3,533 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">kcal</span></span>
+                        <span class="nutri-stat-val" id="nutri-tdee-val">4,084 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">kcal</span></span>
                     </div>
                     <div class="nutri-breakdown-list">
                         <div class="nutri-breakdown-item">
@@ -666,8 +666,8 @@
                             <strong id="nutri-bmr-val">2,067 kcal</strong>
                         </div>
                         <div class="nutri-breakdown-item">
-                            <span id="nutri-workout-desc">🏃 Corsa (114 min) • 150 bpm (FC Attiva)</span>
-                            <strong style="color: #60a5fa;" id="nutri-workout-val">+1116 kcal</strong>
+                            <span id="nutri-workout-desc">🏃 Corsa (114 min) • 20.3 km @ 5:35/km</span>
+                            <strong style="color: #60a5fa;" id="nutri-workout-val">+1667 kcal</strong>
                         </div>
                         <div class="nutri-breakdown-item">
                             <span>🚶 NEAT &amp; Quotidiano</span>
@@ -680,7 +680,7 @@
                 <div class="nutrition-stat-box" id="box-fluids">
                     <div class="nutri-stat-header">
                         <span>💧 SUDORE &amp; IDRATAZIONE</span>
-                        <span class="nutri-stat-val" id="nutri-sweat-val" style="color: #38bdf8;">1.7 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">L</span></span>
+                        <span class="nutri-stat-val" id="nutri-sweat-val" style="color: #38bdf8;">1.4 <span style="font-size:0.75rem; font-weight:600; opacity:0.8;">L</span></span>
                     </div>
                     <div class="nutri-breakdown-list">
                         <div class="nutri-breakdown-item">
@@ -689,7 +689,7 @@
                         </div>
                         <div class="nutri-breakdown-item">
                             <span>🥤 Reintegro Acqua Target</span>
-                            <strong style="color: #38bdf8;" id="nutri-water-target">3.7 L / giorno</strong>
+                            <strong style="color: #38bdf8;" id="nutri-water-target">3.3 L / giorno</strong>
                         </div>
                         <div class="nutri-breakdown-item">
                             <span>💊 Victory Salt Caps (Regola 7.D)</span>
@@ -898,8 +898,8 @@
 
                 <div class="act-stat-item " id="card-act-tss">
                     <div class="act-stat-label">Carico Allenamento</div>
-                    <div class="act-stat-val" id="act-tss">155.3 hrTSS</div>
-                    <div class="act-stat-sub" id="act-if">Pure hrTSS (Termoregolato)</div>
+                    <div class="act-stat-val" id="act-tss">113.9 TSS</div>
+                    <div class="act-stat-sub" id="act-if">IF 0.78 (Passo/RPE)</div>
                 </div>
 
                 <div class="act-stat-item " id="card-act-hr">
@@ -908,16 +908,16 @@
                     <div class="act-stat-sub" id="act-hrmax">Max: 170 bpm</div>
                 </div>
 
-                <div class="act-stat-item status-good" id="card-act-ef">
+                <div class="act-stat-item " id="card-act-ef">
                     <div class="act-stat-label">Efficienza (EF)</div>
-                    <div class="act-stat-val" id="act-ef">1.20</div>
-                    <div class="act-stat-sub" id="act-ef-corr">Corr: 1.21</div>
+                    <div class="act-stat-val" id="act-ef">N/D</div>
+                    <div class="act-stat-sub" id="act-ef-corr"></div>
                 </div>
 
-                <div class="act-stat-item status-bad" id="card-act-pahr">
+                <div class="act-stat-item " id="card-act-pahr">
                     <div class="act-stat-label">Disaccoppiamento (Pa:Hr)</div>
-                    <div class="act-stat-val" id="act-pahr">+9.5%</div>
-                    <div class="act-stat-sub" id="act-temp">Disaccoppiato • Temp: 17°C</div>
+                    <div class="act-stat-val" id="act-pahr">N/D</div>
+                    <div class="act-stat-sub" id="act-temp">Non Steady-State • Temp: 17°C</div>
                 </div>
             </div>
 
@@ -1148,7 +1148,7 @@
                                     <span class="zone-metric-val">130 – 138 bpm (LT1 VT1)</span>
                                 </div>
                             </div>
-                            <div class="zone-desc">Fondo lento aerobico delimitato dalla Soglia Ventilatoria VT1 (~138 bpm con Run CTL attuale 12.2). Ossidazione lipidica pura, zero accumulo lattato, respirazione nasale.</div>
+                            <div class="zone-desc">Fondo lento aerobico delimitato dalla Soglia Ventilatoria VT1 (~138 bpm con Run CTL attuale 11.2). Ossidazione lipidica pura, zero accumulo lattato, respirazione nasale.</div>
                         </div><div class="zone-card-item" style="--zone-border: #f59e0b;">
                             <div class="zone-item-header">
                                 <span class="zone-name">Medio / Tempo (LT1-LT2)</span>
@@ -1278,14 +1278,14 @@
                 <div class="weather-windows-row">
                     <div class="weather-win-item">
                         <div class="weather-win-header">Mattina (8:00 - 12:00)</div>
-                        <div class="weather-win-temp" id="w-morning-temp">☀️ 9°C</div>
-                        <div class="weather-win-detail" id="w-morning-detail">Vento 6 km/h | Pioggia 1%</div>
+                        <div class="weather-win-temp" id="w-morning-temp">☀️ 22°C</div>
+                        <div class="weather-win-detail" id="w-morning-detail">Vento 18 km/h | Pioggia 0%</div>
                     </div>
 
                     <div class="weather-win-item">
                         <div class="weather-win-header">Pomeriggio (12:00 - 18:00)</div>
-                        <div class="weather-win-temp" id="w-afternoon-temp">⛅ 13°C</div>
-                        <div class="weather-win-detail" id="w-afternoon-detail">Vento 20 km/h | Pioggia 13%</div>
+                        <div class="weather-win-temp" id="w-afternoon-temp">⛅ 24°C</div>
+                        <div class="weather-win-detail" id="w-afternoon-detail">Vento 22 km/h | Pioggia 0%</div>
                     </div>
                 </div>
 
@@ -1746,6 +1746,6 @@
         </button>
     </nav>
 
-    <script src="static/js/app.js?v=1798807416"></script>
+    <script src="static/js/app.js?v=1798836390"></script>
 </body>
 </html>
